@@ -49,7 +49,7 @@ vercel --prod
 ```
 
 ## Content status
-Forty verified questions are included from the repository's extracted SWE201c course document. The repository also contains additional exam screenshots and documents. Image-only questions have not been OCR-transcribed in this phase without a validated transcription source.
+The question bank contains 284 records: 255 verified source-derived questions and 29 uncertain items excluded from automatic scoring. The repository also contains exam screenshots and documents that remain image-only or PDF-only where OCR or answer-key verification is incomplete.
 
 ## Source
 - Original: https://github.com/minhmchn/SWE201c
@@ -60,5 +60,5 @@ Forty verified questions are included from the repository's extracted SWE201c co
 ## Limitations
 - Progress is stored only in the current browser
 - No account synchronization
-- Browser automation was unavailable during local verification
-- OCR transcription is not included
+- Executables are unsigned
+- OCR transcription for image-only exams is not included

@@ -1,4 +1,5 @@
 import { questions } from "./data/questions.js";
+import { checkAnswers, generateExam, summarizeExam, validateProgressBackup } from "./data/logic.js";
 
 const app = document.querySelector("#app");
 const nav = document.querySelector("#nav");
@@ -49,13 +50,14 @@ const lessonData = {
 };
 
 function home() {
-  const p = progress(), answered = Object.keys(p.answered).length, pct = Math.round(answered / questions.length * 100);
+  const verifiedCount = questions.filter(q => q.verificationStatus === "verified").length;
+  const p = progress(), answered = Object.keys(p.answered).length, pct = Math.round(answered / verifiedCount * 100);
   return `<section class="hero">
     <div><div class="eyebrow">SWE201c learning platform</div><h1>Understand software engineering. Practice with confidence.</h1>
     <p>Explore verified exam concepts, identify weak areas, and run a timed practice examination.</p>
     <div class="hero-actions"><a class="btn btn-primary" href="#questions">Start practice</a><a class="btn btn-secondary" href="#exam">Launch exam</a></div></div>
     <aside class="hero-card"><div class="progress-ring" style="--pct:${pct}%"><span>${pct}%<br><small>progress</small></span></div>
-      <div class="hero-stats"><div><strong>${questions.length}</strong><small>questions</small></div><div><strong>${answered}</strong><small>answered</small></div><div><strong>${p.examResults.length}</strong><small>exams</small></div></div>
+      <div class="hero-stats"><div><strong>${verifiedCount}</strong><small>verified questions</small></div><div><strong>${answered}</strong><small>answered</small></div><div><strong>${p.examResults.length}</strong><small>exams</small></div></div>
     </aside></section>
     <section class="container"><div class="section-heading"><div><div class="eyebrow">Study workspace</div><h2>Everything you need</h2></div></div>
       <div class="cards">
@@ -101,10 +103,10 @@ function questionsPage() {
   if (!q) return `<section class="container"><div class="empty">No questions match this filter.</div></section>`;
   const checked = p.answered[q.id];
   return `<section class="container"><div class="section-heading"><div><div class="eyebrow">Question bank</div><h2>Practice questions</h2></div></div>
-    <div class="toolbar"><input id="question-search" type="search" placeholder="Search questions"><select id="topic-filter"><option value="">All topics</option>${topicNames.map(t=>`<option>${escapeHtml(t)}</option>`).join("")}</select><select id="difficulty-filter"><option value="">All difficulties</option><option>easy</option><option>medium</option><option>hard</option></select></div>
+    <div class="toolbar"><input id="question-search" type="search" placeholder="Search questions"><select id="topic-filter"><option value="">All topics</option>${topicNames.map(t=>`<option>${escapeHtml(t)}</option>`).join("")}</select><select id="difficulty-filter"><option value="">All difficulties</option><option>easy</option><option>medium</option><option>hard</option></select><select id="verification-filter"><option value="">All verification statuses</option><option value="verified">Verified</option><option value="uncertain">Uncertain</option></select><button class="btn btn-outline" id="random-question">Random</button></div>
     <div class="quiz-layout"><article class="question-card"><div class="question-meta"><span>${escapeHtml(q.topic)} · ${q.type==="multiple"?"Multiple answer":"Single answer"} · ${escapeHtml(q.difficulty||"general")}</span><span>${quizIndex+1} / ${quizSet.length}</span></div>
       <h2>${escapeHtml(q.question)}</h2><form id="answer-form"><div class="options">${q.options.map(o=>`<label class="option ${answerClass(q,o.id,checked)}"><input type="${q.type==="multiple"?"checkbox":"radio"}" name="answer" value="${o.id}" ${checked?.selected?.includes(o.id)?"checked":""}><span><b>${o.id.toUpperCase()}.</b> ${escapeHtml(o.text)}</span></label>`).join("")}</div>
-      ${checked?`<div class="feedback ${checked.correct?"good":"bad"}"><b>${checked.correct?"Correct":"Incorrect"}</b><br>${escapeHtml(q.explanation)}</div>`:`<button class="btn btn-primary" type="submit" style="margin-top:16px">Check answer</button>`}
+      ${q.verificationStatus==="uncertain"?`<div class="feedback bad"><b>Answer uncertain</b><br>This question has an incomplete or unverifiable source answer. It is excluded from automatic scoring.</div>`:checked?`<div class="feedback ${checked.correct?"good":"bad"}"><b>${checked.correct?"Correct":"Incorrect"}</b><br>${escapeHtml(q.explanation)}</div>`:`<button class="btn btn-primary" type="submit" style="margin-top:16px">Check answer</button>`}
       </form><div class="quiz-actions"><button class="btn btn-outline" id="prev-question" ${quizIndex===0?"disabled":""}>Previous</button><button class="btn btn-primary" id="next-question">${quizIndex===quizSet.length-1?"Review first":"Next"}</button></div>
     </article><aside class="side-card"><button class="bookmark ${p.bookmarks.includes(q.id)?"on":""}" id="bookmark">${p.bookmarks.includes(q.id)?"★ Bookmarked":"☆ Bookmark"}</button><div class="question-dots">${quizSet.map((item,i)=>`<button class="${i===quizIndex?"current":""} ${p.answered[item.id]?"done":""}" data-q-index="${i}" title="${escapeHtml(item.topic)}">${i+1}</button>`).join("")}</div></aside></div></section>`;
 }
@@ -124,7 +126,7 @@ function examPage() {
 }
 function formatTime(seconds){const m=Math.floor(seconds/60),s=seconds%60;return `${m}:${String(s).padStart(2,"0")}`}
 function startExam(count,minutes,topic){
-  let pool = topic?questions.filter(q=>q.topic===topic):[...questions];
+  const pool = generateExam(questions,count,topic);
   pool.sort(()=>Math.random()-0.5);
   exam={questions:pool.slice(0,Math.min(count,pool.length)),index:0,remaining:minutes*60,answers:{}};
   clearInterval(examTimer); examTimer=setInterval(()=>{if(!exam)return;exam.remaining--;if(exam.remaining<=0)submitExam();else{const el=document.querySelector("#exam-timer");if(el)el.textContent=formatTime(exam.remaining)}},1000);render();
@@ -132,23 +134,37 @@ function startExam(count,minutes,topic){
 function submitExam(){
   if(!exam)return;
   clearInterval(examTimer);
-  let correct=0;const byTopic={};
-  exam.questions.forEach(q=>{
-    const selected=exam.answers[q.id]||[];
-    const isCorrect=q.correctAnswers.length===selected.length&&q.correctAnswers.every(id=>selected.includes(id));
-    if(isCorrect)correct++;
-    byTopic[q.topic] ||= {correct:0,total:0};byTopic[q.topic].total++;if(isCorrect)byTopic[q.topic].correct++;
-  });
-  const result={score:correct,total:exam.questions.length,percentage:Math.round(correct/exam.questions.length*100),byTopic,at:Date.now()};
+  const result=summarizeExam(exam.questions,exam.answers);
+  result.at=Date.now();
   const p=progress();p.examResults.push(result);storage.set("swe-progress",p);
   exam={...exam,result,finished:true};render();
 }
+function exportProgress(){
+  const backup={version:1,exportedAt:new Date().toISOString(),progress:progress()};
+  const blob=new Blob([JSON.stringify(backup,null,2)],{type:"application/json"});
+  const url=URL.createObjectURL(blob);
+  const link=document.createElement("a");
+  link.href=url;link.download="swe201c-progress-backup.json";link.click();
+  URL.revokeObjectURL(url);
+}
+async function importProgress(file){
+  if(!file)return;
+  try{
+    const backup=JSON.parse(await file.text());
+    if(!validateProgressBackup(backup))throw new Error("Invalid backup");
+    const p=backup.progress;
+    storage.set("swe-progress",p);
+    alert("Progress backup restored.");
+    render();
+  }catch(error){alert(`Could not restore backup: ${error.message}`)}
+}
+
 function dashboard(){
   const p=progress(),vals=Object.values(p.answered),correct=vals.filter(v=>v.correct).length,incorrect=vals.length-correct;
   const topics={};vals.forEach(v=>{topics[v.topic] ||= {correct:0,total:0};topics[v.topic].total++;if(v.correct)topics[v.topic].correct++});
   const weak=Object.entries(topics).map(([topic,v])=>[topic, v.total?Math.round(v.correct/v.total*100):0]).sort((a,b)=>a[1]-b[1]).slice(0,5);
   const recent=[...p.examResults].reverse().slice(0,5);
-  return `<section class="container"><div class="section-heading"><div><div class="eyebrow">Personal learning dashboard</div><h2>Your progress</h2></div><button class="btn btn-outline" id="reset-progress">Reset progress</button></div>
+  return `<section class="container"><div class="section-heading"><div><div class="eyebrow">Personal learning dashboard</div><h2>Your progress</h2></div><div><button class="btn btn-outline" id="export-progress">Export backup</button> <button class="btn btn-outline" id="import-progress">Restore backup</button> <button class="btn btn-outline" id="reset-progress">Reset progress</button></div></div>
     <div class="stat-grid"><div class="card"><span class="metric">${vals.length}</span><p>Answered</p></div><div class="card"><span class="metric">${correct}</span><p>Correct</p></div><div class="card"><span class="metric">${incorrect}</span><p>Incorrect</p></div><div class="card"><span class="metric">${statAccuracy()}%</span><p>Accuracy</p></div></div>
     <div class="dashboard-grid" style="margin-top:18px"><div class="card"><h3>Weak topics</h3>${weak.length?`<ul class="weak-list">${weak.map(([t,v])=>`<li><span>${escapeHtml(t)}</span><b>${v}%</b></li>`).join("")}</ul>`:`<div class="empty">Practice a few questions to see weak topics.</div>`}</div><div class="card"><h3>Bookmarks</h3><p class="metric">${p.bookmarks.length}</p><a class="btn btn-outline" href="#review">Review incorrect</a></div></div>
     <div class="card" style="margin-top:18px"><h3>Recent examinations</h3>${recent.length?`<div class="cards">${recent.map(r=>`<div class="card"><b>${r.percentage}%</b><p>${r.score}/${r.total} correct</p><small>${new Date(r.at).toLocaleString()}</small></div>`).join("")}</div>`:`<div class="empty">No examinations completed yet.</div>`}</div></section>`;
@@ -171,8 +187,9 @@ function bindRoute(){
   }
   if(location.hash==="#questions"||location.hash==="#review"){
     app.querySelector("#answer-form")?.addEventListener("submit",e=>{
-      e.preventDefault();const q=quizSet[quizIndex];const selected=[...e.target.querySelectorAll("input:checked")].map(i=>i.value);if(!selected.length)return;
-      const correct=q.correctAnswers.length===selected.length&&q.correctAnswers.every(id=>selected.includes(id));saveAnswer(q,selected,correct);render();
+      e.preventDefault();const q=quizSet[quizIndex];if(q.verificationStatus==="uncertain")return;
+      const selected=[...e.target.querySelectorAll("input:checked")].map(i=>i.value);if(!selected.length)return;
+      const result=checkAnswers(q,selected);saveAnswer(q,selected,result.correct);render();
     });
     app.querySelector("#prev-question")?.addEventListener("click",()=>{quizIndex=Math.max(0,quizIndex-1);render()});
     app.querySelector("#next-question")?.addEventListener("click",()=>{quizIndex=(quizIndex+1)%quizSet.length;render()});
@@ -180,7 +197,9 @@ function bindRoute(){
     app.querySelector("#bookmark")?.addEventListener("click",()=>{toggleBookmark(quizSet[quizIndex].id);render()});
     app.querySelector("#topic-filter")?.addEventListener("change",e=>applyFilters());
     app.querySelector("#difficulty-filter")?.addEventListener("change",e=>applyFilters());
+    app.querySelector("#verification-filter")?.addEventListener("change",e=>applyFilters());
     app.querySelector("#question-search")?.addEventListener("input",()=>applyFilters());
+    app.querySelector("#random-question")?.addEventListener("click",()=>{quizSet=[...quizSet].sort(()=>Math.random()-0.5);quizIndex=0;render()});
   }
   if(location.hash==="#exam"){
     app.querySelector("#start-exam")?.addEventListener("click",()=>startExam(Number(app.querySelector("#exam-count").value),Number(app.querySelector("#exam-time").value),app.querySelector("#exam-topic").value));
@@ -190,14 +209,21 @@ function bindRoute(){
     app.querySelector("#exam-prev")?.addEventListener("click",()=>{exam.index--;render()});
     app.querySelector("#exam-next")?.addEventListener("click",()=>{exam.index===exam.questions.length-1?submitExam():exam.index++;render()});
   }
-  if(location.hash==="#dashboard") app.querySelector("#reset-progress")?.addEventListener("click",()=>{if(confirm("Reset all progress?")){localStorage.removeItem("swe-progress");render()}});
+  if(location.hash==="#dashboard"){
+    app.querySelector("#reset-progress")?.addEventListener("click",()=>{if(confirm("Reset all progress?")){localStorage.removeItem("swe-progress");render()}});
+    app.querySelector("#export-progress")?.addEventListener("click",exportProgress);
+    app.querySelector("#import-progress")?.addEventListener("click",()=>app.querySelector("#restore-input")?.click());
+    const input=document.createElement("input");input.type="file";input.accept="application/json";input.id="restore-input";input.hidden=true;
+    input.addEventListener("change",()=>importProgress(input.files[0]));
+    app.appendChild(input);
+  }
   if(location.hash==="#exam"&&exam?.finished){
     app.querySelector("#exam-retake")?.addEventListener("click",()=>{exam=null;clearInterval(examTimer);render()});
   }
 }
 function applyFilters(){
-  const topic=app.querySelector("#topic-filter")?.value||"",difficulty=app.querySelector("#difficulty-filter")?.value||"",term=(app.querySelector("#question-search")?.value||"").toLowerCase();
-  quizSet=questions.filter(q=>(!topic||q.topic===topic)&&(!difficulty||q.difficulty===difficulty)&&(!term||q.question.toLowerCase().includes(term)||q.topic.toLowerCase().includes(term)));
+  const topic=app.querySelector("#topic-filter")?.value||"",difficulty=app.querySelector("#difficulty-filter")?.value||"",verification=app.querySelector("#verification-filter")?.value||"",term=(app.querySelector("#question-search")?.value||"").toLowerCase();
+  quizSet=questions.filter(q=>(!topic||q.topic===topic)&&(!difficulty||q.difficulty===difficulty)&&(!verification||q.verificationStatus===verification)&&(!term||q.question.toLowerCase().includes(term)||q.topic.toLowerCase().includes(term)));
   quizIndex=0;render();
 }
 

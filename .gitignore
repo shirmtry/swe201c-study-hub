@@ -3,6 +3,9 @@ dist/
 .env
 .env.local
 .vercel/
+release/
+test-results/
+playwright-report/
 SWE201c SP26*.webp
 SWE201c SU26*.webp
 .vercel

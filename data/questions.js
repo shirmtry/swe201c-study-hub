@@ -1,4 +1,6 @@
-export const questions = [
+import { importedQuestions } from "./imported-questions.js";
+
+const sourceQuestions = [
   {id:"swe-001",topic:"Development Models",question:"Which software development model can best respond to requirements changes?",type:"single",options:[{id:"a",text:"The V-model"},{id:"b",text:"The Waterfall model"},{id:"c",text:"Agile models"}],correctAnswers:["c"],explanation:"Agile models use iterative, feedback-driven delivery and are designed to accommodate changing requirements.",difficulty:"easy",source:"SWE201c.docx, question 1",verified:true},
   {id:"swe-002",topic:"Development Models",question:"In which model are development activities performed sequentially rather than in iterations?",type:"single",options:[{id:"a",text:"Agile models"},{id:"b",text:"The Waterfall model"}],correctAnswers:["b"],explanation:"The Waterfall model follows sequential phases such as requirements, design, implementation, and testing.",difficulty:"easy",source:"SWE201c.docx, question 2",verified:true},
   {id:"swe-003",topic:"Development Models",question:"Which are limitations of the Waterfall model? Select three.",type:"multiple",options:[{id:"a",text:"Integration issues may remain undetected until the last phase"},{id:"b",text:"Requirement or design misunderstandings may remain undetected until later phases"},{id:"c",text:"It is unsuitable for all big projects"},{id:"d",text:"It is difficult to respond to requirements changes"}],correctAnswers:["a","b","d"],explanation:"Waterfall has sequential integration and change-cost limitations; the repository's answer set does not select the general statement that it is unsuitable for all big projects.",difficulty:"medium",source:"SWE201c.docx, question 3",verified:true},
@@ -40,3 +42,21 @@ export const questions = [
   {id:"swe-039",topic:"Process Models",question:"Which statements are true for the V-model? Select two.",type:"multiple",options:[{id:"a",text:"It is a predictive model"},{id:"b",text:"Testing activities start earlier"},{id:"c",text:"Requirement changes are welcomed in every phase"}],correctAnswers:["a","b"],explanation:"The V-model is predictive and plans verification and validation activities early.",difficulty:"easy",source:"SWE201c.docx, process models",verified:true},
   {id:"swe-040",topic:"Process Models",question:"Which model might result in building something different from the original plan?",type:"single",options:[{id:"a",text:"Adaptive models"},{id:"b",text:"V-model"},{id:"c",text:"Waterfall"}],correctAnswers:["a"],explanation:"Adaptive models intentionally respond to uncertainty and newly learned requirements.",difficulty:"easy",source:"SWE201c.docx, process models",verified:true}
 ];
+
+const normalizedSourceQuestions = sourceQuestions.map(question => ({
+  ...question,
+  verificationStatus: question.verificationStatus || (question.verified ? "verified" : "unverified"),
+  contentType: question.contentType || "source-derived"
+}));
+
+const byText = new Set(normalizedSourceQuestions.map(q =>
+  q.question.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim()
+));
+const newImportedQuestions = importedQuestions.filter(q => {
+  const key = q.question.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+  if (byText.has(key)) return false;
+  byText.add(key);
+  return true;
+});
+
+export const questions = [...normalizedSourceQuestions, ...newImportedQuestions];

@@ -6,11 +6,13 @@
 - Unit tests: `npm test`
 - Production build: `npm run build`
 - Local HTTP smoke test: homepage requested on port 4173
+- Playwright end-to-end smoke tests
 
 ## Results
 - Syntax checks: passed
-- Question validation: 40 questions, 0 errors
-- Unit tests: 5 passed, 0 failed
+- Question validation: 284 questions, 0 errors
+- Unit tests: 9 passed, 0 failed
+- End-to-end tests: 3 passed, 0 failed
 - Production build: passed
 - Local HTTP: status 200
 
@@ -22,6 +24,5 @@
 - Source references and explanations
 
 ## Known limitations
-- No automated browser/DOM suite was available
-- Mobile layout is responsive but was not visually captured by browser automation
+- Mobile layout was not visually captured in a physical-device matrix
 - Image-only exam questions are not automatically OCR-tested

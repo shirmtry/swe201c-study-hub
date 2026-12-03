@@ -1,0 +1,14 @@
+.git
+node_modules
+release
+test-results
+playwright-report
+*.jpg
+*.PNG
+*.png
+*.webp
+*.pdf
+*.docx
+*.pptx
+dist/win-*
+*.exe

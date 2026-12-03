@@ -8,6 +8,48 @@
     "start": "node server.js",
     "build": "node scripts/build.js",
     "test": "node --test tests/*.test.js",
-    "validate": "node scripts/validate-questions.js"
+    "validate": "node scripts/validate-questions.js",
+    "test:e2e": "playwright test",
+    "electron": "electron .",
+    "dist": "electron-builder --win",
+    "dist:portable": "electron-builder --win portable",
+    "dist:setup": "electron-builder --win nsis"
+  },
+  "main": "electron/main.cjs",
+  "build": {
+    "appId": "com.shirmtry.swe201cstudyhub",
+    "productName": "SWE201c Study Hub",
+    "asar": true,
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "electron/**/*",
+      "index.html",
+      "styles.css",
+      "app.js",
+      "data/**/*"
+    ],
+    "win": {
+      "target": [
+        {"target": "nsis", "arch": ["x64"]},
+        {"target": "portable", "arch": ["x64"]}
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "artifactName": "SWE201c-Setup.exe"
+    },
+    "portable": {
+      "artifactName": "SWE201c-Portable.exe"
+    }
+  },
+  "devDependencies": {
+    "electron": "^39.2.7",
+    "electron-builder": "^26.0.12",
+    "@playwright/test": "^1.57.0"
   }
 }
