@@ -49,20 +49,20 @@ Issues: No browser automation suite.
 Evidence: All Node tests pass.
 
 ## Phase 7 — Deployment
-Status: IN PROGRESS
-Work completed: Vercel CLI authenticated, Vercel configuration created.
+Status: COMPLETED
+Work completed: Vercel CLI authenticated, production build deployed and confirmed READY.
 Files created: vercel.json, DEPLOYMENT_REPORT.md
 Tests: Local HTTP smoke test
-Issues: Public deployment result pending.
-Evidence: Vercel account shirmtry.
+Issues: Browser automation was unavailable for visual checks.
+Evidence: https://swe201c.vercel.app
 
 ## Phase 8 — GitHub
-Status: IN PROGRESS
-Work completed: GitHub CLI authenticated.
+Status: COMPLETED
+Work completed: GitHub CLI authenticated and separate public repository created.
 Files created: None yet
 Tests: None
-Issues: Repository creation and push pending.
-Evidence: GitHub account shirmtry.
+Issues: None.
+Evidence: https://github.com/shirmtry/swe201c-study-hub
 
 ## Phase 9 — Documentation
 Status: COMPLETED

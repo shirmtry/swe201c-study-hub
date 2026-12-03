@@ -3,7 +3,7 @@
 ## Windows PowerShell
 
 ```powershell
-git clone <YOUR_PROJECT_REPOSITORY>
+git clone https://github.com/shirmtry/swe201c-study-hub.git
 cd SWE201c
 npm run dev
 ```

@@ -8,7 +8,11 @@
 - Output directory: dist
 
 ## Status
-Deployment initiated only after local build and HTTP verification. Public URL and production confirmation will be added after `vercel --prod` completes.
+Deployment succeeded and Vercel confirmed READY.
+
+- Deployment URL: https://swe201c-qi11qh6hb-shirmtrys-projects.vercel.app
+- Production alias: https://swe201c.vercel.app
+- Deployment ID: dpl_4mTDePHUUWbrMBrrsSZKt6Nd8d6J
 
 ## Local smoke test
 - Homepage: HTTP 200
@@ -16,5 +20,4 @@ Deployment initiated only after local build and HTTP verification. Public URL an
 - Static production build: dist/
 
 ## Known limitations
-- Public deployment remains pending final CLI confirmation
 - Browser automation was unavailable for visual and console verification

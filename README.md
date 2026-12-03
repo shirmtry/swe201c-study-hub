@@ -53,6 +53,8 @@ Forty verified questions are included from the repository's extracted SWE201c co
 
 ## Source
 - Original: https://github.com/minhmchn/SWE201c
+- Platform repository: https://github.com/shirmtry/swe201c-study-hub
+- Live platform: https://swe201c.vercel.app
 - Local platform: C:\Users\dinht\Desktop\my-vibe-project\SWE201c
 
 ## Limitations
