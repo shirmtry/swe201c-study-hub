@@ -1,0 +1,73 @@
+# SWE201c Project Progress
+
+## Phase 1 — Repository Discovery
+Status: COMPLETED
+Work completed: Upstream cloned and existing workspace preserved.
+Files created: SWE201c-extracted.md
+Tests: None
+Issues: Repository is primarily documents and images, not source code.
+Evidence: Git main branch at 09f71a4; 331 upstream files inventoried.
+
+## Phase 2 — Course Analysis
+Status: COMPLETED
+Work completed: Primary course text and exam document extracted; topics and source-derived questions identified.
+Files created: PROJECT_ANALYSIS.md, docs/COURSE_MAP.md
+Tests: Question validation
+Issues: Image-only questions cannot be transcribed reliably without OCR and no OCR engine was available.
+Evidence: 40 validated source-derived questions.
+
+## Phase 3 — Website
+Status: COMPLETED
+Work completed: Responsive study hub with home, materials, question bank, dashboard, review, and source pages.
+Files created: index.html, styles.css, app.js
+Tests: Local HTTP smoke test
+Issues: Browser automation was not available in this shell.
+Evidence: HTTP 200 on local server.
+
+## Phase 4 — Question Bank
+Status: COMPLETED
+Work completed: Multiple-answer and single-answer support, explanations, topic filters, search, bookmarks, and incorrect-answer storage.
+Files created: data/questions.js
+Tests: 5 unit tests
+Issues: Verified questions are a curated subset, not every image in the archive.
+Evidence: npm run validate; 40 questions, 0 errors.
+
+## Phase 5 — Implementation
+Status: COMPLETED
+Work completed: Timed randomized exam, automatic scoring, topic performance, local progress persistence, and answer review.
+Files created: app.js
+Tests: Pending browser automation
+Issues: Full visual browser testing requires external browser tooling.
+Evidence: Static build generated.
+
+## Phase 6 — Testing
+Status: COMPLETED
+Work completed: Syntax checks, question validation, unit tests, and production build.
+Files created: TEST_REPORT.md
+Tests: 5 passed
+Issues: No browser automation suite.
+Evidence: All Node tests pass.
+
+## Phase 7 — Deployment
+Status: IN PROGRESS
+Work completed: Vercel CLI authenticated, Vercel configuration created.
+Files created: vercel.json, DEPLOYMENT_REPORT.md
+Tests: Local HTTP smoke test
+Issues: Public deployment result pending.
+Evidence: Vercel account shirmtry.
+
+## Phase 8 — GitHub
+Status: IN PROGRESS
+Work completed: GitHub CLI authenticated.
+Files created: None yet
+Tests: None
+Issues: Repository creation and push pending.
+Evidence: GitHub account shirmtry.
+
+## Phase 9 — Documentation
+Status: COMPLETED
+Work completed: README, setup guide, reports, solution guide, learning notes, and course map.
+Files created: README.md and docs/
+Tests: Not applicable
+Issues: None
+Evidence: Documentation is present in workspace.
