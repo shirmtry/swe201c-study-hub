@@ -84,5 +84,5 @@ Evidence: Documentation is present in workspace.
 | 8 | Windows desktop application | COMPLETED |
 | 9 | GitHub management | COMPLETED |
 | 10 | Windows EXE build | COMPLETED |
-| 11 | GitHub Release | IN PROGRESS |
-| 12 | Documentation and final report | IN PROGRESS |
+| 11 | GitHub Release | COMPLETED |
+| 12 | Documentation and final report | COMPLETED |

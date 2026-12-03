@@ -27,7 +27,9 @@ Size: 93951255 bytes
 SHA-256: 23F2AAC39184E9A69021702AFE523B4DC2434BA655F3A5B1B4893B14D0317D5B
 
 ## 7. GitHub Release
-Pending final source commit and release upload. The local binaries and checksums are ready.
+https://github.com/shirmtry/swe201c-study-hub/releases/tag/v1.0.0
+
+Attached assets: SWE201c-Setup.exe and SWE201c-Portable.exe.
 
 ## 8. Course Content
 - Total question-bank records: 284
@@ -109,4 +111,4 @@ npm run dist
 - Portable executable: COMPLETED
 - Packaged launch tests: COMPLETED
 - GitHub source synchronization: COMPLETED after final commit/push
-- GitHub Release: IN PROGRESS
+- GitHub Release: COMPLETED
