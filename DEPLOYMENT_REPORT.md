@@ -24,7 +24,15 @@ Updated: 2026-12-04
 
 ## Deployment steps
 
-1. Stage only the intended files; never stage `.env` or `SWE201c-source`.
-2. Commit and push to the configured remotes.
-3. Run `npx vercel --prod --yes`.
-4. Verify the public site opens without login and test sample FE and PE pages.
+1. Staged only the intended files; `.env` and `SWE201c-source` were excluded.
+2. Committed as `8c150ca` and pushed to the `platform` remote. `origin`
+   rejected the push with HTTP 403 (no permission on `minhmchn/SWE201c`).
+3. Ran `npx vercel --prod --yes`; deployment
+   `dpl_FkpbMVDArh9PNWU3dp1iayEBaJYe` is READY and aliased to
+   https://swe201c.vercel.app.
+4. Verified the public site without login: home, `data/index.json`, an FE exam
+   JSON, and a PE exam JSON returned 200; the library showed 12 cards; an FE
+   set rendered 50 questions with explanations hidden by default; a PE set
+   rendered 5 questions with collapsed sections and no timer.
+5. `/api/images` returns the static HTML shell, confirming there is no
+   serverless API function in production.

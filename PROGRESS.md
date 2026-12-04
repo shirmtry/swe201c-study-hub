@@ -10,7 +10,8 @@ Updated: 2026-12-04
 - The viewer, Vietnamese UI, default-hidden explanations, PE study-only mode,
   and the "Điểm cần nhớ" page are complete.
 - Production/Vercel is a static JSON deployment with no API-key dependency.
-- Remaining work: commit, push, deploy, and verify the live site.
+- Committed, pushed to the `platform` remote, deployed, and verified in
+  production. The `origin` remote rejected the push with HTTP 403.
 
 ## Step 1: image support
 
@@ -102,16 +103,23 @@ Updated: 2026-12-04
 - Existing public site: https://swe201c.vercel.app
 - Vercel CLI and GitHub CLI are authenticated.
 - Remotes:
-  - `origin` = https://github.com/minhmchn/SWE201c.git
-  - `platform` = https://github.com/shirmtry/swe201c-study-hub.git
-- Next: inspect `git status`, stage only intended files, commit, push, deploy
-  with `npx vercel --prod --yes`, then verify the live site and sample FE/PE
-  pages.
+  - `origin` = https://github.com/minhmchn/SWE201c.git (push denied: HTTP 403,
+    authenticated account lacks permission)
+  - `platform` = https://github.com/shirmtry/swe201c-study-hub.git (pushed)
+- Production deployment:
+  - Commit: `8c150ca` (`feat: add FE and PE solved-exam library with static deploy`)
+  - Deploy: `npx vercel --prod --yes`
+  - Vercel deployment: `dpl_FkpbMVDArh9PNWU3dp1iayEBaJYe`
+  - Alias: https://swe201c.vercel.app
+- Production smoke test passed: home, index, FE JSON, PE JSON, 12 library
+  cards, 50 FE questions with hidden explanations by default, 5 PE questions
+  with collapsed sections, and no exam timer.
 
 ## Next steps
 
-1. Stage only intended files (never `git add -A`, never `.env`, never
-   `SWE201c-source`).
-2. Commit and push to the configured remotes.
-3. Deploy to production with `npx vercel --prod --yes`.
-4. Verify the public site opens without login and test sample FE and PE pages.
+1. Resolve GitHub permission for `minhmchn/SWE201c` if the `origin` remote must
+   also receive this commit.
+2. Keep the 29 low-confidence bank items and flagged short sets under manual
+   review.
+3. Rerun `npm test`, `npm run validate`, `npm run build`, `npm run build:web`,
+   and `npm run test:e2e` after any future data or viewer change.

@@ -10,8 +10,8 @@ Updated: 2026-12-04
   Five FE exam sets (222 questions) and seven PE study sets (33 questions) are
   now in `data/solved-exams/` and listed in `data/index.json`.
 - Step 5 (FE/PE viewer, default-hidden explanations, Vietnamese UI, and the
-  "Điểm cần nhớ" page) is complete. Steps 6-7 (checks, commit, deploy) are in
-  progress.
+  "Điểm cần nhớ" page) is complete. Steps 6-7 (checks, commit, deploy) are
+  complete; the production site was verified after deployment.
 - The `SWE201c-source` archive was read only; no source file was modified or
   deleted.
 - The web production build serves static JSON only. The AgentRouter image
@@ -314,16 +314,22 @@ pass; the Step 3 sample did not resolve them.
 
 ## Deployment status
 
-- The existing production site is public.
+- Deployed to production with `npx vercel --prod --yes`; the alias
+  https://swe201c.vercel.app is live.
 - `vercel.json` is a static build configuration only; no API rewrites or
   serverless functions are configured, and `api/` was removed.
-- Deployment is performed with `npx vercel --prod --yes` after the verified
-  commit and push from Step 7.
+- Production verification: home, `data/index.json`, an FE exam JSON, a PE exam
+  JSON, 12 library cards, a 50-question FE render, and a 5-question PE render
+  all returned expected content. The PE sections were collapsed and no exam
+  timer was present.
+- The `platform` remote accepted the commit. The `origin` remote rejected the
+  push with HTTP 403 because the authenticated GitHub account lacks permission
+  on `minhmchn/SWE201c`.
 - The source repository is public but has no license metadata. The user
   confirmed ownership or redistribution permission for the materials.
 
 ## Next step
 
-All FE and PE groups that can be extracted from readable source material are
-complete. The remaining Step 7 work is to stage only the intended files,
-commit, push, deploy, and verify the live FE/PE routes.
+Keep the 29 low-confidence bank items and the flagged short sets under manual
+review. Any future re-extraction should update `REPORT.md` and rerun the full
+validation suite.

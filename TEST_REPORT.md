@@ -36,4 +36,6 @@ completed successfully.
   content blocking were not tested.
 - Some source scans are incomplete. Those FE/PE sets are short and flagged with
   `parseWarning`; they are not padded.
-- Production verification happens after the Step 7 deployment.
+- Production was verified after deployment: 12 library cards, a 50-question FE
+  render, a 5-question PE render, hidden explanations by default, collapsed PE
+  sections, and no exam timer.
