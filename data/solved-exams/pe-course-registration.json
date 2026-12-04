@@ -1,0 +1,214 @@
+{
+  "exam_id": "pe-course-registration",
+  "exam_name": "PE Final - Course Registration (Wylie College)",
+  "exam_type": "PE",
+  "source": "Các dạng đề PE/Final",
+  "question_count": 4,
+  "extracted_at": "2026-12-04",
+  "extraction": {
+    "method": "OCR text layer trong SWE201c-source/data/raw/Các dạng đề PE/Final",
+    "vision_model": null,
+    "vision_model_note": "AgentRouter trả HTTP 401 nên không gửi request vision. Nội dung lấy từ lớp OCR/DOCX trong SWE201c-source.",
+    "answer_key": "Không có answer key. Bài giải tự luận được xây dựng từ case study và kiến thức chuẩn của môn SWE201c.",
+    "solve_passes": "Pass 1: đọc case study và liệt kê yêu cầu. Pass 2: kiểm tra lại theo tiêu chí của từng câu. Pass 3: rà soát tính nhất quán giữa yêu cầu, user story và story map."
+  },
+  "scenario": {
+    "title": "Course Registration Requirements - Wylie College",
+    "context": [
+      "As the head of information systems for Wylie College you are tasked with developing a new student registration system. The college would like a new client-server system to replace its much older system developed around mainframe technology. The new system will allow students to register for courses and view report cards from personal computers attached to the campus LAN. Professors will be able to access the system to sign up to teach courses as well as record grades.",
+      "Due to a decrease in federal funding, the college cannot afford to replace the entire system at once. The college will keep the existing course catalog database where all course information is maintained. This database is an Ingres relational database running on a DEC VAX. Fortunately the college has invested in an open SQL interface that allows access to this database from college's Unix servers. The legacy system performance is rather poor, so the new system must ensure that access to the data on the legacy system occurs in a timely manner. The new system will access course information from the legacy database but will not update it. The registrar's office will continue to maintain course information through another system.",
+      "At the beginning of each semester, students may request a course catalogue containing a list of course offerings for the semester. Information about each course, such as professor, department, and prerequisites, will be included to help students make informed decisions.",
+      "The new system will allow students to select four course offerings for the coming semester. In addition, each student will indicate two alternative choices in case the student cannot be assigned to a primary selection. Course offerings will have a maximum of ten students and a minimum of three students. A course offering with fewer than three students will be canceled. For each semester, there is a period of time that students can change their schedule.",
+      "Students must be able to access the system during this time to add or drop courses. Once the registration process is completed for a student, the registration system sends information to the billing system so the student can be billed for the semester. If a course fills up during the actual registration process, the student must be notified of the change before submitting the schedule for processing.",
+      "At the end of the semester, the student will be able to access the system to view an electronic report card. Since student grades are sensitive information, the system must employ extra security measures to prevent unauthorized access.",
+      "Professors must be able to access the on-line system to indicate which courses they will be teaching. They will also need to see which students signed up for their course offerings. In addition, the professors will be able to record the grades for the students in each class.",
+      "To start with, the team working on this project consists of 4 developers, 2 QA and a Team Lead. The team may be supported from IT department of the College in understanding the terms of this business."
+    ]
+  },
+  "warnings": [
+    "Đề gốc chỉ có 2 ảnh OCR; phần đầu case study và câu hỏi đã đọc được, không có bài giải chính thức.",
+    "Đáp án là bài tự giải theo case study, không phải answer key của giảng viên."
+  ],
+  "questions": [
+    {
+      "id": "pe-course-registration-q1",
+      "number": 1,
+      "type": "essay",
+      "question": "List out 7 functional requirements and 3 non-functional requirements in the new system. (2 points)",
+      "text": "List out 7 functional requirements and 3 non-functional requirements in the new system. (2 points)",
+      "code": null,
+      "answerSource": "Tự giải theo case study + đối chiếu bài làm tham khảo (nếu có)",
+      "confidence": "medium",
+      "topic": "Requirements",
+      "solution": {
+        "steps": [
+          {
+            "title": "Bước 1 - Bám vào actor và luồng nghiệp vụ",
+            "detail": "Đọc case study và liệt kê những việc từng actor phải làm được: sinh viên đăng ký môn, xem bảng điểm; giảng viên đăng ký dạy và nhập điểm; hệ thống gửi dữ liệu sang billing."
+          },
+          {
+            "title": "Bước 2 - Tách functional requirement",
+            "detail": "Functional requirement mô tả hệ thống phải LÀM gì. Mỗi câu nên bắt đầu bằng 'The system shall allow...' và gắn với một actor hoặc luồng nghiệp vụ cụ thể."
+          },
+          {
+            "title": "Bước 3 - Tách non-functional requirement",
+            "detail": "Non-functional requirement mô tả hệ thống phải NHƯ THẾ NÀO: security, performance, compatibility, availability, usability. Trong case này bám vào dữ liệu legacy, bảo mật điểm và môi trường LAN."
+          },
+          {
+            "title": "Bước 4 - Kiểm tra tính đầy đủ",
+            "detail": "Đếm đủ 7 FR và 3 NFR; tránh liệt kê một chức năng thành nhiều dòng chỉ để đủ số lượng."
+          }
+        ],
+        "finalAnswer": "7 functional requirements: (1) The system shall let students request the course catalogue for each semester. (2) The system shall let students select four primary course offerings. (3) The system shall let students indicate two alternative choices. (4) The system shall let students add or drop courses during the schedule-change period. (5) The system shall send registration data to the billing system after registration. (6) The system shall let professors sign up to teach courses and see enrolled students. (7) The system shall let professors record grades and let students view the electronic report card. 3 non-functional requirements: (1) Security - grades and student data must be protected from unauthorized access. (2) Performance - access to the legacy course catalogue must occur in a timely manner despite the poor legacy system. (3) Compatibility - the new client-server system must use the open SQL interface to read the Ingres database on the DEC VAX without updating it.",
+        "mermaid": "flowchart TD\n  A[Student] --> B[Request course catalogue]\n  A --> C[Select 4 primary courses]\n  A --> D[Select 2 alternatives]\n  A --> E[Add or drop courses]\n  A --> F[View report card]\n  P[Professor] --> G[Sign up to teach]\n  P --> H[Record grades]\n  C --> I[Registration system]\n  I --> J[Billing system]",
+        "code": null,
+        "codeLanguage": null
+      },
+      "keyPoints": [
+        "Functional requirement = hệ thống làm gì; non-functional = chất lượng/ràng buộc.",
+        "Mỗi FR phải gắn với actor hoặc luồng nghiệp vụ trong case.",
+        "Security của điểm thi và performance khi đọc legacy DB là hai NFR rất rõ trong đề."
+      ],
+      "commonMistakes": [
+        "Liệt kê chức năng của admin/billing không có trong case.",
+        "Gộp 'đăng ký 4 môn' và 'chọn 2 phương án dự phòng' thành một yêu cầu duy nhất.",
+        "Đưa 'dùng SQL' thành functional requirement thay vì ràng buộc kỹ thuật/non-functional."
+      ],
+      "parseWarning": null,
+      "duplicateGroup": null,
+      "occurrences": 1
+    },
+    {
+      "id": "pe-course-registration-q2",
+      "number": 2,
+      "type": "essay",
+      "question": "Write 2 user stories for student's role and professor's role. (2 points)",
+      "text": "Write 2 user stories for student's role and professor's role. (2 points)",
+      "code": null,
+      "answerSource": "Tự giải theo case study + đối chiếu bài làm tham khảo (nếu có)",
+      "confidence": "medium",
+      "topic": "Requirements",
+      "solution": {
+        "steps": [
+          {
+            "title": "Bước 1 - Chọn đúng actor",
+            "detail": "Đề yêu cầu 2 user stories: một cho student, một cho professor (có thể viết 2 cho mỗi role nếu muốn)."
+          },
+          {
+            "title": "Bước 2 - Dùng template chuẩn",
+            "detail": "As a <role>, I want <goal/feature> so that <benefit>."
+          },
+          {
+            "title": "Bước 3 - Gắn với chức năng đã liệt kê",
+            "detail": "Student gắn với đăng ký môn; professor gắn với nhập điểm để bảng điểm chính xác."
+          }
+        ],
+        "finalAnswer": "Student: As a student, I want to select four primary courses and two alternatives so that I can secure a place in the courses I need for the semester. Professor: As a professor, I want to record grades for the students in my class so that their electronic report cards are accurate at the end of the semester.",
+        "mermaid": "flowchart LR\n  S[Student] --> S1[Select primary and alternative courses]\n  S1 --> S2[Secure a place]\n  P[Professor] --> P1[Record grades]\n  P1 --> P2[Accurate report cards]",
+        "code": null,
+        "codeLanguage": null
+      },
+      "keyPoints": [
+        "User story = role + goal + benefit, không phải mô tả kỹ thuật.",
+        "Benefit phải là giá trị người dùng nhận được, không lặp lại goal."
+      ],
+      "commonMistakes": [
+        "Viết 'As a student, I want a registration page' - thiếu benefit.",
+        "Trộn professor và student vào cùng một story."
+      ],
+      "parseWarning": null,
+      "duplicateGroup": null,
+      "occurrences": 1
+    },
+    {
+      "id": "pe-course-registration-q3",
+      "number": 3,
+      "type": "essay",
+      "question": "Suggest the most suitable software development model to build this system and clarify why you choose this model by the following criteria: (a) requirements characteristics (reliability, types and number of requirements, how often requirements can change, whether they can be defined at an early stage); (b) development team (team size, level of understanding of user requirements); (c) user involvement (Small/Average/Large). (3 points)",
+      "text": "Suggest the most suitable software development model to build this system and clarify why you choose this model by the following criteria: (a) requirements characteristics (reliability, types and number of requirements, how often requirements can change, whether they can be defined at an early stage); (b) development team (team size, level of understanding of user requirements); (c) user involvement (Small/Average/Large). (3 points)",
+      "code": null,
+      "answerSource": "Tự giải theo case study + đối chiếu bài làm tham khảo (nếu có)",
+      "confidence": "medium",
+      "topic": "Software Process Models",
+      "solution": {
+        "steps": [
+          {
+            "title": "Bước 1 - Đọc dấu hiệu chọn model",
+            "detail": "Case nói rõ: không đủ tiền thay toàn bộ hệ thống một lúc, giữ legacy DB, chỉ thay dần; yêu cầu tương đối rõ và có thể chia thành các phần (registration, billing, report card)."
+          },
+          {
+            "title": "Bước 2 - Phân tích requirements",
+            "detail": "Requirements khá ổn định, có thể định nghĩa sớm; số lượng vừa phải; độ tin cậy cao vì có dữ liệu điểm và billing. Tuy nhiên phải tích hợp legacy nên cần kiểm chứng sớm."
+          },
+          {
+            "title": "Bước 3 - Phân tích team và user",
+            "detail": "Team nhỏ (4 dev, 2 QA, 1 lead) nhưng có IT department hỗ trợ hiểu nghiệp vụ. User involvement mức trung bình: registrar và giảng viên tham gia xác nhận nghiệp vụ nhưng không ngồi cùng team hằng ngày."
+          },
+          {
+            "title": "Bước 4 - Kết luận",
+            "detail": "Chọn Incremental: chia hệ thống thành các phần, giao từng phần hoạt động được, vừa phù hợp ngân sách vừa giảm rủi ro tích hợp legacy."
+          }
+        ],
+        "finalAnswer": "Incremental model. Requirements are fairly stable and can be defined early, but the college cannot replace the whole system at once and must keep the legacy catalogue database. The team is small (4 developers, 2 QA, 1 team lead) and is supported by the IT department, so domain understanding is adequate. User involvement is average. Incremental delivery lets the team build the registration flow first, integrate it with the legacy database and billing, get feedback, and then deliver the remaining parts (professor functions, report cards) in later increments.",
+        "mermaid": "flowchart LR\n  R[Requirements] --> D[Design]\n  D --> I[Implement]\n  I --> T[Test]\n  T --> D1[Deliver increment 1: registration]\n  D1 --> D2[Deliver increment 2: professor and grades]\n  D2 --> D3[Deliver increment 3: report card and refinement]",
+        "code": null,
+        "codeLanguage": null
+      },
+      "keyPoints": [
+        "Incremental phù hợp khi không thể thay toàn bộ hệ thống một lúc.",
+        "Legacy integration và billing là lý do cần giao từng phần để kiểm chứng.",
+        "Team nhỏ + domain support vừa đủ để không cần mô hình quá nặng."
+      ],
+      "commonMistakes": [
+        "Chọn Waterfall thuần vì 'requirements rõ' nhưng bỏ qua ràng buộc ngân sách và legacy.",
+        "Chọn Spiral nhưng không có dấu hiệu rủi ro cao cần lặp theo vòng xoắn.",
+        "Nói 'Agile' mà không phân tích team và mức độ tham gia của user."
+      ],
+      "parseWarning": null,
+      "duplicateGroup": null,
+      "occurrences": 1
+    },
+    {
+      "id": "pe-course-registration-q4",
+      "number": 4,
+      "type": "essay",
+      "question": "Draw a story map (at least 3 levels) for the course registration of this system.",
+      "text": "Draw a story map (at least 3 levels) for the course registration of this system.",
+      "code": null,
+      "answerSource": "Tự giải theo case study + đối chiếu bài làm tham khảo (nếu có)",
+      "confidence": "medium",
+      "topic": "Requirements",
+      "solution": {
+        "steps": [
+          {
+            "title": "Bước 1 - Xác định backbone",
+            "detail": "Backbone là các hoạt động lớn của sinh viên: xem catalogue, chọn môn, nộp lịch, thay đổi lịch, xem kết quả."
+          },
+          {
+            "title": "Bước 2 - Chia level",
+            "detail": "Level 1: actor/backbone. Level 2: các bước nghiệp vụ. Level 3: task chi tiết trong từng bước."
+          },
+          {
+            "title": "Bước 3 - Sắp theo thời gian",
+            "detail": "Sinh viên xem catalogue → chọn 4 môn chính + 2 dự phòng → nộp → nhận thông báo nếu môn đầy → thay đổi trong thời gian cho phép → xem bảng điểm."
+          }
+        ],
+        "finalAnswer": "Story map 3 cấp: (1) Student - Course registration. (2) Backbone: View catalogue, Select courses, Submit schedule, Change schedule, View report card. (3) Tasks: filter by department/prerequisite, choose 4 primary, choose 2 alternatives, receive full-course warning, add/drop during change period, view grades.",
+        "mermaid": "flowchart TD\n  A[Student] --> B[Course registration]\n  B --> C[View catalogue]\n  B --> D[Select courses]\n  B --> E[Submit schedule]\n  B --> F[Change schedule]\n  B --> G[View report card]\n  C --> C1[Filter by department]\n  C --> C2[Check prerequisites]\n  D --> D1[Choose 4 primary courses]\n  D --> D2[Choose 2 alternatives]\n  E --> E1[Warn if a course is full]\n  E --> E2[Send data to billing]\n  F --> F1[Add course]\n  F --> F2[Drop course]\n  G --> G1[View semester grades]",
+        "code": null,
+        "codeLanguage": null
+      },
+      "keyPoints": [
+        "Story map cần 3 cấp: backbone, bước nghiệp vụ, task chi tiết.",
+        "Sắp xếp theo trải nghiệm người dùng, không theo module kỹ thuật."
+      ],
+      "commonMistakes": [
+        "Chỉ vẽ một sơ đồ luồng (flowchart) mà không có cấp task.",
+        "Đưa module database/billing thành backbone của sinh viên."
+      ],
+      "parseWarning": null,
+      "duplicateGroup": null,
+      "occurrences": 1
+    }
+  ]
+}

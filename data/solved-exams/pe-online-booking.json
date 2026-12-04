@@ -1,0 +1,207 @@
+{
+  "exam_id": "pe-online-booking",
+  "exam_name": "PE Final Retake Summer 2021 - Online Booking Tool",
+  "exam_type": "PE",
+  "source": "Các dạng đề PE/Final Retake Summer 2021 (kèm (9.5d).docx)",
+  "question_count": 4,
+  "extracted_at": "2026-12-04",
+  "extraction": {
+    "method": "OCR text layer + DOCX (9.5d).docx trong SWE201c-source/data/raw/Final Retake Summer 2021",
+    "vision_model": null,
+    "vision_model_note": "AgentRouter trả HTTP 401 nên không gửi request vision. Nội dung lấy từ lớp OCR/DOCX trong SWE201c-source.",
+    "answer_key": "Không có answer key chính thức; (9.5d).docx là bài làm tham khảo của sinh viên.",
+    "solve_passes": "Pass 1: đọc case study. Pass 2: tự trả lời 4 câu. Pass 3: đối chiếu bài làm tham khảo và kiểm tra số lượng FR/NFR."
+  },
+  "scenario": {
+    "title": "Online Booking Tool (OBT)",
+    "context": [
+      "An Online Booking Tool (OBT) will offer companies the opportunity to book business trips efficiently and manage all associated processes. This solution allows companies to organize, manage and map the entire business travel process in a transparent manner. OBT provides companies with straightforward business travel management software and supports them in optimizing processes and travel costs.",
+      "Travel planning: corporate rates and other rules defined via the rules definition are taken into account. The search results are based on personal preferences and specific company policies. If the trip requires approval, then the designated approver will be asked to give their confirmation.",
+      "Travel booking: specified data is checked in the background when booking a trip. The system independently prompts the user to complete their profile if certain data is missing. Automatically defined remarks are entered in the booking, frequent-flyer cards are displayed and included, and seats are reserved. Ticketing can be carried out via the system or via the existing workflow of a ticketing queue. The traveling party receives a booking confirmation and a calendar entry containing the most important travel information.",
+      "Pre-trip/on-trip: the traveling party may receive additional information about their trip if required. Changes can be made at any time. The latest exchange and refund methods have been integrated and ancillary services have been added.",
+      "Travel expenses: booking details can be transferred directly via the import/export function or indirectly via the corporate card provider to the preferred travel expense report system. All data is transferred during the trip and duplicate entries are removed.",
+      "Report: comprehensive reporting functions, including predefined standard reports, support the responsible travel manager in analyzing and optimizing the business travel process.",
+      "There are 3 types of users: (1) Managers - interact directly with the system, organize plans and modify trip information; assign employees to trips (business or holiday), duration, route, departure and destination; view cost calculation, number of employees and locations. (2) Employees - request absence from an assigned trip; receive notification 3 days in advance; view cost calculation, route and daily details including meeting time/location and hotel. (3) Administrative department - book the trip according to the plan (air tickets, hotel, meeting room, services); cancel bookings in urgent situations such as weather or partner decline; handle payment.",
+      "The team consists of 4 developers, 2 QAs, and a Team Leader. The development team will be supported by the company to understand the business terms but rarely."
+    ]
+  },
+  "warnings": [
+    "Đề gốc có 4 ảnh OCR và file bài làm (9.5d).docx; không có answer key chính thức.",
+    "introduction-to-software-engineering-practice-fe-exam.pdf và 9-pe-swe201c.pdf dùng cùng case Online Booking Tool; được xem là tài liệu trùng/bổ sung, không tạo file trùng.",
+    "Đáp án là bài tự giải, đối chiếu với bài làm tham khảo (9.5d).docx."
+  ],
+  "questions": [
+    {
+      "id": "pe-online-booking-q1",
+      "number": 1,
+      "type": "essay",
+      "question": "List out 6 functional requirements (Administrative department: 2; Managers: 4) and 2 non-functional requirements of the system. (2 points)",
+      "text": "List out 6 functional requirements (Administrative department: 2; Managers: 4) and 2 non-functional requirements of the system. (2 points)",
+      "code": null,
+      "answerSource": "Tự giải + đối chiếu bài làm (9.5d).docx (bài làm tham khảo)",
+      "confidence": "medium",
+      "topic": "Requirements",
+      "solution": {
+        "steps": [
+          {
+            "title": "Bước 1 - Tách đúng actor",
+            "detail": "Đề yêu cầu 2 FR cho Administrative department và 4 FR cho Managers."
+          },
+          {
+            "title": "Bước 2 - Viết FR",
+            "detail": "Administrative department đặt/hủy chuyến và thanh toán; Managers lập kế hoạch, phân công, xem chi phí, báo cáo."
+          },
+          {
+            "title": "Bước 3 - Chọn NFR",
+            "detail": "Data transfer/duplicate removal và search theo preference/policy là hai ràng buộc chất lượng rõ trong case."
+          }
+        ],
+        "finalAnswer": "Administrative department (2 FR): (1) The system shall allow the administrative department to book a trip according to the plan, including flights, hotel, meeting room and related services. (2) The system shall allow the administrative department to cancel bookings in urgent situations (weather, partner decline) and handle the payment process. Managers (4 FR): (3) The system shall allow managers to organize plans and modify trip information. (4) The system shall allow managers to assign employees to a trip and record duration, route, departure and destination. (5) The system shall allow managers to view the cost calculation, number of employees and number of locations. (6) The system shall provide comprehensive reports so managers can analyze and optimize the business travel process. 2 NFR: (1) Data transfer during the trip shall remove duplicate entries. (2) Search results shall reflect personal preferences and specific company policies.",
+        "mermaid": "flowchart TD\n  A[Administrative department] --> A1[Book trip]\n  A --> A2[Cancel and handle payment]\n  M[Managers] --> M1[Organize and modify trip]\n  M --> M2[Assign employees and route]\n  M --> M3[View cost and locations]\n  M --> M4[Analyze reports]\n  N[NFR] --> N1[Remove duplicate entries]\n  N --> N2[Preferences and company policies]",
+        "code": null,
+        "codeLanguage": null
+      },
+      "keyPoints": [
+        "Đúng số lượng: 2 FR cho admin department, 4 FR cho managers.",
+        "NFR bám vào data transfer và search policy."
+      ],
+      "commonMistakes": [
+        "Gộp book và cancel thành một FR.",
+        "Đưa chức năng của employee vào nhóm managers."
+      ],
+      "parseWarning": null,
+      "duplicateGroup": null,
+      "occurrences": 1
+    },
+    {
+      "id": "pe-online-booking-q2",
+      "number": 2,
+      "type": "essay",
+      "question": "Write 2 user stories for the Employees. (1 point)",
+      "text": "Write 2 user stories for the Employees. (1 point)",
+      "code": null,
+      "answerSource": "Tự giải theo case study + đối chiếu bài làm tham khảo (nếu có)",
+      "confidence": "medium",
+      "topic": "Requirements",
+      "solution": {
+        "steps": [
+          {
+            "title": "Bước 1 - Xác định nhu cầu employee",
+            "detail": "Xin vắng mặt trong chuyến được phân công và xem chi tiết/chi phí chuyến đi."
+          },
+          {
+            "title": "Bước 2 - Viết template",
+            "detail": "As an employee, I want ... so that ..."
+          },
+          {
+            "title": "Bước 3 - Nêu benefit",
+            "detail": "Chủ động xử lý việc cá nhân và chuẩn bị cho chuyến đi."
+          }
+        ],
+        "finalAnswer": "1) As an employee, I want to request absence from a trip I am assigned to so that the company can adjust the plan in time. 2) As an employee, I want to view the cost calculation and daily details of my trip so that I can prepare and check what I need to pay.",
+        "mermaid": "flowchart LR\n  E[Employee] --> A[Request absence]\n  A --> P[Company adjusts plan]\n  E --> V[View cost and daily details]\n  V --> R[Prepare for trip]",
+        "code": null,
+        "codeLanguage": null
+      },
+      "keyPoints": [
+        "Employee actor gắn với xin vắng và xem chi tiết chuyến.",
+        "Benefit phải rõ."
+      ],
+      "commonMistakes": [
+        "Viết story cho manager.",
+        "Không nêu benefit."
+      ],
+      "parseWarning": null,
+      "duplicateGroup": null,
+      "occurrences": 1
+    },
+    {
+      "id": "pe-online-booking-q3",
+      "number": 3,
+      "type": "essay",
+      "question": "Suggest the most suitable software development model and clarify why by: (a) requirements characteristics, (b) development team, (c) user involvement. (3 points)",
+      "text": "Suggest the most suitable software development model and clarify why by: (a) requirements characteristics, (b) development team, (c) user involvement. (3 points)",
+      "code": null,
+      "answerSource": "Tự giải + đối chiếu bài làm (9.5d).docx (bài làm tham khảo, kết luận Incremental)",
+      "confidence": "medium",
+      "topic": "Software Process Models",
+      "solution": {
+        "steps": [
+          {
+            "title": "Bước 1 - Phân tích requirements",
+            "detail": "5 key features rõ ràng, requirements chi tiết, độ tin cậy cao vì liên quan chi phí và chính sách công ty."
+          },
+          {
+            "title": "Bước 2 - Phân tích team",
+            "detail": "4 developers, 2 QAs, 1 Team Leader; team nhỏ, được công ty hỗ trợ hiểu nghiệp vụ nhưng 'rarely'."
+          },
+          {
+            "title": "Bước 3 - Phân tích user",
+            "detail": "User involvement small: requirements đã rõ, ít cần người dùng tham gia liên tục."
+          },
+          {
+            "title": "Bước 4 - Kết luận",
+            "detail": "Incremental: chia 5 key features, giao từng phần; requirements đủ rõ để lập kế hoạch nhưng vẫn cần feedback nhẹ."
+          }
+        ],
+        "finalAnswer": "Incremental model. The system is defined by five clear key features, so it can be built in parts. Requirements are detailed and fairly stable, and reliability is high because the tool handles travel costs and company policies. The team is small (4 developers, 2 QAs, 1 team leader) with limited ongoing business support, and user involvement is small. Delivering incrementally lets the team validate each feature with the company while keeping the overall plan predictable.",
+        "mermaid": "flowchart LR\n  R[Requirements] --> D[Design]\n  D --> I[Implement]\n  I --> T[Test]\n  T --> D1[Deliver travel planning]\n  D1 --> D2[Deliver booking and expenses]\n  D2 --> D3[Deliver reporting]",
+        "code": null,
+        "codeLanguage": null
+      },
+      "keyPoints": [
+        "5 key features + requirements rõ => Incremental.",
+        "User involvement small vì requirements đã chi tiết."
+      ],
+      "commonMistakes": [
+        "Chọn Agile thuần dù user involvement nhỏ.",
+        "Không phân tích team size và mức hiểu nghiệp vụ."
+      ],
+      "parseWarning": null,
+      "duplicateGroup": null,
+      "occurrences": 1
+    },
+    {
+      "id": "pe-online-booking-q4",
+      "number": 4,
+      "type": "essay",
+      "question": "Draw a story map (at least 3 levels) for the 'Travel planning' feature. (3 points)",
+      "text": "Draw a story map (at least 3 levels) for the 'Travel planning' feature. (3 points)",
+      "code": null,
+      "answerSource": "Tự giải theo case study + đối chiếu bài làm tham khảo (nếu có)",
+      "confidence": "medium",
+      "topic": "Requirements",
+      "solution": {
+        "steps": [
+          {
+            "title": "Bước 1 - Backbone",
+            "detail": "Travel planning: Set policy/preferences → Search options → Compare → Approval → Confirm plan."
+          },
+          {
+            "title": "Bước 2 - Task chi tiết",
+            "detail": "Nhập điểm đi/đến, ngày, ngân sách; lọc theo company policy; xem kết quả; gửi duyệt; nhận xác nhận."
+          },
+          {
+            "title": "Bước 3 - Sắp theo hành trình",
+            "detail": "Từ nhu cầu đến xác nhận chuyến."
+          }
+        ],
+        "finalAnswer": "Level 1: Travel planning. Level 2: Set preferences/policy, Search connections, Compare options, Request approval, Confirm plan. Level 3: enter origin/destination/dates; apply company rules and personal preferences; view flight/hotel options; select the best individual connection; submit to approver; receive confirmation and calendar entry.",
+        "mermaid": "flowchart TD\n  A[Travel planning] --> B[Set preferences and policy]\n  A --> C[Search connections]\n  A --> D[Compare options]\n  A --> E[Request approval]\n  A --> F[Confirm plan]\n  B --> B1[Origin, destination, dates]\n  B --> B2[Company rules and preferences]\n  C --> C1[Flights, hotels, services]\n  D --> D1[Best individual connection]\n  E --> E1[Approver confirmation]\n  F --> F1[Booking confirmation and calendar]",
+        "code": null,
+        "codeLanguage": null
+      },
+      "keyPoints": [
+        "Travel planning gồm policy, search, compare, approval, confirm.",
+        "Story map phải có 3 cấp."
+      ],
+      "commonMistakes": [
+        "Chỉ vẽ màn hình search.",
+        "Bỏ qua bước approval."
+      ],
+      "parseWarning": null,
+      "duplicateGroup": null,
+      "occurrences": 1
+    }
+  ]
+}

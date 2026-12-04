@@ -1,0 +1,202 @@
+{
+  "exam_id": "pe-mamaspa-theory",
+  "exam_name": "PE Final Spring 2022 Theory - MamaSpa",
+  "exam_type": "PE",
+  "source": "Final Spring 2022 Theory 12h50/Question.docx",
+  "question_count": 4,
+  "extracted_at": "2026-12-04",
+  "extraction": {
+    "method": "DOCX paragraphs trong SWE201c-source/data/raw/Final Spring 2022 Theory 12h50",
+    "vision_model": null,
+    "vision_model_note": "AgentRouter trả HTTP 401 nên không gửi request vision. Nội dung lấy từ lớp OCR/DOCX trong SWE201c-source.",
+    "answer_key": "Không có đề và không có answer key; nội dung là bài làm lý thuyết của sinh viên.",
+    "solve_passes": "Pass 1: đọc toàn bộ Question.docx. Pass 2: tái dựng câu hỏi từ các mục trả lời. Pass 3: đánh dấu low confidence và ghi rõ phần suy luận."
+  },
+  "scenario": {
+    "title": "MamaSpa Management Page - Theory Answer Script",
+    "context": [
+      "Đề/bài làm lý thuyết MamaSpa: xây dựng trang quản lý cho MamaSpa và cho phép khách đặt lịch online. Trang quản lý gồm front-end và back-end.",
+      "Back-end có 3 quyền: Admin - quản lý, quản lý lịch hẹn, quản lý sản phẩm và báo cáo nhân viên; Staff - xem ca làm việc theo tháng/tuần/ngày, xin đổi ca khi có việc gấp, nhận thông báo về dịch vụ/khách hàng đã phục vụ, cập nhật thông tin khách hàng trong ca (thanh toán, gift card, voucher), xem thu nhập theo tháng/năm; User - chỉ dùng dịch vụ và voucher hiển thị trên front-end.",
+      "Bài làm cũng nêu 4 yêu cầu chức năng cho role nhân viên và 2 yêu cầu phi chức năng, cùng hai tình huống nghiệp vụ minh họa chức năng xem ca làm việc và xem thu nhập."
+    ]
+  },
+  "warnings": [
+    "Nhóm này chỉ có một file Question.docx chứa bài làm lý thuyết, không có đề gốc.",
+    "Câu hỏi được suy luận từ các mục Câu 1, 2, 3, 5 của bài làm; Câu 4 bị thiếu trong file gốc.",
+    "Tất cả câu đều confidence=low và có parseWarning vì không có đề gốc để đối chiếu."
+  ],
+  "questions": [
+    {
+      "id": "pe-mamaspa-theory-q1",
+      "number": 1,
+      "type": "essay",
+      "question": "Phân tích yêu cầu chức năng cho trang quản lý MamaSpa với 3 role: Admin, Staff và User. (suy luận từ bài làm)",
+      "text": "Phân tích yêu cầu chức năng cho trang quản lý MamaSpa với 3 role: Admin, Staff và User. (suy luận từ bài làm)",
+      "code": null,
+      "answerSource": "Tự giải theo case study + đối chiếu bài làm tham khảo (nếu có)",
+      "confidence": "low",
+      "topic": "Requirements",
+      "solution": {
+        "steps": [
+          {
+            "title": "Bước 1 - Xác định actor",
+            "detail": "Admin, Staff, User là ba nhóm quyền chính được mô tả trong bài làm."
+          },
+          {
+            "title": "Bước 2 - Liệt kê chức năng từng role",
+            "detail": "Admin quản lý lịch hẹn/sản phẩm/báo cáo; Staff xem ca, đổi ca, nhận thông báo, cập nhật khách hàng, xem thu nhập; User dùng dịch vụ/voucher."
+          },
+          {
+            "title": "Bước 3 - Kiểm tra ranh giới quyền",
+            "detail": "User không được truy cập chức năng quản trị; Staff chỉ thao tác trong phạm vi ca của mình."
+          }
+        ],
+        "finalAnswer": "Admin: quản lý người dùng, lịch hẹn, sản phẩm/dịch vụ, voucher và báo cáo nhân viên. Staff: xem ca làm việc theo tháng/tuần/ngày; gửi yêu cầu đổi ca; nhận thông báo về dịch vụ/khách hàng đã phục vụ; cập nhật thông tin khách hàng trong ca (thanh toán, gift card, voucher); xem thu nhập theo tháng/năm. User: xem dịch vụ/voucher trên front-end và đặt lịch; không truy cập trang quản lý.",
+        "mermaid": "flowchart TD\n  A[Admin] --> A1[Manage users, appointments, products, reports]\n  S[Staff] --> S1[View shifts]\n  S --> S2[Request shift change]\n  S --> S3[Receive service/customer notifications]\n  S --> S4[Update customer payment/voucher]\n  S --> S5[View income]\n  U[User] --> U1[View services and vouchers]\n  U --> U2[Book appointment]",
+        "code": null,
+        "codeLanguage": null
+      },
+      "keyPoints": [
+        "Phân quyền theo role là yêu cầu cốt lõi.",
+        "Staff chỉ thao tác trong phạm vi ca của mình."
+      ],
+      "commonMistakes": [
+        "Cho User truy cập báo cáo/quản lý.",
+        "Gộp Admin và Staff thành một role."
+      ],
+      "parseWarning": "Không có đề gốc; câu hỏi được suy ra từ file Question.docx (bài làm lý thuyết). Nội dung câu 1 lấy từ phần mô tả tình huống.",
+      "duplicateGroup": null,
+      "occurrences": 1
+    },
+    {
+      "id": "pe-mamaspa-theory-q2",
+      "number": 2,
+      "type": "essay",
+      "question": "Liệt kê 4 yêu cầu chức năng cho role nhân viên và 2 yêu cầu phi chức năng của hệ thống. (suy luận từ bài làm)",
+      "text": "Liệt kê 4 yêu cầu chức năng cho role nhân viên và 2 yêu cầu phi chức năng của hệ thống. (suy luận từ bài làm)",
+      "code": null,
+      "answerSource": "Tự giải theo case study + đối chiếu bài làm tham khảo (nếu có)",
+      "confidence": "low",
+      "topic": "Requirements",
+      "solution": {
+        "steps": [
+          {
+            "title": "Bước 1 - Chọn 4 FR cho Staff",
+            "detail": "Xem ca, xin đổi ca, nhận thông báo, cập nhật thông tin khách hàng/thanh toán."
+          },
+          {
+            "title": "Bước 2 - Chọn 2 NFR",
+            "detail": "Tương thích nhiều trình duyệt/ngôn ngữ và quản lý overbooking/color coding."
+          },
+          {
+            "title": "Bước 3 - Kiểm tra",
+            "detail": "4 FR + 2 NFR, không lẫn chức năng Admin."
+          }
+        ],
+        "finalAnswer": "4 FR cho Staff: (1) xem ca làm việc theo tháng/tuần/ngày; (2) gửi yêu cầu đổi ca khi có việc gấp; (3) nhận thông báo về dịch vụ/khách hàng đã phục vụ; (4) cập nhật thông tin khách hàng trong ca, gồm thanh toán, gift card và voucher. 2 NFR: (1) ứng dụng web phải tương thích nhiều trình duyệt (Safari, Firefox, Chrome) và hỗ trợ tiếng Việt, Pháp, Anh; (2) hệ thống phải quản lý overbooking và color coding.",
+        "mermaid": "flowchart LR\n  S[Staff] --> F1[View shifts]\n  S --> F2[Request shift change]\n  S --> F3[Receive notifications]\n  S --> F4[Update customer payment/voucher]\n  N[NFR] --> N1[Cross-browser and multilingual]\n  N --> N2[Overbooking and color coding]",
+        "code": null,
+        "codeLanguage": null
+      },
+      "keyPoints": [
+        "4 FR phải đúng role Staff.",
+        "NFR về browser/ngôn ngữ và overbooking/color coding."
+      ],
+      "commonMistakes": [
+        "Đưa quản lý sản phẩm (Admin) vào FR của Staff.",
+        "Nêu NFR không đo được."
+      ],
+      "parseWarning": "Không có đề gốc; câu hỏi và đáp án được suy ra từ mục Câu 2 của Question.docx.",
+      "duplicateGroup": null,
+      "occurrences": 1
+    },
+    {
+      "id": "pe-mamaspa-theory-q3",
+      "number": 3,
+      "type": "essay",
+      "question": "Mô tả 2 tình huống nghiệp vụ chứng minh chức năng xem ca làm việc và xem thu nhập của Staff. (suy luận từ bài làm)",
+      "text": "Mô tả 2 tình huống nghiệp vụ chứng minh chức năng xem ca làm việc và xem thu nhập của Staff. (suy luận từ bài làm)",
+      "code": null,
+      "answerSource": "Tự giải theo case study + đối chiếu bài làm tham khảo (nếu có)",
+      "confidence": "low",
+      "topic": "Requirements",
+      "solution": {
+        "steps": [
+          {
+            "title": "Bước 1 - Tình huống xem ca",
+            "detail": "Nhân viên nhớ nhầm ca, mở lịch tháng/tuần/ngày để kiểm tra và nhận ra lỗi."
+          },
+          {
+            "title": "Bước 2 - Tình huống xem thu nhập",
+            "detail": "Nhân viên mới nhận lương, mở View income theo tháng/năm để đối chiếu mức lương đã cam kết."
+          },
+          {
+            "title": "Bước 3 - Liên hệ chức năng",
+            "detail": "Mỗi tình huống phải chỉ rõ chức năng nào giúp giải quyết."
+          }
+        ],
+        "finalAnswer": "Tình huống 1: một nhân viên tưởng mình làm ca 16:10-17:40 nhưng thực tế được phân ca 12:50-14:20; khi mở View shifts theo tháng/tuần/ngày, nhân viên thấy lịch đúng và nhận ra mình nhớ nhầm. Tình huống 2: nhân viên mới không đồng ý mức lương; khi mở View income theo tháng/năm, nhân viên đối chiếu đúng mức lương đã cam kết và chấp nhận.",
+        "mermaid": "flowchart LR\n  E1[Employee remembers wrong shift] --> V1[View shifts by month/week/day]\n  V1 --> R1[Recognizes mistake]\n  E2[Employee questions salary] --> V2[View income by month/year]\n  V2 --> R2[Confirms committed salary]",
+        "code": null,
+        "codeLanguage": null
+      },
+      "keyPoints": [
+        "Tình huống phải bám đúng chức năng View shifts và View income.",
+        "Nêu rõ kết quả nghiệp vụ."
+      ],
+      "commonMistakes": [
+        "Kể tình huống không liên quan đến chức năng.",
+        "Không nêu kết quả."
+      ],
+      "parseWarning": "Không có đề gốc; câu hỏi được suy ra từ mục Câu 3 của Question.docx.",
+      "duplicateGroup": null,
+      "occurrences": 1
+    },
+    {
+      "id": "pe-mamaspa-theory-q5",
+      "number": 5,
+      "type": "essay",
+      "question": "Phân tích chất lượng yêu cầu và giải thích vì sao Agile phù hợp với dự án MamaSpa. (suy luận từ bài làm; Câu 4 bị thiếu trong file gốc)",
+      "text": "Phân tích chất lượng yêu cầu và giải thích vì sao Agile phù hợp với dự án MamaSpa. (suy luận từ bài làm; Câu 4 bị thiếu trong file gốc)",
+      "code": null,
+      "answerSource": "Tự giải theo case study + đối chiếu bài làm tham khảo (nếu có)",
+      "confidence": "low",
+      "topic": "Agile",
+      "solution": {
+        "steps": [
+          {
+            "title": "Bước 1 - Phân tích chất lượng yêu cầu",
+            "detail": "Requirements trong bài làm khá rõ nhưng chưa đầy đủ; có thể thay đổi khi khách hàng dùng thử."
+          },
+          {
+            "title": "Bước 2 - Gắn với Agile",
+            "detail": "Working software, customer collaboration, responding to change, short iterations."
+          },
+          {
+            "title": "Bước 3 - Lý do phù hợp",
+            "detail": "Dự án web quản lý có nhiều role và nghiệp vụ đặt lịch; cần feedback sớm từ nhân viên/khách hàng."
+          },
+          {
+            "title": "Bước 4 - Lưu ý",
+            "detail": "Cần bổ sung acceptance criteria và Definition of Done vì requirements ban đầu chưa đầy đủ."
+          }
+        ],
+        "finalAnswer": "Yêu cầu của MamaSpa tương đối rõ ở mức chức năng nhưng chưa đầy đủ và có thể thay đổi khi người dùng thực tế sử dụng. Agile phù hợp vì dự án cần giao phần mềm chạy được sớm để nhân viên và khách hàng feedback, đồng thời cho phép điều chỉnh yêu cầu theo từng vòng lặp. Tuy nhiên cần viết acceptance criteria rõ cho từng user story và duy trì Definition of Done để tránh hiểu sai yêu cầu.",
+        "mermaid": "flowchart LR\n  A[Incomplete requirements] --> B[Short iteration]\n  B --> C[Working software]\n  C --> D[Staff and customer feedback]\n  D --> E[Refine requirements]\n  E --> A",
+        "code": null,
+        "codeLanguage": null
+      },
+      "keyPoints": [
+        "Agile phù hợp khi requirements chưa đầy đủ và cần feedback.",
+        "Cần acceptance criteria/Definition of Done."
+      ],
+      "commonMistakes": [
+        "Nói Agile phù hợp chỉ vì 'linh hoạt' mà không gắn case.",
+        "Bỏ qua việc requirements ban đầu chưa đầy đủ."
+      ],
+      "parseWarning": "Không có đề gốc; file Question.docx chỉ có Câu 1, 2, 3, 5 (thiếu Câu 4). Câu 5 được suy ra từ phần phân tích chất lượng yêu cầu và Agile trong bài làm.",
+      "duplicateGroup": null,
+      "occurrences": 1
+    }
+  ]
+}

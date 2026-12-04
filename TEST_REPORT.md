@@ -1,28 +1,39 @@
-# SWE201c Test Report
+# Test Report
 
-## Executed
-- JavaScript syntax checks: `node --check app.js`, `node --check data/questions.js`
-- Question validation: `npm run validate`
-- Unit tests: `npm test`
-- Production build: `npm run build`
-- Local HTTP smoke test: homepage requested on port 4173
-- Playwright end-to-end smoke tests
+Updated: 2026-12-04
 
 ## Results
-- Syntax checks: passed
-- Question validation: 284 questions, 0 errors
-- Unit tests: 9 passed, 0 failed
-- End-to-end tests: 3 passed, 0 failed
-- Production build: passed
-- Local HTTP: status 200
 
-## Tests added
-- Unique question IDs
-- Correct-answer IDs exist
-- Single-answer cardinality
-- Multiple-answer cardinality
-- Source references and explanations
+- `npm run build`: passed; Electron installer and portable targets produced.
+- `npm run build:web`: passed; static production files generated in `dist/`.
+- `npm test`: 24 passed, 0 failed.
+- `npm run validate`: 284 bank questions and 12 solved exams (255 questions)
+  validated, 0 errors.
+- `npm run test:e2e`: 6 passed, 0 failed.
 
-## Known limitations
-- Mobile layout was not visually captured in a physical-device matrix
-- Image-only exam questions are not automatically OCR-tested
+## Browser flows covered
+
+- Vietnamese home, materials, question bank, "Điểm cần nhớ", and dashboard.
+- Practice answer checking and bookmarking.
+- Explanations hidden by default, show/hide toggle, and localStorage persistence.
+- Incorrect-answer review and retry; corrected items leave the incorrect queue.
+- Ten-question mock exam submission and score metrics.
+- Solved-exam library lists both FE and PE sets.
+- PE study mode shows the scenario and collapsed solution sections; it has no
+  timer, answer input, or score-submission controls.
+- Web build hides the AI Vision nav and shows a static unavailable page instead
+  of calling AgentRouter.
+
+## Build warnings
+
+Electron Builder reported missing package description/author, default icon,
+unsigned binaries, and duplicate dependency references. The build still
+completed successfully.
+
+## Limits
+
+- No request was sent to AgentRouter; API key validity and model-specific
+  content blocking were not tested.
+- Some source scans are incomplete. Those FE/PE sets are short and flagged with
+  `parseWarning`; they are not padded.
+- Production verification happens after the Step 7 deployment.

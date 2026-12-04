@@ -1,0 +1,418 @@
+{
+  "exam_id": "pe-campus-automation",
+  "exam_name": "PE Final Fall 2021 - Ronald University Campus Automation",
+  "exam_type": "PE",
+  "source": "Các dạng đề PE/Final Fall 2021",
+  "question_count": 9,
+  "extracted_at": "2026-12-04",
+  "extraction": {
+    "method": "OCR text layer trong SWE201c-source/data/raw/Các dạng đề PE/Final Fall 2021",
+    "vision_model": null,
+    "vision_model_note": "AgentRouter trả HTTP 401 nên không gửi request vision. Nội dung lấy từ lớp OCR/DOCX trong SWE201c-source.",
+    "answer_key": "Không có answer key. Bài giải tự luận dựa trên case study và lý thuyết Agile/requirements/architecture.",
+    "solve_passes": "Pass 1: bóc tách case study và câu hỏi. Pass 2: trả lời từng tiêu chí. Pass 3: đối chiếu với Fall Retake 2021 để bảo đảm không bỏ sót câu."
+  },
+  "scenario": {
+    "title": "Ronald University Campus Automation",
+    "context": [
+      "A Ronald university would like to automate various academic and administrative activities of the institute. Users of the campus automation software include students, faculty members, administrative staff members, and sometimes the general public who wish to access information about the institute.",
+      "The system shall have 4 main sections: Academic activities management, Administrative activities management, Accounting and Finance management, Facilities management.",
+      "You are required to lead this project but only implement 1 section in the first phase. The Academic activities management should be finished on time and within budget, but it is even more important to provide high-quality service and avoid any potential technical or user problems after implementation.",
+      "The team to work on this project has 4 developers, 2 testers. Most of the developers and testers have offices on different floors of the building and generally work in their office. The team members have some experience in web development but none in mobile development. Nobody on the team has performance testing experience or User experience expertise. In addition, they are not familiar with engineering practices like automated testing, continuous integration, etc.",
+      "The business stakeholders who wrote the high-level vision for the web application are going to help refine or define the user needs. They currently sit in a different building. They are working on writing detailed requirements and planning to hand them off to you in 2 weeks.",
+      "Academic program: Enrolling new students - for external users who have not an account of Ronald University, the system would provide an online application form that is filled in by the applicant. Course registration - login by registered account and register for courses for one semester. The student shall pay the course fee through a banking account. During course registration an estimate of 10,000 students should be able to register over an interval of 2 days. Evaluation and Grading - Lecturer shall be able to import progress marks; the CSV or Excel file format is required. They also give marks directly on the Web form. Viewing and printing grade reports - the system should provide the reports for Students/Academic departments after they are logged in to the system.",
+      "Student Information: Student records management. Training and Placement: Displaying schedules of campus interviews, putting up shortlists, and declaring results."
+    ]
+  },
+  "warnings": [
+    "Đề gốc có 3 ảnh OCR; nội dung câu hỏi đã đọc được đầy đủ.",
+    "Fall Retake 2021 dùng cùng case Ronald University nhưng đổi bối cảnh mobile/web và bị lỗi OCR nặng; được xem là biến thể của đề này, không tạo file trùng.",
+    "Không có answer key chính thức; đáp án là bài tự giải."
+  ],
+  "questions": [
+    {
+      "id": "pe-campus-automation-q1",
+      "number": 1,
+      "type": "essay",
+      "question": "What software development methodology would you suggest for this situation and why? Explain by requirements characteristics: reliability, types and number of requirements, how often the requirements can change, and whether they can be defined at an early stage. (1 point)",
+      "text": "What software development methodology would you suggest for this situation and why? Explain by requirements characteristics: reliability, types and number of requirements, how often the requirements can change, and whether they can be defined at an early stage. (1 point)",
+      "code": null,
+      "answerSource": "Tự giải theo case study + đối chiếu bài làm tham khảo (nếu có)",
+      "confidence": "medium",
+      "topic": "Software Process Models",
+      "solution": {
+        "steps": [
+          {
+            "title": "Bước 1 - Nhận diện phạm vi",
+            "detail": "Chỉ làm 1 section (Academic activities management) trong phase 1, các section còn lại để sau. Đây là dấu hiệu chia hệ thống thành phần."
+          },
+          {
+            "title": "Bước 2 - Đánh giá requirements",
+            "detail": "Stakeholders đang viết detailed requirements và bàn giao sau 2 tuần, nên requirements tương đối rõ nhưng chưa hoàn tất. Số lượng requirement trung bình, độ tin cậy cao vì có học phí/điểm."
+          },
+          {
+            "title": "Bước 3 - Đánh giá khả năng thay đổi",
+            "detail": "Khi triển khai web cho nhiều actor, requirements có thể thay đổi sau khi stakeholders xem bản chạy thử; không nên khóa cứng mọi thứ."
+          },
+          {
+            "title": "Bước 4 - Kết luận",
+            "detail": "Chọn Incremental (có thể kết hợp review/feedback): giao Academic section trước, các section sau bổ sung dần. Nếu requirements thực sự ổn định sau 2 tuần, có thể dùng Waterfall cho từng section, nhưng tổng thể vẫn là incremental."
+          }
+        ],
+        "finalAnswer": "Incremental model (with short feedback loops). The project is explicitly split into four sections and only the Academic section is funded for phase 1, so the team can deliver one working section first and add the others later. Requirements are being detailed by stakeholders and handed over in two weeks, so they can mostly be defined early but may still change after review. Reliability is high because the system handles course fees and grades. The number of requirements is moderate and the changes are expected to be limited after the hand-off, which makes an incremental plan-driven approach suitable.",
+        "mermaid": "flowchart LR\n  S1[Phase 1: Academic section] --> R1[Review with stakeholders]\n  R1 --> S2[Phase 2: Administrative section]\n  S2 --> S3[Phase 3: Accounting and Finance]\n  S3 --> S4[Phase 4: Facilities]",
+        "code": null,
+        "codeLanguage": null
+      },
+      "keyPoints": [
+        "Chỉ làm 1 section ở phase 1 là dấu hiệu rõ nhất của Incremental.",
+        "Requirements bàn giao sau 2 tuần => có thể define sớm nhưng vẫn cần feedback.",
+        "Học phí và điểm => reliability cao."
+      ],
+      "commonMistakes": [
+        "Chọn Agile thuần vì thấy chữ 'stakeholders' nhưng bỏ qua việc requirements đang được viết rất chi tiết.",
+        "Chọn Waterfall cho toàn bộ 4 section dù đề nói chỉ làm 1 section trước.",
+        "Không phân tích đủ 4 tiêu chí requirements."
+      ],
+      "parseWarning": null,
+      "duplicateGroup": null,
+      "occurrences": 1
+    },
+    {
+      "id": "pe-campus-automation-q2",
+      "number": 2,
+      "type": "essay",
+      "question": "Analyse the development team: team size and the developers' level of understanding of user requirements. (0.5 point)",
+      "text": "Analyse the development team: team size and the developers' level of understanding of user requirements. (0.5 point)",
+      "code": null,
+      "answerSource": "Tự giải theo case study + đối chiếu bài làm tham khảo (nếu có)",
+      "confidence": "medium",
+      "topic": "Software Process Models",
+      "solution": {
+        "steps": [
+          {
+            "title": "Bước 1 - Đếm team",
+            "detail": "4 developers + 2 testers; các thành viên làm việc ở văn phòng, khác tầng."
+          },
+          {
+            "title": "Bước 2 - Đánh giá kinh nghiệm",
+            "detail": "Có kinh nghiệm web, không có mobile; thiếu performance testing và UX; chưa quen automated testing/CI."
+          },
+          {
+            "title": "Bước 3 - Đánh giá hiểu requirements",
+            "detail": "Stakeholders hỗ trợ refine, nhưng ở building khác và chỉ hand-off sau 2 tuần; team chưa có kinh nghiệm domain giáo dục."
+          }
+        ],
+        "finalAnswer": "Team size is small: 4 developers and 2 testers. The team has some web experience but no mobile experience, no performance-testing or UX expertise, and is not familiar with automated testing or continuous integration. Their understanding of the user requirements is therefore only average at the start: they depend on the stakeholders who are in another building and will hand over detailed requirements in two weeks. The team needs domain support, lightweight documentation, and time to learn testing/CI practices.",
+        "mermaid": "flowchart TD\n  T[Team] --> D[4 developers]\n  T --> Q[2 testers]\n  T --> W[Web experience]\n  T --> M[No mobile experience]\n  T --> P[No performance/UX expertise]\n  T --> C[No automated testing/CI]\n  T --> U[Average domain understanding]",
+        "code": null,
+        "codeLanguage": null
+      },
+      "keyPoints": [
+        "Team nhỏ nhưng thiếu nhiều kỹ năng chuyên biệt.",
+        "Hiểu requirements ở mức trung bình vì phụ thuộc stakeholder ở building khác."
+      ],
+      "commonMistakes": [
+        "Nói team 'có kinh nghiệm đầy đủ' vì có 4 dev.",
+        "Bỏ qua việc thiếu performance testing/UX/CI."
+      ],
+      "parseWarning": null,
+      "duplicateGroup": null,
+      "occurrences": 1
+    },
+    {
+      "id": "pe-campus-automation-q3",
+      "number": 3,
+      "type": "essay",
+      "question": "Analyse user involvement in the project (Small / Average / Large). (0.5 point)",
+      "text": "Analyse user involvement in the project (Small / Average / Large). (0.5 point)",
+      "code": null,
+      "answerSource": "Tự giải theo case study + đối chiếu bài làm tham khảo (nếu có)",
+      "confidence": "medium",
+      "topic": "Software Process Models",
+      "solution": {
+        "steps": [
+          {
+            "title": "Bước 1 - Xác định stakeholder",
+            "detail": "Business stakeholders viết high-level vision và đang viết detailed requirements; họ sẵn sàng refine user needs."
+          },
+          {
+            "title": "Bước 2 - Đánh giá mức tương tác",
+            "detail": "Họ ở building khác và hand-off sau 2 tuần, không ngồi cùng team; người dùng cuối (sinh viên, giảng viên) chưa tham gia trực tiếp."
+          },
+          {
+            "title": "Bước 3 - Kết luận",
+            "detail": "Mức trung bình (Average): có stakeholder đại diện tham gia, nhưng không phải user involvement cao kiểu on-site customer."
+          }
+        ],
+        "finalAnswer": "Average. Business stakeholders are involved and will refine user needs, but they are in a different building and will hand over written requirements rather than work on-site with the team. End users such as students and lecturers are represented indirectly through those stakeholders, so involvement is not large.",
+        "mermaid": "flowchart LR\n  A[Stakeholders] --> B[High-level vision]\n  B --> C[Detailed requirements in 2 weeks]\n  C --> D[Different building]\n  D --> E[Average involvement]",
+        "code": null,
+        "codeLanguage": null
+      },
+      "keyPoints": [
+        "Có stakeholder tham gia không đồng nghĩa với 'Large'.",
+        "User involvement cao thường cần người dùng thật tham gia thường xuyên/on-site."
+      ],
+      "commonMistakes": [
+        "Chọn Large chỉ vì có nhiều loại user.",
+        "Chọn Small vì bỏ qua việc stakeholders đang viết requirements."
+      ],
+      "parseWarning": null,
+      "duplicateGroup": null,
+      "occurrences": 1
+    },
+    {
+      "id": "pe-campus-automation-q4",
+      "number": 4,
+      "type": "essay",
+      "question": "Despite the methodology you chose, your manager requires Agile Software Development for this project. Identify the reasons for choosing Agile and explain them appropriately. (1 point)",
+      "text": "Despite the methodology you chose, your manager requires Agile Software Development for this project. Identify the reasons for choosing Agile and explain them appropriately. (1 point)",
+      "code": null,
+      "answerSource": "Tự giải theo case study + đối chiếu bài làm tham khảo (nếu có)",
+      "confidence": "medium",
+      "topic": "Agile",
+      "solution": {
+        "steps": [
+          {
+            "title": "Bước 1 - Xác định lý do phù hợp",
+            "detail": "Requirements đang được hoàn thiện, stakeholders sẵn sàng refine, cần feedback sớm cho Academic section."
+          },
+          {
+            "title": "Bước 2 - Gắn với giá trị Agile",
+            "detail": "Working software, customer collaboration, responding to change, short iterations."
+          },
+          {
+            "title": "Bước 3 - Nêu lợi ích cụ thể",
+            "detail": "Giảm rủi ro hiểu sai requirements; phát hiện sớm vấn đề performance/UX; có thể điều chỉnh phạm vi từng sprint."
+          }
+        ],
+        "finalAnswer": "Agile is reasonable because the stakeholders are still refining the requirements and are willing to collaborate, so short iterations let the team validate the Academic section early. Agile values working software and customer collaboration, which reduces the risk of misunderstanding requirements in a multi-actor campus system. It also lets the team respond to change and uncover performance/UX issues early. However, the team must first adopt automated testing and CI practices.",
+        "mermaid": "flowchart LR\n  A[Refine requirements] --> B[Sprint 1]\n  B --> C[Working increment]\n  C --> D[Stakeholder feedback]\n  D --> A\n  D --> E[Respond to change]",
+        "code": null,
+        "codeLanguage": null
+      },
+      "keyPoints": [
+        "Agile phù hợp khi requirements còn thay đổi và cần feedback sớm.",
+        "Phải nêu lợi ích cụ thể cho case, không chỉ định nghĩa Agile."
+      ],
+      "commonMistakes": [
+        "Nói 'Agile vì Agile là tốt nhất' mà không gắn với case.",
+        "Bỏ qua việc team chưa quen automated testing/CI."
+      ],
+      "parseWarning": null,
+      "duplicateGroup": null,
+      "occurrences": 1
+    },
+    {
+      "id": "pe-campus-automation-q5",
+      "number": 5,
+      "type": "essay",
+      "question": "Are there any project constraints laid out in the case study that need to be changed or managed since you will be using Agile, regarding planning, estimation, and tracking? (1 point)",
+      "text": "Are there any project constraints laid out in the case study that need to be changed or managed since you will be using Agile, regarding planning, estimation, and tracking? (1 point)",
+      "code": null,
+      "answerSource": "Tự giải theo case study + đối chiếu bài làm tham khảo (nếu có)",
+      "confidence": "medium",
+      "topic": "Agile",
+      "solution": {
+        "steps": [
+          {
+            "title": "Bước 1 - Liệt kê constraint",
+            "detail": "Stakeholders ở building khác, hand-off requirements sau 2 tuần; team ở khác tầng; thiếu kỹ năng performance/UX; chưa quen CI/automated testing; có deadline và ngân sách cho phase 1."
+          },
+          {
+            "title": "Bước 2 - Xem xét tác động lên Agile",
+            "detail": "Agile cần feedback thường xuyên, nhưng stakeholder không on-site; cần thay đổi cách planning/estimation/tracking."
+          },
+          {
+            "title": "Bước 3 - Đề xuất cách quản lý",
+            "detail": "Lập sprint 1-2 tuần, dùng story points/velocity, daily stand-up online, sprint review qua video, định nghĩa Definition of Done gồm automated test/CI, bổ sung người có kinh nghiệm performance/UX hoặc thuê ngoài."
+          }
+        ],
+        "finalAnswer": "Yes. The stakeholders are in another building and only hand over detailed requirements after two weeks, so the team must schedule regular online refinement/review sessions and cannot rely on an on-site customer. Planning should use short sprints and a prioritized backlog; estimation should use story points and historical velocity instead of a big up-front estimate; tracking should use a burndown chart and sprint review. The team also lacks performance-testing, UX, automated-testing and CI skills, so the Definition of Done must include automated regression tests and a CI pipeline, and the team may need training or external support. The fixed phase-1 budget/deadline means scope must be negotiable rather than fixed.",
+        "mermaid": "flowchart TD\n  C[Constraints] --> C1[Stakeholders in another building]\n  C --> C2[Requirements hand-off in 2 weeks]\n  C --> C3[Missing performance/UX/CI skills]\n  C --> C4[Fixed phase-1 budget/deadline]\n  C1 --> M1[Online refinement and review]\n  C2 --> M2[Short sprints and prioritized backlog]\n  C3 --> M3[Training and Definition of Done]\n  C4 --> M4[Negotiate scope, track velocity]",
+        "code": null,
+        "codeLanguage": null
+      },
+      "keyPoints": [
+        "Agile không xóa bỏ constraint; phải thay đổi cách planning/estimation/tracking.",
+        "Definition of Done cần gồm automated test và CI nếu dùng Agile."
+      ],
+      "commonMistakes": [
+        "Nói 'không có constraint nào' vì đã chọn Agile.",
+        "Vẫn giữ big up-front estimation rồi gọi đó là Agile."
+      ],
+      "parseWarning": null,
+      "duplicateGroup": null,
+      "occurrences": 1
+    },
+    {
+      "id": "pe-campus-automation-q6",
+      "number": 6,
+      "type": "essay",
+      "question": "List out 2 non-functional requirements. (1 point)",
+      "text": "List out 2 non-functional requirements. (1 point)",
+      "code": null,
+      "answerSource": "Tự giải theo case study + đối chiếu bài làm tham khảo (nếu có)",
+      "confidence": "medium",
+      "topic": "Requirements",
+      "solution": {
+        "steps": [
+          {
+            "title": "Bước 1 - Tìm ràng buộc chất lượng",
+            "detail": "Đề nhấn mạnh high-quality service, tránh technical/user problems, 10,000 students đăng ký trong 2 ngày."
+          },
+          {
+            "title": "Bước 2 - Chọn 2 NFR rõ nhất",
+            "detail": "Performance/ scalability và usability/security."
+          },
+          {
+            "title": "Bước 3 - Viết đo lường được",
+            "detail": "Nêu con số hoặc tiêu chí kiểm chứng."
+          }
+        ],
+        "finalAnswer": "1) Performance/scalability: the system shall support an estimated 10,000 students registering over a 2-day interval without unacceptable response time. 2) Usability: students, lecturers and staff shall be able to complete registration and grade-viewing tasks with few errors and without undue effort, because the system must avoid user problems after implementation.",
+        "mermaid": "flowchart LR\n  N[NFR] --> P[Performance: 10,000 students / 2 days]\n  N --> U[Usability: few errors, low effort]",
+        "code": null,
+        "codeLanguage": null
+      },
+      "keyPoints": [
+        "NFR nên có tiêu chí đo được, không chỉ 'phải nhanh'.",
+        "Performance và usability là hai NFR bám sát case nhất."
+      ],
+      "commonMistakes": [
+        "Đưa 'có màn hình đăng ký' thành NFR.",
+        "Chỉ nêu 'high quality' mà không cụ thể hóa."
+      ],
+      "parseWarning": null,
+      "duplicateGroup": null,
+      "occurrences": 1
+    },
+    {
+      "id": "pe-campus-automation-q7",
+      "number": 7,
+      "type": "essay",
+      "question": "Write 2 user stories for the student actor. (1 point)",
+      "text": "Write 2 user stories for the student actor. (1 point)",
+      "code": null,
+      "answerSource": "Tự giải theo case study + đối chiếu bài làm tham khảo (nếu có)",
+      "confidence": "medium",
+      "topic": "Requirements",
+      "solution": {
+        "steps": [
+          {
+            "title": "Bước 1 - Chọn 2 nhu cầu của student",
+            "detail": "Đăng ký môn và xem/thanh toán học phí."
+          },
+          {
+            "title": "Bước 2 - Viết theo template",
+            "detail": "As a student, I want ... so that ..."
+          },
+          {
+            "title": "Bước 3 - Gắn với Academic program",
+            "detail": "Course registration và viewing grade reports."
+          }
+        ],
+        "finalAnswer": "1) As a student, I want to register for courses for one semester and pay the course fee through my banking account so that I can secure my place without visiting the campus. 2) As a student, I want to view and print my grade report after logging in so that I can track my academic progress.",
+        "mermaid": "flowchart LR\n  S[Student] --> R[Register courses]\n  R --> P[Pay fee via bank]\n  S --> G[View/print grade report]",
+        "code": null,
+        "codeLanguage": null
+      },
+      "keyPoints": [
+        "Student actor gắn với course registration và grade report.",
+        "Benefit phải rõ: không phải đến campus, theo dõi tiến độ."
+      ],
+      "commonMistakes": [
+        "Viết user story cho lecturer thay vì student.",
+        "Không nêu benefit."
+      ],
+      "parseWarning": null,
+      "duplicateGroup": null,
+      "occurrences": 1
+    },
+    {
+      "id": "pe-campus-automation-q8",
+      "number": 8,
+      "type": "essay",
+      "question": "Draw a story map (at least 3 levels) for the Academic program feature. You may use Word bullets and indentation. (2 points)",
+      "text": "Draw a story map (at least 3 levels) for the Academic program feature. You may use Word bullets and indentation. (2 points)",
+      "code": null,
+      "answerSource": "Tự giải theo case study + đối chiếu bài làm tham khảo (nếu có)",
+      "confidence": "medium",
+      "topic": "Requirements",
+      "solution": {
+        "steps": [
+          {
+            "title": "Bước 1 - Backbone",
+            "detail": "Academic program gồm: Enroll, Register courses, Evaluate and grade, View/print reports."
+          },
+          {
+            "title": "Bước 2 - Chia task",
+            "detail": "Mỗi hoạt động lớn có các bước chi tiết cho từng actor."
+          },
+          {
+            "title": "Bước 3 - Sắp theo hành trình",
+            "detail": "Applicant → Student → Lecturer → Academic department."
+          }
+        ],
+        "finalAnswer": "Level 1: Academic program. Level 2: Enrol new student, Register for courses, Evaluate and grade, View/print grade reports. Level 3: fill online application; log in and select courses; pay fee by bank; import CSV/Excel marks; enter marks on web form; view/print report for student or academic department.",
+        "mermaid": "flowchart TD\n  A[Academic program] --> B[Enrol new student]\n  A --> C[Register for courses]\n  A --> D[Evaluate and grade]\n  A --> E[View/print grade reports]\n  B --> B1[Fill online application form]\n  C --> C1[Log in]\n  C --> C2[Select courses]\n  C --> C3[Pay fee by bank]\n  D --> D1[Import CSV/Excel marks]\n  D --> D2[Enter marks on web form]\n  E --> E1[Student views report]\n  E --> E2[Academic department prints report]",
+        "code": null,
+        "codeLanguage": null
+      },
+      "keyPoints": [
+        "Story map phải có 3 cấp và bao phủ toàn bộ Academic program.",
+        "Task chi tiết nên gắn với actor."
+      ],
+      "commonMistakes": [
+        "Chỉ liệt kê 4 section của hệ thống.",
+        "Không có level 3 task."
+      ],
+      "parseWarning": null,
+      "duplicateGroup": null,
+      "occurrences": 1
+    },
+    {
+      "id": "pe-campus-automation-q9",
+      "number": 9,
+      "type": "essay",
+      "question": "Select two quality attributes that are likely important when deciding a website architecture for https://fap.fpt.edu.vn. Briefly explain each attribute and write a quality-attribute scenario. (2 points)",
+      "text": "Select two quality attributes that are likely important when deciding a website architecture for https://fap.fpt.edu.vn. Briefly explain each attribute and write a quality-attribute scenario. (2 points)",
+      "code": null,
+      "answerSource": "Tự giải theo case study + đối chiếu bài làm tham khảo (nếu có)",
+      "confidence": "medium",
+      "topic": "Architecture",
+      "solution": {
+        "steps": [
+          {
+            "title": "Bước 1 - Chọn attribute phù hợp",
+            "detail": "FAP là cổng thông tin học vụ cho sinh viên/giảng viên, dùng thường xuyên vào mùa đăng ký môn. Chọn usability và performance/availability."
+          },
+          {
+            "title": "Bước 2 - Giải thích tầm quan trọng",
+            "detail": "Usability vì nhiều loại người dùng, thao tác học vụ phải rõ ràng; performance/availability vì mùa cao điểm đăng ký có thể quá tải."
+          },
+          {
+            "title": "Bước 3 - Viết scenario",
+            "detail": "Scenario gồm source, stimulus, artifact, environment, response, response measure."
+          }
+        ],
+        "finalAnswer": "1) Usability: FAP is used by students, lecturers and staff with different tasks, so a confusing interface causes registration errors. Scenario: When a student uses the course-registration page during the registration period, the system shall let the student complete registration in under 5 minutes with no more than one error. 2) Performance/availability: the site must stay responsive during peak registration. Scenario: When 10,000 students access the registration page during the first two days, 95% of requests shall return in under 3 seconds and the service shall remain available.",
+        "mermaid": "flowchart LR\n  Q[Quality attributes] --> U[Usability]\n  Q --> P[Performance/Availability]\n  U --> U1[Clear flow, few errors]\n  P --> P1[Peak registration load]\n  P1 --> P2[95% < 3s, available]",
+        "code": null,
+        "codeLanguage": null
+      },
+      "keyPoints": [
+        "Quality attribute scenario cần source/stimulus/response/measure.",
+        "Usability và performance/availability là lựa chọn hợp lý cho FAP."
+      ],
+      "commonMistakes": [
+        "Chọn security rồi không giải thích được scenario.",
+        "Viết scenario chung chung 'hệ thống phải nhanh'."
+      ],
+      "parseWarning": null,
+      "duplicateGroup": null,
+      "occurrences": 1
+    }
+  ]
+}

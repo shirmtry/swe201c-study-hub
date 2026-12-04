@@ -9,6 +9,9 @@ const storage = {
   set(key, value) { localStorage.setItem(key, JSON.stringify(value)); }
 };
 const progress = () => storage.get("swe-progress", {answered:{},bookmarks:[],examResults:[],incorrect:[]});
+const explanationsVisible = () => storage.get("swe-explanations-visible", false) === true;
+const isDesktop = Boolean(window.sweDesktop);
+document.querySelectorAll("[data-desktop-only]").forEach(element => { element.hidden = !isDesktop; });
 
 navToggle.addEventListener("click", () => {
   const open = nav.classToggle?.("open") ?? nav.classList.toggle("open");
@@ -53,17 +56,17 @@ function home() {
   const verifiedCount = questions.filter(q => q.verificationStatus === "verified").length;
   const p = progress(), answered = Object.keys(p.answered).length, pct = Math.round(answered / verifiedCount * 100);
   return `<section class="hero">
-    <div><div class="eyebrow">SWE201c learning platform</div><h1>Understand software engineering. Practice with confidence.</h1>
-    <p>Explore verified exam concepts, identify weak areas, and run a timed practice examination.</p>
-    <div class="hero-actions"><a class="btn btn-primary" href="#questions">Start practice</a><a class="btn btn-secondary" href="#exam">Launch exam</a></div></div>
-    <aside class="hero-card"><div class="progress-ring" style="--pct:${pct}%"><span>${pct}%<br><small>progress</small></span></div>
-      <div class="hero-stats"><div><strong>${verifiedCount}</strong><small>verified questions</small></div><div><strong>${answered}</strong><small>answered</small></div><div><strong>${p.examResults.length}</strong><small>exams</small></div></div>
+    <div><div class="eyebrow">Nền tảng học SWE201c</div><h1>Hiểu software engineering. Luyện tập tự tin.</h1>
+    <p>Khám phá các khái niệm đã xác minh, nhận diện điểm yếu và làm bài thi thử có tính giờ.</p>
+    <div class="hero-actions"><a class="btn btn-primary" href="#questions">Bắt đầu luyện tập</a><a class="btn btn-secondary" href="#exam">Vào thi thử</a></div></div>
+    <aside class="hero-card"><div class="progress-ring" style="--pct:${pct}%"><span>${pct}%<br><small>tiến độ</small></span></div>
+      <div class="hero-stats"><div><strong>${verifiedCount}</strong><small>câu đã xác minh</small></div><div><strong>${answered}</strong><small>câu đã làm</small></div><div><strong>${p.examResults.length}</strong><small>bài thi</small></div></div>
     </aside></section>
-    <section class="container"><div class="section-heading"><div><div class="eyebrow">Study workspace</div><h2>Everything you need</h2></div></div>
+    <section class="container"><div class="section-heading"><div><div class="eyebrow">Không gian học tập</div><h2>Mọi thứ bạn cần</h2></div></div>
       <div class="cards">
-        <article class="card feature-card"><h3>Course materials</h3><p>Structured summaries of development models, requirements, architecture, testing, and deployment.</p><a class="btn btn-outline" href="#materials">Explore topics</a></article>
-        <article class="card feature-card alt"><h3>Interactive question bank</h3><p>Answer single-choice and multiple-choice items with immediate explanations.</p><a class="btn btn-outline" href="#questions">Practice now</a></article>
-        <article class="card feature-card blue"><h3>Exam simulator</h3><p>Configure a timed, randomized exam and review every result by topic.</p><a class="btn btn-outline" href="#exam">Configure exam</a></article>
+        <article class="card feature-card"><h3>Tài liệu môn học</h3><p>Tóm tắt có cấu trúc về mô hình phát triển, yêu cầu, kiến trúc, kiểm thử và triển khai.</p><a class="btn btn-outline" href="#materials">Khám phá chủ đề</a></article>
+        <article class="card feature-card alt"><h3>Ngân hàng câu hỏi tương tác</h3><p>Luyện câu hỏi một đáp án và nhiều đáp án với giải thích ngay sau khi trả lời.</p><a class="btn btn-outline" href="#questions">Luyện ngay</a></article>
+        <article class="card feature-card blue"><h3>Phòng thi thử</h3><p>Cấu hình bài thi có tính giờ, ngẫu nhiên và xem lại kết quả theo chủ đề.</p><a class="btn btn-outline" href="#exam">Cấu hình bài thi</a></article>
       </div>
     </section>`;
 }
@@ -71,27 +74,28 @@ function home() {
 function materials() {
   const selected = sessionStorage.getItem("material-topic") || topicNames[0];
   const topics = topicNames.map(t => `<button data-topic="${escapeHtml(t)}" class="${t===selected?"active":""}">${escapeHtml(t)}</button>`).join("");
-  const points = lessonData[selected] || ["Review repository source material"];
-  return `<section class="container"><div class="section-heading"><div><div class="eyebrow">Course materials</div><h2>Course map</h2></div></div>
-    <div class="toolbar"><input id="material-search" type="search" placeholder="Search topics and concepts"><select id="material-source"><option value="all">All source types</option><option>Verified source</option></select></div>
+  const points = lessonData[selected] || ["Ôn lại tài liệu nguồn trong kho"];
+  return `<section class="container"><div class="section-heading"><div><div class="eyebrow">Tài liệu môn học</div><h2>Bản đồ khóa học</h2></div></div>
+    <div class="toolbar"><input id="material-search" type="search" placeholder="Tìm chủ đề và khái niệm"><select id="material-source"><option value="all">Tất cả nguồn</option><option>Nguồn đã xác minh</option></select></div>
     <div class="material-layout"><aside class="topic-list">${topics}</aside><article class="lesson">
       <h2>${escapeHtml(selected)}</h2><p>${escapeHtml(getLessonSummary(selected))}</p>
-      <div class="lesson-grid"><div class="lesson-box"><h3>Learning objectives</h3><ul>${points.map(x=>`<li>${escapeHtml(x)}</li>`).join("")}</ul></div>
-      <div class="lesson-box"><h3>Practice</h3><p>${questions.filter(q=>q.topic===selected).length} source-derived questions</p><a class="btn btn-primary" href="#questions">Practice this topic</a></div></div>
-      <p style="margin-top:18px"><b>Source:</b> <a href="https://github.com/minhmchn/SWE201c" target="_blank" rel="noreferrer">minhmchn/SWE201c</a> — ${escapeHtml(selected)}.</p>
+      <div class="lesson-grid"><div class="lesson-box"><h3>Mục tiêu học tập</h3><ul>${points.map(x=>`<li>${escapeHtml(x)}</li>`).join("")}</ul></div>
+      <div class="lesson-box"><h3>Luyện tập</h3><p>${questions.filter(q=>q.topic===selected).length} câu hỏi từ nguồn</p><a class="btn btn-primary" href="#questions">Luyện chủ đề này</a></div></div>
+      <p style="margin-top:18px"><b>Nguồn:</b> <a href="https://github.com/minhmchn/SWE201c" target="_blank" rel="noreferrer">minhmchn/SWE201c</a> — ${escapeHtml(selected)}.</p>
     </article></div></section>`;
 }
 function getLessonSummary(topic) {
   return ({
-    "Development Models":"Compare sequential, predictive, adaptive, iterative, and incremental approaches to software delivery.",
-    "Requirements":"Distinguish stakeholder needs from implementation specifications and identify functional and quality requirements.",
-    "WRSPM":"Use the World, Requirement, Specification, Program, and Machine model to relate the environment and system.",
-    "Architecture":"Partition systems into subsystems and select architecture styles based on data, communication, and integration needs.",
-    "Modularity":"Improve maintainability through cohesion, coupling, encapsulation, and information hiding.",
-    "Deployment":"Plan safe delivery, rollback, recovery, environment needs, and cutover strategies.",
-    "Testing":"Understand test data, oracles, defects, validation, verification, and test approaches.",
-    "Process Models":"Choose process structures and recognize risk, adaptation, validation, and delivery trade-offs."
-  })[topic] || "Review the repository source material and practice the associated concepts.";
+    "Development Models":"So sánh các hướng tiếp cận tuần tự, dự đoán, thích nghi, lặp và tăng dần khi phát triển phần mềm.",
+    "Requirements":"Phân biệt nhu cầu của stakeholder với đặc tả kỹ thuật, nhận diện yêu cầu chức năng và yêu cầu chất lượng.",
+    "WRSPM":"Dùng mô hình World, Requirement, Specification, Program và Machine để liên hệ môi trường với hệ thống.",
+    "Architecture":"Phân chia hệ thống thành subsystem và chọn kiểu kiến trúc theo dữ liệu, giao tiếp và nhu cầu tích hợp.",
+    "Modularity":"Cải thiện khả năng bảo trì nhờ cohesion, coupling, encapsulation và information hiding.",
+    "Deployment":"Lập kế hoạch phát hành an toàn, rollback, phục hồi, môi trường và chiến lược cutover.",
+    "Testing":"Hiểu test data, oracle, defect, validation, verification và các hướng tiếp cận kiểm thử.",
+    "Process Models":"Chọn cấu trúc quy trình và nhận diện đánh đổi về rủi ro, thích nghi, xác nhận và bàn giao.",
+    "General Software Engineering":"Ôn các khái niệm nền tảng và câu hỏi tổng hợp của môn SWE201c."
+  })[topic] || "Ôn tài liệu nguồn và luyện các khái niệm liên quan.";
 }
 
 let quizIndex = 0;
@@ -100,15 +104,17 @@ function questionsPage() {
   const p = progress();
   quizSet ||= questions;
   const q = quizSet[Math.max(0,Math.min(quizIndex,quizSet.length-1))];
-  if (!q) return `<section class="container"><div class="empty">No questions match this filter.</div></section>`;
+  if (!q) return `<section class="container"><div class="empty">Không có câu hỏi phù hợp với bộ lọc.</div></section>`;
   const checked = p.answered[q.id];
-  return `<section class="container"><div class="section-heading"><div><div class="eyebrow">Question bank</div><h2>Practice questions</h2></div></div>
-    <div class="toolbar"><input id="question-search" type="search" placeholder="Search questions"><select id="topic-filter"><option value="">All topics</option>${topicNames.map(t=>`<option>${escapeHtml(t)}</option>`).join("")}</select><select id="difficulty-filter"><option value="">All difficulties</option><option>easy</option><option>medium</option><option>hard</option></select><select id="verification-filter"><option value="">All verification statuses</option><option value="verified">Verified</option><option value="uncertain">Uncertain</option></select><button class="btn btn-outline" id="random-question">Random</button></div>
-    <div class="quiz-layout"><article class="question-card"><div class="question-meta"><span>${escapeHtml(q.topic)} · ${q.type==="multiple"?"Multiple answer":"Single answer"} · ${escapeHtml(q.difficulty||"general")}</span><span>${quizIndex+1} / ${quizSet.length}</span></div>
+  const canRetry = location.hash === "#review";
+  return `<section class="container"><div class="section-heading"><div><div class="eyebrow">Ngân hàng câu hỏi</div><h2>Luyện tập câu hỏi</h2></div></div>
+    <div class="toolbar"><input id="question-search" type="search" placeholder="Tìm câu hỏi"><select id="topic-filter"><option value="">Tất cả chủ đề</option>${topicNames.map(t=>`<option>${escapeHtml(t)}</option>`).join("")}</select><select id="difficulty-filter"><option value="">Mọi độ khó</option><option>easy</option><option>medium</option><option>hard</option></select><select id="verification-filter"><option value="">Mọi trạng thái xác minh</option><option value="verified">Đã xác minh</option><option value="uncertain">Chưa chắc chắn</option></select><button class="btn btn-outline" id="random-question">Ngẫu nhiên</button></div>
+    <div class="quiz-layout"><article class="question-card"><div class="question-meta"><span>${escapeHtml(q.topic)} · ${q.type==="multiple"?"Chọn nhiều đáp án":"Chọn một đáp án"} · ${escapeHtml(q.difficulty||"chung")}</span><span>${quizIndex+1} / ${quizSet.length}</span></div>
       <h2>${escapeHtml(q.question)}</h2><form id="answer-form"><div class="options">${q.options.map(o=>`<label class="option ${answerClass(q,o.id,checked)}"><input type="${q.type==="multiple"?"checkbox":"radio"}" name="answer" value="${o.id}" ${checked?.selected?.includes(o.id)?"checked":""}><span><b>${o.id.toUpperCase()}.</b> ${escapeHtml(o.text)}</span></label>`).join("")}</div>
-      ${q.verificationStatus==="uncertain"?`<div class="feedback bad"><b>Answer uncertain</b><br>This question has an incomplete or unverifiable source answer. It is excluded from automatic scoring.</div>`:checked?`<div class="feedback ${checked.correct?"good":"bad"}"><b>${checked.correct?"Correct":"Incorrect"}</b><br>${escapeHtml(q.explanation)}</div>`:`<button class="btn btn-primary" type="submit" style="margin-top:16px">Check answer</button>`}
-      </form><div class="quiz-actions"><button class="btn btn-outline" id="prev-question" ${quizIndex===0?"disabled":""}>Previous</button><button class="btn btn-primary" id="next-question">${quizIndex===quizSet.length-1?"Review first":"Next"}</button></div>
-    </article><aside class="side-card"><button class="bookmark ${p.bookmarks.includes(q.id)?"on":""}" id="bookmark">${p.bookmarks.includes(q.id)?"★ Bookmarked":"☆ Bookmark"}</button><div class="question-dots">${quizSet.map((item,i)=>`<button class="${i===quizIndex?"current":""} ${p.answered[item.id]?"done":""}" data-q-index="${i}" title="${escapeHtml(item.topic)}">${i+1}</button>`).join("")}</div></aside></div></section>`;
+      ${q.verificationStatus==="uncertain"?`<div class="feedback bad"><b>Đáp án chưa chắc chắn</b><br>Câu hỏi này có đáp án nguồn chưa đầy đủ hoặc chưa kiểm chứng được. Câu hỏi không được tính điểm tự động.</div>`:checked?`<div class="feedback ${checked.correct?"good":"bad"}"><b>${checked.correct?"Đúng":"Sai"}</b>${q.explanation?`<p data-explanation-text class="${explanationsVisible()?"":"hidden"}">${escapeHtml(q.explanation)}</p><button class="btn btn-outline" type="button" data-toggle-explanation>${explanationsVisible()?"Ẩn giải thích":"Hiện giải thích"}</button>`:""}</div>`:""}
+      ${q.verificationStatus!=="uncertain"&&(!checked||canRetry)?`<button class="btn btn-primary" type="submit" style="margin-top:16px">${checked?"Kiểm tra lại":"Kiểm tra đáp án"}</button>`:""}
+      </form><div class="quiz-actions"><button class="btn btn-outline" id="prev-question" ${quizIndex===0?"disabled":""}>Câu trước</button><button class="btn btn-primary" id="next-question">${quizIndex===quizSet.length-1?"Về câu đầu":"Câu tiếp"}</button></div>
+    </article><aside class="side-card"><button class="bookmark ${p.bookmarks.includes(q.id)?"on":""}" id="bookmark">${p.bookmarks.includes(q.id)?"★ Đã đánh dấu":"☆ Đánh dấu"}</button><div class="question-dots">${quizSet.map((item,i)=>`<button class="${i===quizIndex?"current":""} ${p.answered[item.id]?"done":""}" data-q-index="${i}" title="${escapeHtml(item.topic)}">${i+1}</button>`).join("")}</div></aside></div></section>`;
 }
 function answerClass(q,id,checked) {
   if (!checked) return "";
@@ -120,9 +126,9 @@ function answerClass(q,id,checked) {
 let exam = null;
 let examTimer = null;
 function examPage() {
-  if (!exam) return `<section class="container"><div class="exam-settings"><div class="eyebrow">Exam simulator</div><h1>Configure practice exam</h1><p>Choose a topic and timer. Answers are randomized only when they are safe for a single question.</p><div class="settings-grid"><div class="field"><label for="exam-count">Number of questions</label><select id="exam-count"><option value="10">10 questions</option><option value="20">20 questions</option><option value="40">40 questions</option></select></div><div class="field"><label for="exam-time">Duration</label><select id="exam-time"><option value="15">15 minutes</option><option value="30">30 minutes</option><option value="60">60 minutes</option></select></div><div class="field"><label for="exam-topic">Topic</label><select id="exam-topic"><option value="">All topics</option>${topicNames.map(t=>`<option>${escapeHtml(t)}</option>`).join("")}</select></div></div><button class="btn btn-primary" id="start-exam" style="margin-top:20px">Start examination</button></div></section>`;
+  if (!exam) return `<section class="container"><div class="exam-settings"><div class="eyebrow">Phòng thi thử</div><h1>Cấu hình bài thi thử</h1><p>Chọn chủ đề và thời gian. Đáp án chỉ được xáo trộn khi an toàn cho câu hỏi một đáp án.</p><div class="settings-grid"><div class="field"><label for="exam-count">Số câu hỏi</label><select id="exam-count"><option value="10">10 câu</option><option value="20">20 câu</option><option value="40">40 câu</option></select></div><div class="field"><label for="exam-time">Thời gian</label><select id="exam-time"><option value="15">15 phút</option><option value="30">30 phút</option><option value="60">60 phút</option></select></div><div class="field"><label for="exam-topic">Chủ đề</label><select id="exam-topic"><option value="">Tất cả chủ đề</option>${topicNames.map(t=>`<option>${escapeHtml(t)}</option>`).join("")}</select></div></div><button class="btn btn-primary" id="start-exam" style="margin-top:20px">Bắt đầu thi</button><p class="empty" style="margin-top:12px">Trong khi thi, giải thích bị khóa và không hiển thị.</p></div></section>`;
   const q = exam.questions[exam.index];
-  return `<section class="container"><div class="exam-head"><div><b>Question ${exam.index+1} of ${exam.questions.length}</b></div><div class="timer" id="exam-timer">${formatTime(exam.remaining)}</div></div><div class="exam-wrap"><article class="question-card"><div class="question-meta"><span>${escapeHtml(q.topic)}</span><span>${q.type==="multiple"?"Select all that apply":"Select one"}</span></div><h2>${escapeHtml(q.question)}</h2><div class="options">${q.options.map(o=>`<label class="option"><input type="${q.type==="multiple"?"checkbox":"radio"}" name="exam-answer" value="${o.id}" ${exam.answers[q.id]?.includes(o.id)?"checked":""}><span><b>${o.id.toUpperCase()}.</b> ${escapeHtml(o.text)}</span></label>`).join("")}</div></article><div class="quiz-actions"><button class="btn btn-outline" id="exam-prev" ${exam.index===0?"disabled":""}>Previous</button><button class="btn btn-primary" id="exam-next">${exam.index===exam.questions.length-1?"Submit exam":"Next"}</button></div></div></section>`;
+  return `<section class="container"><div class="exam-head"><div><b>Câu ${exam.index+1} / ${exam.questions.length}</b></div><div class="timer" id="exam-timer">${formatTime(exam.remaining)}</div></div><div class="exam-wrap"><article class="question-card"><div class="question-meta"><span>${escapeHtml(q.topic)}</span><span>${q.type==="multiple"?"Chọn tất cả đáp án đúng":"Chọn một đáp án"}</span></div><h2>${escapeHtml(q.question)}</h2><div class="options">${q.options.map(o=>`<label class="option"><input type="${q.type==="multiple"?"checkbox":"radio"}" name="exam-answer" value="${o.id}" ${exam.answers[q.id]?.includes(o.id)?"checked":""}><span><b>${o.id.toUpperCase()}.</b> ${escapeHtml(o.text)}</span></label>`).join("")}</div></article><div class="quiz-actions"><button class="btn btn-outline" id="exam-prev" ${exam.index===0?"disabled":""}>Câu trước</button><button class="btn btn-primary" id="exam-next">${exam.index===exam.questions.length-1?"Nộp bài":"Câu tiếp"}</button></div></div></section>`;
 }
 function formatTime(seconds){const m=Math.floor(seconds/60),s=seconds%60;return `${m}:${String(s).padStart(2,"0")}`}
 function startExam(count,minutes,topic){
@@ -154,9 +160,9 @@ async function importProgress(file){
     if(!validateProgressBackup(backup))throw new Error("Invalid backup");
     const p=backup.progress;
     storage.set("swe-progress",p);
-    alert("Progress backup restored.");
+    alert("Đã khôi phục bản sao tiến độ.");
     render();
-  }catch(error){alert(`Could not restore backup: ${error.message}`)}
+  }catch(error){alert(`Không thể khôi phục bản sao: ${error.message}`)}
 }
 
 function dashboard(){
@@ -164,19 +170,532 @@ function dashboard(){
   const topics={};vals.forEach(v=>{topics[v.topic] ||= {correct:0,total:0};topics[v.topic].total++;if(v.correct)topics[v.topic].correct++});
   const weak=Object.entries(topics).map(([topic,v])=>[topic, v.total?Math.round(v.correct/v.total*100):0]).sort((a,b)=>a[1]-b[1]).slice(0,5);
   const recent=[...p.examResults].reverse().slice(0,5);
-  return `<section class="container"><div class="section-heading"><div><div class="eyebrow">Personal learning dashboard</div><h2>Your progress</h2></div><div><button class="btn btn-outline" id="export-progress">Export backup</button> <button class="btn btn-outline" id="import-progress">Restore backup</button> <button class="btn btn-outline" id="reset-progress">Reset progress</button></div></div>
-    <div class="stat-grid"><div class="card"><span class="metric">${vals.length}</span><p>Answered</p></div><div class="card"><span class="metric">${correct}</span><p>Correct</p></div><div class="card"><span class="metric">${incorrect}</span><p>Incorrect</p></div><div class="card"><span class="metric">${statAccuracy()}%</span><p>Accuracy</p></div></div>
-    <div class="dashboard-grid" style="margin-top:18px"><div class="card"><h3>Weak topics</h3>${weak.length?`<ul class="weak-list">${weak.map(([t,v])=>`<li><span>${escapeHtml(t)}</span><b>${v}%</b></li>`).join("")}</ul>`:`<div class="empty">Practice a few questions to see weak topics.</div>`}</div><div class="card"><h3>Bookmarks</h3><p class="metric">${p.bookmarks.length}</p><a class="btn btn-outline" href="#review">Review incorrect</a></div></div>
-    <div class="card" style="margin-top:18px"><h3>Recent examinations</h3>${recent.length?`<div class="cards">${recent.map(r=>`<div class="card"><b>${r.percentage}%</b><p>${r.score}/${r.total} correct</p><small>${new Date(r.at).toLocaleString()}</small></div>`).join("")}</div>`:`<div class="empty">No examinations completed yet.</div>`}</div></section>`;
+  return `<section class="container"><div class="section-heading"><div><div class="eyebrow">Bảng tiến độ cá nhân</div><h2>Tiến độ của bạn</h2></div><div><button class="btn btn-outline" id="export-progress">Xuất bản sao</button> <button class="btn btn-outline" id="import-progress">Khôi phục</button> <button class="btn btn-outline" id="reset-progress">Đặt lại tiến độ</button></div></div>
+    <div class="stat-grid"><div class="card"><span class="metric">${vals.length}</span><p>Đã làm</p></div><div class="card"><span class="metric">${correct}</span><p>Đúng</p></div><div class="card"><span class="metric">${incorrect}</span><p>Sai</p></div><div class="card"><span class="metric">${statAccuracy()}%</span><p>Độ chính xác</p></div></div>
+    <div class="dashboard-grid" style="margin-top:18px"><div class="card"><h3>Chủ đề còn yếu</h3>${weak.length?`<ul class="weak-list">${weak.map(([t,v])=>`<li><span>${escapeHtml(t)}</span><b>${v}%</b></li>`).join("")}</ul>`:`<div class="empty">Hãy luyện vài câu để xem chủ đề còn yếu.</div>`}</div><div class="card"><h3>Đã đánh dấu</h3><p class="metric">${p.bookmarks.length}</p><a class="btn btn-outline" href="#review">Ôn câu sai</a></div></div>
+    <div class="card" style="margin-top:18px"><h3>Bài thi gần đây</h3>${recent.length?`<div class="cards">${recent.map(r=>`<div class="card"><b>${r.percentage}%</b><p>${r.score}/${r.total} câu đúng</p><small>${new Date(r.at).toLocaleString()}</small></div>`).join("")}</div>`:`<div class="empty">Chưa hoàn thành bài thi nào.</div>`}</div></section>`;
 }
 function review(){
   const p=progress();let set=questions.filter(q=>p.incorrect.includes(q.id)||p.bookmarks.includes(q.id));
-  if(!set.length)return `<section class="container"><div class="section-heading"><div><div class="eyebrow">Answer review</div><h2>Review center</h2></div></div><div class="empty"><h3>Nothing to review yet</h3><p>Incorrect answers and bookmarked questions will appear here.</p><a class="btn btn-primary" href="#questions">Practice questions</a></div></section>`;
+  if(!set.length)return `<section class="container"><div class="section-heading"><div><div class="eyebrow">Ôn lại đáp án</div><h2>Trung tâm ôn tập</h2></div></div><div class="empty"><h3>Chưa có gì để ôn</h3><p>Câu trả lời sai và câu đã đánh dấu sẽ xuất hiện ở đây.</p><a class="btn btn-primary" href="#questions">Luyện câu hỏi</a></div></section>`;
   quizSet=set;quizIndex=0;return questionsPage();
 }
 function about(){
-  return `<section class="container"><div class="section-heading"><div><div class="eyebrow">Source and attribution</div><h2>About this project</h2></div></div><div class="cards"><article class="card"><h3>Original source</h3><p>This platform preserves and organizes the public repository.</p><a class="btn btn-outline" href="https://github.com/minhmchn/SWE201c" target="_blank" rel="noreferrer">Open GitHub repository</a></article><article class="card"><h3>Verified content</h3><p>Structured questions were extracted from the repository's course document. Every answer retains a source reference and was marked verified only against that document.</p></article><article class="card"><h3>Run locally</h3><pre>npm run dev</pre><p>Open <b>http://localhost:4173</b></p></article></div></section>`;
+  return `<section class="container"><div class="section-heading"><div><div class="eyebrow">Nguồn và ghi nhận</div><h2>Giới thiệu dự án</h2></div></div><div class="cards"><article class="card"><h3>Nguồn gốc</h3><p>Nền tảng này lưu giữ và sắp xếp lại kho tài liệu công khai.</p><a class="btn btn-outline" href="https://github.com/minhmchn/SWE201c" target="_blank" rel="noreferrer">Mở GitHub repository</a></article><article class="card"><h3>Nội dung đã xác minh</h3><p>Câu hỏi được trích từ tài liệu môn học. Mỗi đáp án giữ nguồn tham chiếu và chỉ được đánh dấu xác minh khi đối chiếu được với tài liệu.</p></article><article class="card"><h3>Chạy cục bộ</h3><pre>npm start</pre><p>Mở <b>http://localhost:3000</b></p></article></div></section>`;
 }
+
+const memoryNotes = [
+  {
+    topic: "Development Models",
+    title: "Mô hình phát triển",
+    points: [
+      "Waterfall: tuần tự, hợp khi yêu cầu rõ và ít thay đổi; thay đổi muộn rất tốn kém.",
+      "Incremental: chia hệ thống thành phần, giao từng phần chạy được; phù hợp ngân sách hạn chế và hệ thống legacy.",
+      "Iterative: lặp để làm rõ yêu cầu và thiết kế; Agile là hướng thích nghi, phản hồi nhanh.",
+      "V-model: nhấn mạnh kiểm chứng/xác nhận tương ứng ở từng pha; hợp hệ thống cần độ tin cậy cao."
+    ],
+    tip: "Chọn mô hình theo 3 nhóm tiêu chí: đặc điểm yêu cầu, đội phát triển và mức tham gia của người dùng."
+  },
+  {
+    topic: "Requirements",
+    title: "Yêu cầu",
+    points: [
+      "Functional requirement: hệ thống phải làm gì, gắn với actor và luồng nghiệp vụ.",
+      "Non-functional requirement: hệ thống phải như thế nào (performance, security, usability, reliability).",
+      "User requirement dùng ngôn ngữ người dùng; system specification dùng ngôn ngữ hệ thống, chi tiết và kiểm chứng được.",
+      "User story có dạng: As a <role>, I want <goal> so that <benefit>."
+    ],
+    tip: "Mỗi yêu cầu nên có chủ thể, hành động và tiêu chí đo được; tránh gộp nhiều chức năng vào một câu."
+  },
+  {
+    topic: "WRSPM",
+    title: "WRSPM",
+    points: [
+      "W = World assumptions: giả định về môi trường.",
+      "R = Requirements: điều người dùng cần.",
+      "S = Specification: đặc tả hệ thống phải làm.",
+      "P = Program: chương trình hiện thực; M = Machine: nền tảng chạy.",
+      "Mục tiêu: bảo đảm specification thỏa requirements trong bối cảnh world assumptions."
+    ],
+    tip: "Nhớ thứ tự W → R → S → P → M và câu hỏi kiểm tra: specification có thỏa requirement không?"
+  },
+  {
+    topic: "Architecture",
+    title: "Kiến trúc phần mềm",
+    points: [
+      "Kiến trúc phân chia hệ thống thành subsystem và xác định quan hệ giữa chúng.",
+      "Pipe-and-filter: dữ liệu chảy qua các filter tuần tự; hợp xử lý luồng dữ liệu.",
+      "Client-server: client gửi yêu cầu, server cung cấp dịch vụ; hợp ứng dụng mạng.",
+      "Blackboard: nhiều nguồn tri thức cùng đọc/ghi trên một kho dữ liệu chung.",
+      "Quality attributes: performance, reliability, testability, security, usability."
+    ],
+    tip: "Chọn kiểu kiến trúc theo cách dữ liệu và điều khiển di chuyển, không theo tên công nghệ."
+  },
+  {
+    topic: "Modularity",
+    title: "Tính mô-đun",
+    points: [
+      "Cohesion: mức độ các phần bên trong module cùng phục vụ một mục tiêu; càng cao càng tốt.",
+      "Coupling: mức độ phụ thuộc giữa các module; càng thấp càng tốt.",
+      "Information hiding: che giấu chi tiết hiện thực sau giao diện công khai.",
+      "Data encapsulation: đóng gói dữ liệu và thao tác trên dữ liệu.",
+      "Phân loại cohesion: functional > sequential > communicational > temporal > logical > coincidental."
+    ],
+    tip: "Công thức dễ nhớ: high cohesion, low coupling, rõ interface, giấu implementation."
+  },
+  {
+    topic: "Testing",
+    title: "Kiểm thử",
+    points: [
+      "Test data đi vào cả system under test và oracle.",
+      "Fault/error/failure: lỗi tiềm ẩn trong code, trạng thái sai khi chạy và hành vi quan sát được sai.",
+      "Black-box: dựa trên hành vi quan sát và kỳ vọng người dùng; white-box: dựa trên cấu trúc bên trong.",
+      "Verification: làm đúng đặc tả; validation: làm đúng nhu cầu người dùng.",
+      "Acceptance test, regression test, usability test và exploratory test phục vụ các mục tiêu khác nhau."
+    ],
+    tip: "Phân biệt verification/validation và fault/error/failure là dạng câu hỏi rất dễ mất điểm."
+  },
+  {
+    topic: "Process Models",
+    title: "Mô hình quy trình",
+    points: [
+      "Predictive (plan-driven) phù hợp khi yêu cầu ổn định; adaptive phù hợp khi yêu cầu thay đổi.",
+      "Unified Process: iterative, incremental, use-case driven, architecture-centric.",
+      "Spiral: lặp theo vòng, nhấn mạnh phân tích rủi ro.",
+      "Incremental delivery giảm rủi ro tích hợp và cho phép phản hồi sớm."
+    ],
+    tip: "Trong đề PE, luôn phân tích requirements + team + user involvement trước khi kết luận mô hình."
+  },
+  {
+    topic: "Agile",
+    title: "Agile",
+    points: [
+      "4 giá trị: cá nhân và tương tác; phần mềm chạy được; hợp tác với khách hàng; phản hồi thay đổi.",
+      "Sprint ngắn, backlog ưu tiên, review/demo và retrospective.",
+      "Definition of Done nên gồm kiểm thử tự động và CI nếu đội chưa quen.",
+      "Agile không xóa bỏ ràng buộc; phải điều chỉnh planning, estimation và tracking."
+    ],
+    tip: "Khi đề nói 'manager yêu cầu Agile', hãy trả lời cả lý do phù hợp và ràng buộc cần quản lý."
+  },
+  {
+    topic: "Scrum & XP",
+    title: "Scrum và XP",
+    points: [
+      "Scrum: Product Owner, Scrum Master, Development Team; Sprint, Daily Scrum, Sprint Review, Retrospective.",
+      "Product Backlog, Sprint Backlog, Increment là ba artifact chính.",
+      "XP: pair programming, test-driven development, continuous integration, small releases, refactoring.",
+      "Scrum quản lý quy trình; XP tập trung vào kỹ thuật và chất lượng code."
+    ],
+    tip: "Phân biệt artifact của Scrum với thực hành kỹ thuật của XP."
+  },
+  {
+    topic: "Lean & Kanban",
+    title: "Lean và Kanban",
+    points: [
+      "Lean: tối đa hóa giá trị, loại bỏ waste, tối ưu value stream, học nhanh.",
+      "Kanban: trực quan hóa công việc, giới hạn WIP, quản lý luồng, đo lead time.",
+      "Pull system: làm theo năng lực thay vì đẩy việc quá tải.",
+      "Lean phù hợp startup vì trì hoãn cam kết và học từ phản hồi thực tế."
+    ],
+    tip: "Nhớ 3 nguyên tắc Kanban: visualize, limit WIP, measure flow."
+  },
+  {
+    topic: "Design Patterns & Principles",
+    title: "Design patterns và nguyên lý thiết kế",
+    points: [
+      "SOLID: Single responsibility, Open/closed, Liskov substitution, Interface segregation, Dependency inversion.",
+      "Creational patterns: Factory, Singleton, Builder...",
+      "Structural patterns: Adapter, Decorator, Facade...",
+      "Behavioral patterns: Observer, Strategy, Command...",
+      "Nguyên lý quan trọng: lập trình theo interface, ưu tiên composition hơn inheritance."
+    ],
+    tip: "Đừng học thuộc tên pattern; hãy nhớ vấn đề mà pattern giải quyết."
+  },
+  {
+    topic: "Object-Oriented Paradigm",
+    title: "Lập trình hướng đối tượng",
+    points: [
+      "4 trụ cột: encapsulation, abstraction, inheritance, polymorphism.",
+      "Class là khuôn mẫu; object là thực thể cụ thể.",
+      "Inheritance tái sử dụng nhưng tăng coupling; composition thường linh hoạt hơn.",
+      "Polymorphism cho phép cùng interface, nhiều cách hiện thực."
+    ],
+    tip: "Phân biệt overloading (cùng tên, khác tham số) và overriding (ghi đè phương thức lớp cha)."
+  },
+  {
+    topic: "Deployment",
+    title: "Triển khai",
+    points: [
+      "Kế hoạch triển khai gồm môi trường vật lý, các bước thực hiện, khu vực rủi ro và phục hồi.",
+      "Rollback: đảo ngược thao tác để quay về trạng thái chạy được trước đó.",
+      "Cutover: hot failover, warm standby, cold backup.",
+      "Recovery plan cần được kiểm thử trước khi phát hành."
+    ],
+    tip: "Đừng nhầm rollback (quay lui) với recovery (phục hồi sau sự cố)."
+  },
+  {
+    topic: "General Software Engineering",
+    title: "Tổng hợp",
+    points: [
+      "Đọc kỹ câu hỏi để xác định yêu cầu chức năng, phi chức năng hay ràng buộc.",
+      "Với đề PE, luôn bám case study: actor, mục tiêu, ràng buộc và bối cảnh đội dự án.",
+      "Khi viết user story, nêu đủ role, goal và benefit.",
+      "Khi vẽ story map, cần ít nhất 3 cấp: backbone, bước nghiệp vụ, task chi tiết."
+    ],
+    tip: "Nếu đề hỏi 'vì sao chọn mô hình', hãy trả lời theo 3 tiêu chí: requirements, team, user involvement."
+  }
+];
+
+function memoryPage(){
+  return `<section class="container"><div class="section-heading"><div><div class="eyebrow">Ôn nhanh trước khi thi</div><h2>Điểm cần nhớ</h2><p>Tổng hợp các ý chính theo chủ đề. Mở từng thẻ để đọc nhanh trước khi luyện đề hoặc thi thử.</p></div></div>
+    <div class="memory-grid">${memoryNotes.map(note=>`<article class="card memory-card">
+      <h3>${escapeHtml(note.title)}</h3>
+      <ul>${note.points.map(point=>`<li>${escapeHtml(point)}</li>`).join("")}</ul>
+      <details class="study-section"><summary>Mẹo làm bài</summary><p>${escapeHtml(note.tip)}</p></details>
+    </article>`).join("")}</div></section>`;
+}
+
+let visionImages = [];
+let visionIndex = -1;
+let visionViewer = null;
+let visionAnswers = null;
+let visionLoading = false;
+let visionRequestId = 0;
+let overlayEnabled = true;
+let toastTimer;
+let solvedRequestId = 0;
+
+function visionUnavailable(){
+  return `<section class="container"><div class="section-heading"><div><div class="eyebrow">Tính năng đã tắt</div><h2>Phân tích ảnh không khả dụng trên bản web</h2></div></div><div class="empty"><h3>Chế độ học tĩnh</h3><p>Bản web chỉ phục vụ dữ liệu JSON tĩnh và không phụ thuộc API key. Tính năng phân tích ảnh bằng AgentRouter chỉ có trong bản desktop cục bộ.</p><a class="btn btn-primary" href="#solved">Mở thư viện đề</a></div></section>`;
+}
+
+function visionPage(){
+  return `<section class="container">
+    <div class="section-heading"><div><div class="eyebrow">Phân tích ảnh AI</div><h2>Phân tích ảnh đề SWE201c</h2><p>Chọn ảnh đề, phóng to để kiểm tra và yêu cầu trích xuất đáp án.</p></div></div>
+    <div class="vision-layout">
+      <div class="vision-main card">
+        <div class="vision-controls">
+          <button class="btn btn-outline" id="vision-prev" type="button" disabled>Ảnh trước</button>
+          <select id="vision-select" aria-label="Chọn ảnh đề" disabled><option>Đang tải ảnh...</option></select>
+          <button class="btn btn-outline" id="vision-next" type="button" disabled>Ảnh tiếp</button>
+        </div>
+        <div class="viewer-stage"><img id="vision-image" alt="Trang đề SWE201c đã chọn" hidden></div>
+        <p id="vision-empty" class="empty">Đang tải ảnh đề...</p>
+        <div class="vision-actions"><button class="btn btn-primary" id="vision-solve" type="button" disabled>Phân tích ảnh này</button></div>
+      </div>
+      <aside class="card vision-info"><h3>Phân tích ảnh</h3><p>AI trích xuất các lựa chọn đáp án từ ảnh đã chọn. Dùng điều khiển của trình xem ảnh để phóng to và di chuyển.</p><p id="vision-status" aria-live="polite">Đang chờ chọn ảnh.</p></aside>
+    </div>
+  </section>`;
+}
+
+function solvedExamsPage(){
+  return `<section class="container">
+    <div class="section-heading"><div><div class="eyebrow">Thư viện đề · học tham khảo</div><h2>Thư viện đề thi</h2><p>Chọn một bộ đề FE hoặc PE để xem câu hỏi, đáp án và hướng dẫn giải. Các bộ PE chỉ để học, không có đồng hồ hay nộp bài.</p></div></div>
+    <p id="solved-exam-status" aria-live="polite">Đang tải thư viện đề...</p>
+    <div class="solved-layout">
+      <div id="solved-exam-list" class="solved-exam-grid"></div>
+      <article id="solved-exam-detail" class="card solved-exam-detail hidden" aria-live="polite"></article>
+    </div>
+  </section>`;
+}
+
+function isSolvedExamEntry(entry){
+  return entry && typeof entry.exam_name==="string" &&
+    (entry.exam_type==="PE"||entry.exam_type==="FE") &&
+    typeof entry.file==="string" && /^solved-exams\/[a-zA-Z0-9._-]+\.json$/.test(entry.file);
+}
+
+async function loadSolvedExams(){
+  try{
+    const response=await fetch("/data/index.json");
+    if(response.status===404){
+      app.querySelector("#solved-exam-status").textContent="Chưa có bộ đề nào.";
+      return;
+    }
+    if(!response.ok)throw new Error(`Không tải được danh sách đề (${response.status}).`);
+    const entries=await response.json();
+    if(!Array.isArray(entries))throw new Error("Danh sách đề phải là một mảng.");
+    if(location.hash!=="#solved"||!app.querySelector("#solved-exam-list"))return;
+    const validEntries=entries.filter(isSolvedExamEntry);
+    const list=app.querySelector("#solved-exam-list");
+    const status=app.querySelector("#solved-exam-status");
+    if(!validEntries.length){
+      status.textContent="Chưa có bộ đề nào.";
+      return;
+    }
+    status.textContent=`Đã nạp ${validEntries.length} bộ đề.`;
+    list.innerHTML=validEntries.map(entry=>`<button class="card solved-exam-card" type="button" data-solved-file="${escapeHtml(entry.file)}">
+      <span class="eyebrow">${entry.exam_type==="PE"?"Đề PE · chỉ để học":"Đề FE · có đáp án"}</span><strong>${escapeHtml(entry.exam_name)}</strong>
+      <span>${Number.isInteger(entry.question_count)?entry.question_count:0} câu</span>
+    </button>`).join("");
+    list.querySelectorAll("[data-solved-file]").forEach(button=>{
+      button.addEventListener("click",()=>loadSolvedExam(button.dataset.solvedFile));
+    });
+  }catch(error){
+    if(location.hash!=="#solved"||!app.querySelector("#solved-exam-status"))return;
+    app.querySelector("#solved-exam-status").textContent="Không tải được thư viện đề.";
+    showToast(error.message||"Không tải được thư viện đề.");
+  }
+}
+
+function answerLetters(answer){
+  const values=Array.isArray(answer)?answer:[answer];
+  return new Set(values.flatMap(value=>{
+    const normalized=String(value).trim().toUpperCase();
+    if(/^[A-Z]{2,}$/.test(normalized))return [...normalized];
+    return normalized.split(/[^A-Z]+/).filter(Boolean);
+  }));
+}
+
+function confidenceLabel(confidence){
+  return ({high:"cao",medium:"trung bình",low:"thấp"})[confidence] || "chưa rõ";
+}
+
+function explanationHtml(explanation){
+  if(typeof explanation==="string") return `<p>${escapeHtml(explanation)}</p>`;
+  if(!explanation || typeof explanation!=="object") return "";
+  const parts=[];
+  if(explanation.whyCorrect) parts.push(`<p><b>Vì sao đúng:</b> ${escapeHtml(explanation.whyCorrect)}</p>`);
+  if(explanation.whyOthersWrong && typeof explanation.whyOthersWrong==="object"){
+    const entries=Object.entries(explanation.whyOthersWrong);
+    if(entries.length) parts.push(`<ul>${entries.map(([letter,reason])=>`<li><b>${escapeHtml(letter)}:</b> ${escapeHtml(reason)}</li>`).join("")}</ul>`);
+  }
+  if(explanation.keyConcept) parts.push(`<p><b>Khái niệm chính:</b> ${escapeHtml(explanation.keyConcept)}</p>`);
+  if(explanation.memoryTip) parts.push(`<p><b>Mẹo nhớ:</b> ${escapeHtml(explanation.memoryTip)}</p>`);
+  return parts.join("");
+}
+
+function solvedExamHeader(exam, type){
+  const warnings=Array.isArray(exam.warnings)&&exam.warnings.length
+    ? `<details class="study-section exam-warnings"><summary>Cảnh báo khi trích xuất (${exam.warnings.length})</summary><ul>${exam.warnings.map(w=>`<li>${escapeHtml(w)}</li>`).join("")}</ul></details>`
+    : "";
+  return `<div class="solved-exam-head"><div><span class="eyebrow">${type==="PE"?"Đề PE · chỉ để học":"Đề FE · có đáp án"}</span><h2>${escapeHtml(exam.exam_name||"Đề đã giải")}</h2>
+    <p>${exam.questions.length} câu${exam.source?` · Nguồn: ${escapeHtml(exam.source)}`:""}</p></div></div>${warnings}`;
+}
+
+function renderFeSolvedExam(exam){
+  return exam.questions.map((question,index)=>{
+    const answers=answerLetters(question.answer);
+    const options=Array.isArray(question.options)?question.options:[];
+    return `<section class="solved-question">
+      <h3>Câu ${index+1}: ${escapeHtml(question.question||question.text||"")}</h3>
+      ${question.code?`<pre><code>${escapeHtml(question.code)}</code></pre>`:""}
+      <ul>${options.map(option=>{
+        const label=String(option).match(/^\s*([A-Z]+)[.)]\s*/i)?.[1]?.toUpperCase();
+        const correct=label?answers.has(label):answers.has(String(option).trim().toUpperCase());
+        return `<li class="solved-option ${correct?"correct":""}">${escapeHtml(option)}${correct?` <strong>✓ Đúng</strong>`:""}</li>`;
+      }).join("")}</ul>
+      <p class="solved-answer"><b>Đáp án:</b> ${escapeHtml(Array.isArray(question.answer)?question.answer.join(", "):question.answer||"")}</p>
+      ${question.explanation?`<div class="solved-explanation ${explanationsVisible()?"":"hidden"}" data-explanation-text>${explanationHtml(question.explanation)}</div><button class="btn btn-outline" type="button" data-toggle-explanation>${explanationsVisible()?"Ẩn giải thích":"Hiện giải thích"}</button>`:""}
+      ${question.parseWarning?`<p class="parse-warning"><b>Cảnh báo:</b> ${escapeHtml(question.parseWarning)}</p>`:""}
+    </section>`;
+  }).join("");
+}
+
+function renderPeSolvedExam(exam){
+  const scenario=exam.scenario?`<article class="card solved-scenario"><h3>Bối cảnh</h3>${exam.scenario.context.map(paragraph=>`<p>${escapeHtml(paragraph)}</p>`).join("")}</article>`:"";
+  const questions=exam.questions.map(question=>{
+    const solution=question.solution||{};
+    const steps=Array.isArray(solution.steps)?solution.steps:[];
+    return `<section class="solved-question pe-question">
+      <div class="pe-question-head"><span class="badge">Câu ${question.number||""}</span><span class="badge subtle">${escapeHtml(question.topic||"")}</span><span class="badge subtle">Độ tin cậy: ${confidenceLabel(question.confidence)}</span></div>
+      <h3>${escapeHtml(question.question||question.text||"")}</h3>
+      ${question.parseWarning?`<p class="parse-warning"><b>Cảnh báo:</b> ${escapeHtml(question.parseWarning)}</p>`:""}
+      <details class="study-section"><summary>Các bước giải</summary><ol>${steps.map(step=>`<li><b>${escapeHtml(step.title)}:</b> ${escapeHtml(step.detail)}</li>`).join("")}</ol></details>
+      <details class="study-section"><summary>Đáp án cuối cùng</summary><p>${escapeHtml(solution.finalAnswer||"")}</p></details>
+      ${solution.mermaid?`<details class="study-section"><summary>Sơ đồ Mermaid</summary><pre class="mermaid">${escapeHtml(solution.mermaid)}</pre></details>`:""}
+      ${solution.code?`<details class="study-section"><summary>Code minh họa${solution.codeLanguage?` (${escapeHtml(solution.codeLanguage)})`:""}</summary><pre><code>${escapeHtml(solution.code)}</code></pre></details>`:""}
+      <details class="study-section"><summary>Điểm cần nhớ</summary><ul>${(question.keyPoints||[]).map(point=>`<li>${escapeHtml(point)}</li>`).join("")}</ul></details>
+      <details class="study-section"><summary>Lỗi thường gặp</summary><ul>${(question.commonMistakes||[]).map(point=>`<li>${escapeHtml(point)}</li>`).join("")}</ul></details>
+      <details class="study-section"><summary>Nguồn đáp án</summary><p>${escapeHtml(question.answerSource||"Không rõ")}</p>${question.duplicateGroup?`<p>Nhóm trùng: ${escapeHtml(question.duplicateGroup)} · xuất hiện ${question.occurrences||1} lần.</p>`:""}</details>
+    </section>`;
+  }).join("");
+  return `${scenario}<div class="pe-question-list">${questions}</div>`;
+}
+
+function renderSolvedExam(exam){
+  const detail=app.querySelector("#solved-exam-detail");
+  const type=exam.exam_type||(exam.questions.some(question=>question.type==="essay")?"PE":"FE");
+  const body=type==="PE"?renderPeSolvedExam(exam):renderFeSolvedExam(exam);
+  detail.innerHTML=`${solvedExamHeader(exam,type)}${body||'<p class="empty">Không có câu hỏi nào được trích xuất.</p>'}`;
+  detail.classList.remove("hidden");
+}
+
+async function loadSolvedExam(file){
+  if(!/^solved-exams\/[a-zA-Z0-9._-]+\.json$/.test(file||""))return;
+  const requestId=++solvedRequestId;
+  const detail=app.querySelector("#solved-exam-detail");
+  detail.innerHTML="<p>Đang tải đề...</p>";
+  detail.classList.remove("hidden");
+  try{
+    const response=await fetch(`/data/${file}`);
+    if(!response.ok)throw new Error(`Không tải được đề (${response.status}).`);
+    const exam=await response.json();
+    if(!Array.isArray(exam.questions)||exam.questions.some(question=>!question||typeof question!=="object")) {
+      throw new Error("Dữ liệu đề không hợp lệ.");
+    }
+    if(location.hash==="#solved"&&requestId===solvedRequestId)renderSolvedExam(exam);
+  }catch(error){
+    if(location.hash!=="#solved"||requestId!==solvedRequestId)return;
+    detail.innerHTML="<p>Không tải được đề này.</p>";
+    showToast(error.message||"Không tải được đề này.");
+  }
+}
+
+function showToast(message){
+  const toast=document.querySelector("#toast");
+  toast.textContent=message;
+  toast.classList.remove("hidden");
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>toast.classList.add("hidden"),5000);
+}
+
+let mermaidLoadingPromise=null;
+function ensureMermaid(){
+  if(window.mermaid)return Promise.resolve(window.mermaid);
+  if(mermaidLoadingPromise)return mermaidLoadingPromise;
+  mermaidLoadingPromise=new Promise((resolve,reject)=>{
+    const script=document.createElement("script");
+    script.src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js";
+    script.onload=()=>{
+      window.mermaid.initialize({startOnLoad:false,securityLevel:"strict",theme:"neutral"});
+      resolve(window.mermaid);
+    };
+    script.onerror=()=>reject(new Error("Không tải được Mermaid."));
+    document.head.appendChild(script);
+  }).catch(error=>{mermaidLoadingPromise=null;throw error;});
+  return mermaidLoadingPromise;
+}
+
+async function renderMermaidDiagrams(scope=app){
+  const nodes=[...scope.querySelectorAll(".mermaid")].filter(node=>!node.dataset.processed&&node.offsetParent!==null);
+  if(!nodes.length)return;
+  try{
+    const mermaid=await ensureMermaid();
+    await mermaid.run({nodes});
+  }catch{}
+}
+
+function updateAnswerOverlay(){
+  const overlay=document.querySelector("#answer-overlay");
+  const content=document.querySelector("#answer-overlay-content");
+  content.innerHTML=(visionAnswers||[]).map((answer,index)=>`<div class="text-2xl font-bold text-green-400">Câu ${index+1}: ${escapeHtml(answer)}</div>`).join("");
+  overlay.classList.toggle("hidden",!overlayEnabled||!visionAnswers?.length);
+}
+
+function setVisionImage(index){
+  if(index<0||index>=visionImages.length)return;
+  visionIndex=index;
+  visionAnswers=null;
+  updateAnswerOverlay();
+  const image=app.querySelector("#vision-image");
+  const empty=app.querySelector("#vision-empty");
+  const select=app.querySelector("#vision-select");
+  select.value=String(index);
+  if(visionViewer){visionViewer.destroy();visionViewer=null;}
+  image.hidden=false;
+  empty.hidden=true;
+  image.onload=()=>{
+    if(window.Viewer)visionViewer=new window.Viewer(image,{navbar:false,title:false,toolbar:true,movable:true,zoomable:true});
+  };
+  image.onerror=()=>{empty.textContent="Không thể tải ảnh này.";empty.hidden=false;image.hidden=true;showToast("Không thể tải ảnh đã chọn.");};
+  image.src=`/images/${encodeURIComponent(visionImages[index])}`;
+  app.querySelector("#vision-status").textContent=visionImages[index];
+  app.querySelector("#vision-prev").disabled=index===0;
+  app.querySelector("#vision-next").disabled=index===visionImages.length-1;
+  app.querySelector("#vision-solve").disabled=false;
+}
+
+async function loadVisionImages(){
+  const select=app.querySelector("#vision-select");
+  const empty=app.querySelector("#vision-empty");
+  try{
+    const response=await fetch("/api/images");
+    if(!response.ok)throw new Error(`Không tải được danh sách ảnh (${response.status}).`);
+    const images=await response.json();
+    if(!Array.isArray(images)||images.some(name=>typeof name!=="string"))throw new Error("Dữ liệu danh sách ảnh không hợp lệ.");
+    if(location.hash!=="#vision"||!app.querySelector("#vision-select"))return;
+    visionImages=images;
+    select.innerHTML=images.map((name,index)=>`<option value="${index}">${escapeHtml(name)}</option>`).join("");
+    select.disabled=!images.length;
+    if(!images.length){
+      empty.textContent="Không tìm thấy ảnh đề .webp nào trong thư mục ứng dụng.";
+      app.querySelector("#vision-status").textContent="Không có ảnh khả dụng.";
+      return;
+    }
+    setVisionImage(0);
+  }catch(error){
+    if(location.hash!=="#vision"||!app.querySelector("#vision-status"))return;
+    empty.textContent="Không thể tải ảnh đề.";
+    app.querySelector("#vision-status").textContent="Danh sách ảnh không khả dụng.";
+    showToast(error.message||"Không thể tải danh sách ảnh.");
+  }
+}
+
+async function solveCurrentImage(){
+  if(visionIndex<0||visionLoading)return;
+  const button=app.querySelector("#vision-solve");
+  if(!button)return;
+  const selectedIndex=visionIndex;
+  const requestId=++visionRequestId;
+  visionLoading=true;
+  button.disabled=true;
+  app.querySelector("#vision-select").disabled=true;
+  app.querySelector("#vision-prev").disabled=true;
+  app.querySelector("#vision-next").disabled=true;
+  button.innerHTML='<span class="spinner" aria-hidden="true"></span> Đang phân tích...';
+  app.querySelector("#vision-status").textContent="AI đang phân tích ảnh...";
+  try{
+    const response=await fetch("/api/solve",{
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({imageUrl:new URL(`/images/${encodeURIComponent(visionImages[selectedIndex])}`,location.href).href})
+    });
+    const result=await response.json();
+    if(!response.ok)throw new Error(result.error||`Phân tích thất bại (${response.status}).`);
+    if(!Array.isArray(result.answers)||result.answers.some(answer=>typeof answer!=="string"))throw new Error("AI trả về định dạng đáp án không hợp lệ.");
+    if(location.hash!=="#vision"||selectedIndex!==visionIndex||requestId!==visionRequestId)return;
+    visionAnswers=result.answers;
+    updateAnswerOverlay();
+    app.querySelector("#vision-status").textContent=`Phân tích xong: ${result.answers.length} đáp án.`;
+  }catch(error){
+    if(location.hash!=="#vision"||requestId!==visionRequestId)return;
+    app.querySelector("#vision-status").textContent="Phân tích thất bại.";
+    showToast(error.message||"Không thể phân tích ảnh. Hãy kiểm tra API key và kết nối.");
+  }finally{
+    if(requestId!==visionRequestId)return;
+    visionLoading=false;
+    const currentButton=app.querySelector("#vision-solve");
+    if(currentButton){
+      currentButton.disabled=visionIndex<0;
+      currentButton.textContent="Phân tích ảnh này";
+      app.querySelector("#vision-select").disabled=false;
+      app.querySelector("#vision-prev").disabled=visionIndex===0;
+      app.querySelector("#vision-next").disabled=visionIndex===visionImages.length-1;
+    }
+  }
+}
+
+window.solveCurrentImage=solveCurrentImage;
+window.sweDesktop?.onSolveShortcut(()=>window.solveCurrentImage());
+if(window.sweDesktop){
+  document.querySelector("#desktop-controls").classList.remove("hidden");
+  document.querySelector("#window-minimize").addEventListener("click",()=>window.sweDesktop.minimize());
+  document.querySelector("#window-close").addEventListener("click",()=>window.sweDesktop.close());
+}
+document.querySelector("#overlay-toggle").addEventListener("click",event=>{
+  overlayEnabled=!overlayEnabled;
+  event.currentTarget.textContent=`Overlay: ${overlayEnabled?"Bật":"Tắt"}`;
+  event.currentTarget.setAttribute("aria-pressed",String(overlayEnabled));
+  updateAnswerOverlay();
+});
+document.querySelector("#overlay-close").addEventListener("click",()=>{
+  overlayEnabled=false;
+  const toggle=document.querySelector("#overlay-toggle");
+  toggle.textContent="Overlay: Tắt";
+  toggle.setAttribute("aria-pressed","false");
+  updateAnswerOverlay();
+});
 
 function bindRoute(){
   if(location.hash==="#materials"){
@@ -210,7 +729,7 @@ function bindRoute(){
     app.querySelector("#exam-next")?.addEventListener("click",()=>{exam.index===exam.questions.length-1?submitExam():exam.index++;render()});
   }
   if(location.hash==="#dashboard"){
-    app.querySelector("#reset-progress")?.addEventListener("click",()=>{if(confirm("Reset all progress?")){localStorage.removeItem("swe-progress");render()}});
+    app.querySelector("#reset-progress")?.addEventListener("click",()=>{if(confirm("Đặt lại toàn bộ tiến độ?")){localStorage.removeItem("swe-progress");render()}});
     app.querySelector("#export-progress")?.addEventListener("click",exportProgress);
     app.querySelector("#import-progress")?.addEventListener("click",()=>app.querySelector("#restore-input")?.click());
     const input=document.createElement("input");input.type="file";input.accept="application/json";input.id="restore-input";input.hidden=true;
@@ -220,7 +739,32 @@ function bindRoute(){
   if(location.hash==="#exam"&&exam?.finished){
     app.querySelector("#exam-retake")?.addEventListener("click",()=>{exam=null;clearInterval(examTimer);render()});
   }
+  if(location.hash==="#vision"&&isDesktop){
+    app.querySelector("#vision-select")?.addEventListener("change",event=>setVisionImage(Number(event.target.value)));
+    app.querySelector("#vision-prev")?.addEventListener("click",()=>setVisionImage(visionIndex-1));
+    app.querySelector("#vision-next")?.addEventListener("click",()=>setVisionImage(visionIndex+1));
+    app.querySelector("#vision-solve")?.addEventListener("click",solveCurrentImage);
+    loadVisionImages();
+  }
+  if(location.hash==="#solved")loadSolvedExams();
 }
+
+app.addEventListener("click",event=>{
+  if(!event.target.closest("[data-toggle-explanation]"))return;
+  const visible=!explanationsVisible();
+  storage.set("swe-explanations-visible",visible);
+  app.querySelectorAll("[data-explanation-text]").forEach(element=>element.classList.toggle("hidden",!visible));
+  app.querySelectorAll("[data-toggle-explanation]").forEach(button=>{
+    button.textContent=`${visible?"Ẩn":"Hiện"} giải thích`;
+  });
+});
+
+app.addEventListener("toggle",event=>{
+  if(event.target instanceof HTMLDetailsElement&&event.target.open){
+    renderMermaidDiagrams(event.target);
+  }
+},true);
+
 function applyFilters(){
   const topic=app.querySelector("#topic-filter")?.value||"",difficulty=app.querySelector("#difficulty-filter")?.value||"",verification=app.querySelector("#verification-filter")?.value||"",term=(app.querySelector("#question-search")?.value||"").toLowerCase();
   quizSet=questions.filter(q=>(!topic||q.topic===topic)&&(!difficulty||q.difficulty===difficulty)&&(!verification||q.verificationStatus===verification)&&(!term||q.question.toLowerCase().includes(term)||q.topic.toLowerCase().includes(term)));
@@ -229,19 +773,28 @@ function applyFilters(){
 
 function render(){
   const route=(location.hash||"#home").slice(1);
+  if(route!=="solved")solvedRequestId++;
+  if(route!=="vision"){
+    visionRequestId++;
+    visionLoading=false;
+    if(visionViewer){visionViewer.destroy();visionViewer=null;}
+  }
   nav.querySelectorAll("a").forEach(a=>a.classList.toggle("active",a.hash===`#${route}`));
   if(route==="materials")app.innerHTML=materials();
   else   if(route==="questions")app.innerHTML=questionsPage();
   else if(route==="exam"){if(exam?.finished)app.innerHTML=examResult();else app.innerHTML=examPage()} 
   else if(route==="dashboard")app.innerHTML=dashboard();
   else if(route==="review"){app.innerHTML=review()}
+  else if(route==="vision")app.innerHTML=isDesktop?visionPage():visionUnavailable();
+  else if(route==="solved")app.innerHTML=solvedExamsPage();
+  else if(route==="memory")app.innerHTML=memoryPage();
   else if(route==="about")app.innerHTML=about();
   else app.innerHTML=home();
   bindRoute();app.focus({preventScroll:true});
 }
 function examResult(){
   const r=exam.result;
-  return `<section class="container"><div class="section-heading"><div><div class="eyebrow">Exam complete</div><h2>Your result</h2></div></div><div class="result-grid"><div class="card"><span class="metric">${r.percentage}%</span><p>Percentage</p></div><div class="card"><span class="metric">${r.score}</span><p>Correct</p></div><div class="card"><span class="metric">${r.total-r.score}</span><p>Incorrect</p></div><div class="card"><span class="metric">${r.total}</span><p>Questions</p></div></div><div class="card" style="margin-top:18px"><h3>Performance by topic</h3>${Object.entries(r.byTopic).map(([t,v])=>`<p><b>${escapeHtml(t)}:</b> ${v.correct}/${v.total} (${Math.round(v.correct/v.total*100)}%)</p>`).join("")}</div><div class="quiz-actions"><button class="btn btn-outline" id="exam-retake">Retake examination</button><a class="btn btn-primary" href="#review">Review weak areas</a></div></section>`;
+  return `<section class="container"><div class="section-heading"><div><div class="eyebrow">Hoàn thành bài thi</div><h2>Kết quả của bạn</h2></div></div><div class="result-grid"><div class="card"><span class="metric">${r.percentage}%</span><p>Tỷ lệ đúng</p></div><div class="card"><span class="metric">${r.score}</span><p>Đúng</p></div><div class="card"><span class="metric">${r.total-r.score}</span><p>Sai</p></div><div class="card"><span class="metric">${r.total}</span><p>Số câu</p></div></div><div class="card" style="margin-top:18px"><h3>Kết quả theo chủ đề</h3>${Object.entries(r.byTopic).map(([t,v])=>`<p><b>${escapeHtml(t)}:</b> ${v.correct}/${v.total} (${Math.round(v.correct/v.total*100)}%)</p>`).join("")}</div><div class="quiz-actions"><button class="btn btn-outline" id="exam-retake">Thi lại</button><a class="btn btn-primary" href="#review">Ôn lại phần yếu</a></div></section>`;
 }
 
 window.addEventListener("hashchange",()=>{if(location.hash!=="#exam"&&!exam?.finished){};quizSet=null;quizIndex=0;render()});

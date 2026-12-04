@@ -1,0 +1,1021 @@
+{
+  "exam_id": "fe-su21-multiple-choice",
+  "exam_name": "Final Multiple Choice Summer 2021",
+  "exam_type": "FE",
+  "source": "Final Multiple Choice Summer 2021",
+  "question_count": 28,
+  "extracted_at": "2026-12-04",
+  "extraction": {
+    "method": "OCR text layer in SWE201c-source/data/raw/Final Multiple Choice Summer 2021, cross-checked against the 284-question bank",
+    "vision_model": null,
+    "vision_model_note": "AgentRouter returned HTTP 401, so no vision request was made. Extraction used the archive OCR text.",
+    "answer_key": "No answer letter in filenames. Every answer was solved independently and cross-checked with the 284-question bank where the stem matched.",
+    "solve_passes": "Pass 1: independent solve from OCR. Pass 2: cross-check the bank. Pass 3: flag ambiguous or partially captured items with confidence=low and a parseWarning."
+  },
+  "warnings": [
+    "This paper is badly incomplete in the archive: 21 of 50 screenshots are blank, only contain the header, or have no readable question. Only the 28 readable, numbered questions are included; the set is intentionally short rather than padded.",
+    "Missing/unreadable question numbers: 1, 2, 3, 4, 6, 9, 13, 23, 26, 28, 29, 32, 38, 39, 40, 44, 45, 46, 47, 48, 49, 50.",
+    "No answer key was stored with this paper, so all answers are self-solved and bank cross-checks.",
+    "Q11 and Q43 are low confidence because the OCR only captured partial options; Q10, Q17, Q20 and Q33 are medium confidence where the OCR stem/options or the bank evidence is incomplete."
+  ],
+  "questions": [
+    {
+      "id": "fe-su21-multiple-choice-q5",
+      "number": 5,
+      "type": "single",
+      "question": "When is testing complete?",
+      "text": "When is testing complete?",
+      "code": null,
+      "options": [
+        "A. When you find the last bug",
+        "B. When you run out of time",
+        "C. When you have completed all the tests in the test plan",
+        "D. When you have tested every input"
+      ],
+      "answer": [
+        "B"
+      ],
+      "answerSource": "independent solve + 284-question bank cross-check (no filename key)",
+      "confidence": "high",
+      "topic": "Testing",
+      "explanation": {
+        "whyCorrect": "Theo bank, testing được xem là kết thúc khi hết thời gian (run out of time); không thể test vét cạn mọi input.",
+        "whyOthersWrong": {
+          "A": "Không thể biết đã tìm được bug cuối cùng.",
+          "C": "Hoàn thành test plan vẫn chưa chứng minh hết lỗi.",
+          "D": "Không thể test mọi input."
+        },
+        "keyConcept": "Testing không chứng minh hết lỗi; kết thúc theo thời gian/ngân sách.",
+        "memoryTip": "Hết thời gian → dừng test."
+      },
+      "duplicateGroup": null,
+      "occurrences": 1,
+      "relatedBankIds": [
+        "src-0098"
+      ],
+      "parseWarning": null
+    },
+    {
+      "id": "fe-su21-multiple-choice-q7",
+      "number": 7,
+      "type": "single",
+      "question": "Which is statement false?",
+      "text": "Which is statement false?",
+      "code": null,
+      "options": [
+        "A. In the Observer pattern, one difficulty is that the Subject cannot pass an instance of itself to the Observer being updated, due to circular dependencies",
+        "B. Observer is an implementation of the Dependency Inversion principle.",
+        "C. Strategy Pattern helps maintain the Open/Closed Principle."
+      ],
+      "answer": [
+        "A"
+      ],
+      "answerSource": "independent solve + 284-question bank cross-check (no filename key)",
+      "confidence": "high",
+      "topic": "Design Patterns & Principles",
+      "explanation": {
+        "whyCorrect": "Phát biểu A sai; Subject vẫn có thể truyền tham chiếu tới Observer qua interface/callback, không bị chặn bởi circular dependency.",
+        "whyOthersWrong": {
+          "B": "Observer là một cách hiện thực Dependency Inversion.",
+          "C": "Strategy giúp mở rộng thuật toán mà không sửa client (OCP)."
+        },
+        "keyConcept": "Observer không bị chặn bởi circular dependency.",
+        "memoryTip": "Subject→Observer vẫn làm được → A sai."
+      },
+      "duplicateGroup": null,
+      "occurrences": 1,
+      "relatedBankIds": [
+        "src-0208",
+        "src-0211",
+        "src-0212"
+      ],
+      "parseWarning": null
+    },
+    {
+      "id": "fe-su21-multiple-choice-q8",
+      "number": 8,
+      "type": "single",
+      "question": "What is a Requirements Specification?",
+      "text": "What is a Requirements Specification?",
+      "code": null,
+      "options": [
+        "A. A process, how the requirements are written (specified)",
+        "B. A product, a written specification of the requirements",
+        "C. Both",
+        "D. Neither"
+      ],
+      "answer": [
+        "C"
+      ],
+      "answerSource": "independent solve + 284-question bank cross-check (no filename key)",
+      "confidence": "high",
+      "topic": "Requirements",
+      "explanation": {
+        "whyCorrect": "Requirements specification vừa là quá trình viết/đặc tả yêu cầu, vừa là sản phẩm tài liệu đặc tả.",
+        "whyOthersWrong": {
+          "A": "Chỉ nêu quá trình, thiếu sản phẩm tài liệu.",
+          "B": "Chỉ nêu sản phẩm, thiếu quá trình.",
+          "D": "Sai vì cả hai khía cạnh đều đúng."
+        },
+        "keyConcept": "Requirements specification = process + product.",
+        "memoryTip": "Vừa quy trình vừa tài liệu → Both."
+      },
+      "duplicateGroup": null,
+      "occurrences": 1,
+      "relatedBankIds": [
+        "src-0017",
+        "swe-004"
+      ],
+      "parseWarning": null
+    },
+    {
+      "id": "fe-su21-multiple-choice-q10",
+      "number": 10,
+      "type": "single",
+      "question": "Which of the following models is best suited for a system that has a very complex set of concepts, which are widely used across functionality sets?",
+      "text": "Which of the following models is best suited for a system that has a very complex set of concepts, which are widely used across functionality sets?",
+      "code": null,
+      "options": [
+        "A. client-server",
+        "B. layered",
+        "C. event-based",
+        "D. blackboard",
+        "E. pipe-and-filter"
+      ],
+      "answer": [
+        "D"
+      ],
+      "answerSource": "independent solve + 284-question bank cross-check (no filename key)",
+      "confidence": "medium",
+      "topic": "Architecture",
+      "explanation": {
+        "whyCorrect": "Blackboard phù hợp khi hệ thống có một tập khái niệm/dữ liệu phức tạp được nhiều thành phần cùng chia sẻ.",
+        "whyOthersWrong": {
+          "A": "Client-server cần server trung tâm xử lý request.",
+          "B": "Layered phù hợp phân tầng logic.",
+          "C": "Event-based phản ứng sự kiện.",
+          "E": "Pipe-and-filter phù hợp chuỗi xử lý dữ liệu."
+        },
+        "keyConcept": "Khái niệm/dữ liệu phức tạp dùng chung → blackboard.",
+        "memoryTip": "Kho kiến thức dùng chung = blackboard."
+      },
+      "duplicateGroup": null,
+      "occurrences": 1,
+      "relatedBankIds": [
+        "src-0021"
+      ],
+      "parseWarning": "Không có answer key trong tên file; đáp án suy luận từ đặc điểm blackboard (shared complex knowledge)."
+    },
+    {
+      "id": "fe-su21-multiple-choice-q11",
+      "number": 11,
+      "type": "single",
+      "question": "Which is an example of a non-functional requirement?",
+      "text": "Which is an example of a non-functional requirement?",
+      "code": null,
+      "options": [
+        "A. Communication between the client and server will be expressed in EBCDIC encoding.",
+        "B. The messages between the client and server shall be in YAML 1.2 format",
+        "C. The user shall be able to select the course number"
+      ],
+      "answer": [
+        "A"
+      ],
+      "answerSource": "independent solve + 284-question bank cross-check (no filename key)",
+      "confidence": "low",
+      "topic": "Requirements",
+      "explanation": {
+        "whyCorrect": "Ràng buộc về encoding EBCDIC là yêu cầu phi chức năng về công nghệ/định dạng dữ liệu.",
+        "whyOthersWrong": {
+          "B": "Định dạng YAML 1.2 cũng là ràng buộc phi chức năng, nên câu này có thể có nhiều đáp án đúng.",
+          "C": "Chọn course number là chức năng người dùng."
+        },
+        "keyConcept": "Ràng buộc công nghệ/định dạng → non-functional.",
+        "memoryTip": "Encoding/format constraint = non-functional."
+      },
+      "duplicateGroup": null,
+      "occurrences": 1,
+      "relatedBankIds": [],
+      "parseWarning": "OCR làm mất đề bài đầy đủ và thứ tự/đầy đủ các lựa chọn; cả A và B đều có thể là non-functional. Giữ A với confidence low."
+    },
+    {
+      "id": "fe-su21-multiple-choice-q12",
+      "number": 12,
+      "type": "single",
+      "question": "Lean helps increase productivity by:",
+      "text": "Lean helps increase productivity by:",
+      "code": null,
+      "options": [
+        "A. Adding additional resources to help decrease the burden of the workload",
+        "B. Increasing inputs to directly increase outputs.",
+        "C. Reducing the amount of useless activity that our resources (the team members) are currently burdened with",
+        "D. Giving staff more work to help create more output"
+      ],
+      "answer": [
+        "C"
+      ],
+      "answerSource": "independent solve + 284-question bank cross-check (no filename key)",
+      "confidence": "high",
+      "topic": "Lean & Kanban",
+      "explanation": {
+        "whyCorrect": "Lean tăng năng suất bằng cách loại bỏ hoạt động lãng phí.",
+        "whyOthersWrong": {
+          "A": "Thêm resource không phải cách Lean cốt lõi.",
+          "B": "Tăng input không giải quyết waste.",
+          "D": "Giao thêm việc không phải Lean."
+        },
+        "keyConcept": "Lean = loại bỏ waste.",
+        "memoryTip": "Bớt lãng phí = Lean."
+      },
+      "duplicateGroup": null,
+      "occurrences": 1,
+      "relatedBankIds": [
+        "src-0185"
+      ],
+      "parseWarning": null
+    },
+    {
+      "id": "fe-su21-multiple-choice-q14",
+      "number": 14,
+      "type": "single",
+      "question": "Choose the most accurate answer. Cohesion describes",
+      "text": "Choose the most accurate answer. Cohesion describes",
+      "code": null,
+      "options": [
+        "A. how well everything within a module fits together",
+        "B. decomposability",
+        "C. how changes do not cross boundaries of modules",
+        "D. loose coupling"
+      ],
+      "answer": [
+        "A"
+      ],
+      "answerSource": "independent solve + 284-question bank cross-check (no filename key)",
+      "confidence": "high",
+      "topic": "Modularity",
+      "explanation": {
+        "whyCorrect": "Cohesion đo mức độ mọi thành phần bên trong module ăn khớp/phù hợp với nhau.",
+        "whyOthersWrong": {
+          "B": "Decomposability là khả năng tách hệ thống thành module.",
+          "C": "Thay đổi không vượt biên module là mục tiêu của low coupling.",
+          "D": "Loose coupling là khái niệm giữa các module."
+        },
+        "keyConcept": "Cohesion = bên trong module gắn kết.",
+        "memoryTip": "Cohesion: trong module; coupling: giữa module."
+      },
+      "duplicateGroup": null,
+      "occurrences": 1,
+      "relatedBankIds": [
+        "src-0052"
+      ],
+      "parseWarning": null
+    },
+    {
+      "id": "fe-su21-multiple-choice-q15",
+      "number": 15,
+      "type": "single",
+      "question": "Which of the following statements are true about the XP value of Simplicity?",
+      "text": "Which of the following statements are true about the XP value of Simplicity?",
+      "code": null,
+      "options": [
+        "A. No matter what you are building, just choose a simple design even if it only partially solves the problem",
+        "B. Select the simplest design that could possibly work",
+        "C. Generalize your solution so it works for unanticipated future requests",
+        "D. The software design for each component should fit on a single page"
+      ],
+      "answer": [
+        "B"
+      ],
+      "answerSource": "independent solve + 284-question bank cross-check (no filename key)",
+      "confidence": "high",
+      "topic": "Scrum & XP",
+      "explanation": {
+        "whyCorrect": "XP Simplicity khuyến khích chọn thiết kế đơn giản nhất có thể hoạt động được.",
+        "whyOthersWrong": {
+          "A": "Đơn giản nhưng chỉ giải quyết một phần vấn đề là chưa đủ.",
+          "C": "Generalize trước là làm phức tạp thêm, trái tinh thần simplicity.",
+          "D": "Độ dài một trang không phải tiêu chí của simplicity."
+        },
+        "keyConcept": "Simplicity = thiết kế đơn giản nhất có thể chạy được.",
+        "memoryTip": "Simplest design that could work."
+      },
+      "duplicateGroup": null,
+      "occurrences": 1,
+      "relatedBankIds": [],
+      "parseWarning": null
+    },
+    {
+      "id": "fe-su21-multiple-choice-q16",
+      "number": 16,
+      "type": "single",
+      "question": "Which of the following is LEAST desirable?",
+      "text": "Which of the following is LEAST desirable?",
+      "code": null,
+      "options": [
+        "A. including functionality which entirely encapsulates all the necessary function for a specific task",
+        "B. including functionality which modifies an object's own attributes",
+        "C. including functionality which occurs around the same time",
+        "D. including functionality which relys on the same input"
+      ],
+      "answer": [
+        "C"
+      ],
+      "answerSource": "independent solve + 284-question bank cross-check (no filename key)",
+      "confidence": "high",
+      "topic": "Modularity",
+      "explanation": {
+        "whyCorrect": "Ít mong muốn nhất là temporal cohesion: gom chức năng chỉ vì xảy ra cùng thời điểm.",
+        "whyOthersWrong": {
+          "A": "Bao trọn chức năng cho một task là functional cohesion — mạnh nhất.",
+          "B": "Sửa thuộc tính object là object cohesion — strong.",
+          "D": "Cùng input là communicational cohesion — medium."
+        },
+        "keyConcept": "Temporal cohesion là loại yếu, ít mong muốn.",
+        "memoryTip": "Cùng thời điểm = temporal = ít tốt."
+      },
+      "duplicateGroup": null,
+      "occurrences": 1,
+      "relatedBankIds": [],
+      "parseWarning": null
+    },
+    {
+      "id": "fe-su21-multiple-choice-q17",
+      "number": 17,
+      "type": "single",
+      "question": "Select the false statement",
+      "text": "Select the false statement",
+      "code": null,
+      "options": [
+        "A. Continuous Integration is a subset of the capabilities in a Continuous Delivery pipeline.",
+        "B. Continuous Integration alerts to submitting developer of build or test failure, but cannot remove the code committed",
+        "C. New processes/reports are able to be added to the Jenkins Pipeline through plug-ins",
+        "D. Tests which meet the code coverage criteria can still be poor tests"
+      ],
+      "answer": [
+        "B"
+      ],
+      "answerSource": "independent solve + 284-question bank cross-check (no filename key)",
+      "confidence": "medium",
+      "topic": "Testing",
+      "explanation": {
+        "whyCorrect": "Theo bank, phát biểu B sai. CI có thể phát hiện và báo lỗi build/test, nhưng việc 'không thể remove code committed' không phải đặc điểm đúng được nêu.",
+        "whyOthersWrong": {
+          "A": "Đúng: CI là tập con năng lực của CD pipeline.",
+          "C": "Đúng: Jenkins hỗ trợ thêm process/report qua plug-in.",
+          "D": "Đúng: test đạt coverage vẫn có thể chất lượng kém."
+        },
+        "keyConcept": "CI ⊂ CD; coverage đạt ≠ test tốt.",
+        "memoryTip": "Phát biểu B là ngoại lệ sai."
+      },
+      "duplicateGroup": null,
+      "occurrences": 1,
+      "relatedBankIds": [
+        "src-0236",
+        "src-0237",
+        "src-0238",
+        "src-0239"
+      ],
+      "parseWarning": "Không có answer key trong tên file; đáp án B dựa trên bank src-0238."
+    },
+    {
+      "id": "fe-su21-multiple-choice-q18",
+      "number": 18,
+      "type": "single",
+      "question": "A vehicle identification and tracking system, where each moving vehicle is tracked and monitored through a shared program, is best modeled by:",
+      "text": "A vehicle identification and tracking system, where each moving vehicle is tracked and monitored through a shared program, is best modeled by:",
+      "code": null,
+      "options": [
+        "A. Blackboard Model",
+        "B. Layered Model",
+        "C. Pipe-and-Filter Model",
+        "D. Event-based Model",
+        "E. Client-Server Model"
+      ],
+      "answer": [
+        "A"
+      ],
+      "answerSource": "independent solve + 284-question bank cross-check (no filename key)",
+      "confidence": "high",
+      "topic": "Architecture",
+      "explanation": {
+        "whyCorrect": "Blackboard phù hợp khi nhiều thành phần cùng đọc/ghi một kho dữ liệu chung để theo dõi xe.",
+        "whyOthersWrong": {
+          "B": "Layered phân tầng bên trong ứng dụng.",
+          "C": "Pipe-and-filter là chuỗi xử lý.",
+          "D": "Event-based phản ứng sự kiện.",
+          "E": "Client-server có server trung tâm."
+        },
+        "keyConcept": "Dữ liệu chung chia sẻ → blackboard.",
+        "memoryTip": "Shared workspace = blackboard."
+      },
+      "duplicateGroup": null,
+      "occurrences": 1,
+      "relatedBankIds": [
+        "src-0012",
+        "swe-017"
+      ],
+      "parseWarning": null
+    },
+    {
+      "id": "fe-su21-multiple-choice-q19",
+      "number": 19,
+      "type": "single",
+      "question": "Which of the following is NOT an aspect of software design?",
+      "text": "Which of the following is NOT an aspect of software design?",
+      "code": null,
+      "options": [
+        "A. Modularity",
+        "B. Polymorphism",
+        "C. Coupling",
+        "D. Cohesion"
+      ],
+      "answer": [
+        "B"
+      ],
+      "answerSource": "independent solve + 284-question bank cross-check (no filename key)",
+      "confidence": "high",
+      "topic": "Design Patterns & Principles",
+      "explanation": {
+        "whyCorrect": "Polymorphism là cơ chế OOP, không phải aspect của software design; modularity, coupling, cohesion là các aspect thiết kế.",
+        "whyOthersWrong": {
+          "A": "Modularity là một aspect của thiết kế.",
+          "C": "Coupling là một aspect của thiết kế.",
+          "D": "Cohesion là một aspect của thiết kế."
+        },
+        "keyConcept": "Aspect thiết kế: modularity, coupling, cohesion — không có polymorphism.",
+        "memoryTip": "Polymorphism là OOP, không phải design aspect."
+      },
+      "duplicateGroup": null,
+      "occurrences": 1,
+      "relatedBankIds": [
+        "src-0090"
+      ],
+      "parseWarning": null
+    },
+    {
+      "id": "fe-su21-multiple-choice-q20",
+      "number": 20,
+      "type": "single",
+      "question": "Different pieces of code are activated at the same time. This is an example of what type of cohesion?",
+      "text": "Different pieces of code are activated at the same time. This is an example of what type of cohesion?",
+      "code": null,
+      "options": [
+        "A. Coincidental cohesion",
+        "B. Procedural cohesion",
+        "C. Logical association cohesion",
+        "D. Temporal cohesion"
+      ],
+      "answer": [
+        "D"
+      ],
+      "answerSource": "independent solve + 284-question bank cross-check (no filename key)",
+      "confidence": "medium",
+      "topic": "Modularity",
+      "explanation": {
+        "whyCorrect": "Các phần code được kích hoạt cùng thời điểm là temporal cohesion.",
+        "whyOthersWrong": {
+          "A": "Coincidental là không liên quan gì nhau.",
+          "B": "Procedural là thứ tự thực hiện.",
+          "C": "Logical association là làm việc tương tự nhưng riêng biệt."
+        },
+        "keyConcept": "Cùng thời điểm → temporal cohesion.",
+        "memoryTip": "Same time = temporal."
+      },
+      "duplicateGroup": null,
+      "occurrences": 1,
+      "relatedBankIds": [
+        "src-0057"
+      ],
+      "parseWarning": "OCR chỉ đọc được phần đầu của stem 'Different pieces of code are...'; stem được khôi phục theo câu chuẩn trong bank src-0057."
+    },
+    {
+      "id": "fe-su21-multiple-choice-q21",
+      "number": 21,
+      "type": "single",
+      "question": "Who prioritizes the work in Scrum?",
+      "text": "Who prioritizes the work in Scrum?",
+      "code": null,
+      "options": [
+        "A. The Team",
+        "B. Scrum Master",
+        "C. Team Manager",
+        "D. Product Owner"
+      ],
+      "answer": [
+        "D"
+      ],
+      "answerSource": "independent solve + 284-question bank cross-check (no filename key)",
+      "confidence": "high",
+      "topic": "Scrum & XP",
+      "explanation": {
+        "whyCorrect": "Product Owner chịu trách nhiệm sắp xếp/ưu tiên Product Backlog.",
+        "whyOthersWrong": {
+          "A": "Team tự chọn việc trong sprint nhưng không sở hữu thứ tự ưu tiên backlog.",
+          "B": "Scrum Master là facilitator.",
+          "C": "Team Manager không phải vai trò Scrum."
+        },
+        "keyConcept": "Product Owner ưu tiên backlog.",
+        "memoryTip": "Ưu tiên backlog = Product Owner."
+      },
+      "duplicateGroup": null,
+      "occurrences": 1,
+      "relatedBankIds": [],
+      "parseWarning": null
+    },
+    {
+      "id": "fe-su21-multiple-choice-q22",
+      "number": 22,
+      "type": "single",
+      "question": "Which is statement true?",
+      "text": "Which is statement true?",
+      "code": null,
+      "options": [
+        "A. The difference between Continuous Delivery and Continuous Deployment is whether the deployment of code to production is manual or automated, respectively",
+        "B. Canary is a system of alerts to developers based on build, test, release and/or deployment. The alerts are similar to \"tweets\" as on Twitter, hence the similarity of the names",
+        "C. Since the goal is for every test to pass, tests should only include inputs which will result in successful operation/behavior when executed on correct code",
+        "D. Pushing code to production without the need for developer action is one of the primary benefits of Continuous Delivery"
+      ],
+      "answer": [
+        "A"
+      ],
+      "answerSource": "independent solve + 284-question bank cross-check (no filename key)",
+      "confidence": "high",
+      "topic": "Deployment",
+      "explanation": {
+        "whyCorrect": "Continuous Delivery để deployment lên production là thao tác thủ công; Continuous Deployment tự động hóa bước này.",
+        "whyOthersWrong": {
+          "B": "Canary là kỹ thuật release dần, không phải hệ thống alert kiểu Twitter.",
+          "C": "Test cần cả input gây lỗi để tìm defect.",
+          "D": "Đẩy code không cần developer action là Continuous Deployment, không phải Delivery."
+        },
+        "keyConcept": "CDelivery = manual deploy; CDeployment = automated deploy.",
+        "memoryTip": "Delivery thủ công, Deployment tự động."
+      },
+      "duplicateGroup": null,
+      "occurrences": 1,
+      "relatedBankIds": [],
+      "parseWarning": null
+    },
+    {
+      "id": "fe-su21-multiple-choice-q24",
+      "number": 24,
+      "type": "single",
+      "question": "Which the software process model is appropriate easy to define of progress milestones?",
+      "text": "Which the software process model is appropriate easy to define of progress milestones?",
+      "code": null,
+      "options": [
+        "A. The waterfall model",
+        "B. The incremental model",
+        "C. The spiral model",
+        "D. None of the other choices"
+      ],
+      "answer": [
+        "A"
+      ],
+      "answerSource": "independent solve + 284-question bank cross-check (no filename key)",
+      "confidence": "high",
+      "topic": "Software Process Models",
+      "explanation": {
+        "whyCorrect": "Waterfall có các phase tuần tự rõ ràng nên dễ định nghĩa milestone/tiến độ.",
+        "whyOthersWrong": {
+          "B": "Incremental lặp lại từng phần nên milestone phức tạp hơn.",
+          "C": "Spiral lặp theo vòng rủi ro.",
+          "D": "Waterfall phù hợp nên không chọn None."
+        },
+        "keyConcept": "Waterfall → phase rõ, milestone rõ.",
+        "memoryTip": "Milestone dễ = Waterfall."
+      },
+      "duplicateGroup": null,
+      "occurrences": 1,
+      "relatedBankIds": [],
+      "parseWarning": null
+    },
+    {
+      "id": "fe-su21-multiple-choice-q25",
+      "number": 25,
+      "type": "single",
+      "question": "Which is statement true?",
+      "text": "Which is statement true?",
+      "code": null,
+      "options": [
+        "A. Since the goal is for every test to pass, tests should only include inputs which will result in successful operation/behavior when executed on correct code",
+        "B. The developer should first run the tests before adding anything new, to ensure that all tests passed before adding any new tests or code.",
+        "C. Continuous Delivery is an update to the Blue-Green Deployment paradigm",
+        "D. Statement coverage is the strongest form of code coverage, which is why it is required for many FAA and FDA regulated software projects"
+      ],
+      "answer": [
+        "B"
+      ],
+      "answerSource": "independent solve + 284-question bank cross-check (no filename key)",
+      "confidence": "high",
+      "topic": "Testing",
+      "explanation": {
+        "whyCorrect": "Trong TDD, chạy test trước khi thêm code mới để đảm bảo trạng thái hiện tại đã xanh trước khi thay đổi.",
+        "whyOthersWrong": {
+          "A": "Test cần cả input gây lỗi.",
+          "C": "CD không phải bản cập nhật của Blue-Green.",
+          "D": "Statement coverage là dạng yếu, không phải mạnh nhất."
+        },
+        "keyConcept": "Chạy test trước khi thêm mới → TDD.",
+        "memoryTip": "Test trước, code sau."
+      },
+      "duplicateGroup": null,
+      "occurrences": 1,
+      "relatedBankIds": [],
+      "parseWarning": null
+    },
+    {
+      "id": "fe-su21-multiple-choice-q27",
+      "number": 27,
+      "type": "single",
+      "question": "It's possible for errors to remain undiscovered as long as the erroneous ___ is never used",
+      "text": "It's possible for errors to remain undiscovered as long as the erroneous ___ is never used",
+      "code": null,
+      "options": [
+        "A. component",
+        "B. test data",
+        "C. test case",
+        "D. output"
+      ],
+      "answer": [
+        "A"
+      ],
+      "answerSource": "independent solve + 284-question bank cross-check (no filename key)",
+      "confidence": "high",
+      "topic": "Testing",
+      "explanation": {
+        "whyCorrect": "Lỗi nằm trong component có thể không bị phát hiện nếu component đó không bao giờ được dùng tới.",
+        "whyOthersWrong": {
+          "B": "Test data không phải nơi chứa lỗi code.",
+          "C": "Test case là kịch bản kiểm thử.",
+          "D": "Output là kết quả, không phải nơi lỗi tiềm ẩn."
+        },
+        "keyConcept": "Lỗi tiềm ẩn chỉ lộ khi component được dùng.",
+        "memoryTip": "Component không dùng → lỗi ẩn."
+      },
+      "duplicateGroup": null,
+      "occurrences": 1,
+      "relatedBankIds": [],
+      "parseWarning": null
+    },
+    {
+      "id": "fe-su21-multiple-choice-q30",
+      "number": 30,
+      "type": "single",
+      "question": "Which is statement true?",
+      "text": "Which is statement true?",
+      "code": null,
+      "options": [
+        "A. Commits should happen only at the end of a daily coding session",
+        "B. Only one line of code should change per commit",
+        "C. Commit messages are only helpful to you at the time you make them",
+        "D. Branching aids developers seeking to work on the same code simultaneously"
+      ],
+      "answer": [
+        "D"
+      ],
+      "answerSource": "independent solve + 284-question bank cross-check (no filename key)",
+      "confidence": "high",
+      "topic": "Configuration Management",
+      "explanation": {
+        "whyCorrect": "Branching cho phép nhiều developer làm việc song song trên cùng codebase.",
+        "whyOthersWrong": {
+          "A": "Commit nên thực hiện thường xuyên theo từng thay đổi logic.",
+          "B": "Không có quy tắc mỗi commit chỉ một dòng code.",
+          "C": "Commit message còn hữu ích lâu dài cho lịch sử và người khác."
+        },
+        "keyConcept": "Branch để làm song song trên cùng codebase.",
+        "memoryTip": "Nhiều người cùng code → branching."
+      },
+      "duplicateGroup": null,
+      "occurrences": 1,
+      "relatedBankIds": [
+        "src-0223"
+      ],
+      "parseWarning": null
+    },
+    {
+      "id": "fe-su21-multiple-choice-q31",
+      "number": 31,
+      "type": "single",
+      "question": "Which of the following is NOT an aspect of software design?",
+      "text": "Which of the following is NOT an aspect of software design?",
+      "code": null,
+      "options": [
+        "A. Modularity",
+        "B. Polymorphism",
+        "C. Coupling",
+        "D. Cohesion"
+      ],
+      "answer": [
+        "B"
+      ],
+      "answerSource": "independent solve + 284-question bank cross-check (no filename key)",
+      "confidence": "high",
+      "topic": "Design Patterns & Principles",
+      "explanation": {
+        "whyCorrect": "Polymorphism là cơ chế OOP, không phải aspect của software design.",
+        "whyOthersWrong": {
+          "A": "Modularity là aspect thiết kế.",
+          "C": "Coupling là aspect thiết kế.",
+          "D": "Cohesion là aspect thiết kế."
+        },
+        "keyConcept": "Aspect thiết kế: modularity, coupling, cohesion.",
+        "memoryTip": "Polymorphism là OOP."
+      },
+      "duplicateGroup": "not-aspect-of-design",
+      "occurrences": 2,
+      "relatedBankIds": [
+        "src-0090"
+      ],
+      "parseWarning": null
+    },
+    {
+      "id": "fe-su21-multiple-choice-q33",
+      "number": 33,
+      "type": "single",
+      "question": "Which is the right description about the requirement Specification process?",
+      "text": "Which is the right description about the requirement Specification process?",
+      "code": null,
+      "options": [
+        "A. Requirement specification is a process that identifies and specifies the problem and possible solutions to the problem",
+        "B. Requirement specification is a process to design the solution to the problem",
+        "C. Requirement specification is a process of solving the requirements",
+        "D. Requirement specification is a process to identify and specify the problem to solve"
+      ],
+      "answer": [
+        "D"
+      ],
+      "answerSource": "independent solve + 284-question bank cross-check (no filename key)",
+      "confidence": "medium",
+      "topic": "Requirements",
+      "explanation": {
+        "whyCorrect": "Requirements specification xác định và đặc tả vấn đề cần giải quyết, không phải thiết kế hay giải quyết yêu cầu.",
+        "whyOthersWrong": {
+          "A": "Có thể bao gồm possible solutions nhưng định nghĩa cốt lõi là identify/specify problem.",
+          "B": "Design solution là bước thiết kế.",
+          "C": "Solving requirements không phải định nghĩa specification."
+        },
+        "keyConcept": "Requirements specification = identify and specify the problem.",
+        "memoryTip": "Spec nói rõ vấn đề cần giải."
+      },
+      "duplicateGroup": null,
+      "occurrences": 1,
+      "relatedBankIds": [
+        "swe-004"
+      ],
+      "parseWarning": "Không có answer key trong tên file; đáp án D dựa trên bank swe-004 và đối chiếu định nghĩa."
+    },
+    {
+      "id": "fe-su21-multiple-choice-q34",
+      "number": 34,
+      "type": "single",
+      "question": "The two types of medium cohesion are:",
+      "text": "The two types of medium cohesion are:",
+      "code": null,
+      "options": [
+        "A. There is no such thing as medium cohesion",
+        "B. Logical association",
+        "C. Communicational, sequential",
+        "D. Coincidental, temporal"
+      ],
+      "answer": [
+        "C"
+      ],
+      "answerSource": "independent solve + 284-question bank cross-check (no filename key)",
+      "confidence": "high",
+      "topic": "Modularity",
+      "explanation": {
+        "whyCorrect": "Hai loại medium cohesion là Communicational và Sequential.",
+        "whyOthersWrong": {
+          "A": "Medium cohesion có tồn tại.",
+          "B": "Logical association là weak cohesion.",
+          "D": "Coincidental/temporal là weak cohesion."
+        },
+        "keyConcept": "Medium cohesion = Communicational + Sequential.",
+        "memoryTip": "Trung bình: Communicational – Sequential."
+      },
+      "duplicateGroup": null,
+      "occurrences": 1,
+      "relatedBankIds": [
+        "src-0060"
+      ],
+      "parseWarning": null
+    },
+    {
+      "id": "fe-su21-multiple-choice-q35",
+      "number": 35,
+      "type": "single",
+      "question": "Which of the following statements about cohesion is true?",
+      "text": "Which of the following statements about cohesion is true?",
+      "code": null,
+      "options": [
+        "A. Cohesion measures how well everything within a module fits together",
+        "B. Describes the implementation of a single logical entity or function",
+        "C. Represents a desirable design attitude",
+        "D. High cohesion is the aim in software development",
+        "E. All of the others"
+      ],
+      "answer": [
+        "E"
+      ],
+      "answerSource": "independent solve + 284-question bank cross-check (no filename key)",
+      "confidence": "high",
+      "topic": "Modularity",
+      "explanation": {
+        "whyCorrect": "Cả bốn phát biểu A-D đều đúng về cohesion, nên đáp án bao quát là E.",
+        "whyOthersWrong": {
+          "A": "Đúng nhưng chỉ là một phát biểu.",
+          "B": "Đúng nhưng chỉ là một phát biểu.",
+          "C": "Đúng nhưng chỉ là một phát biểu.",
+          "D": "Đúng nhưng chỉ là một phát biểu."
+        },
+        "keyConcept": "Cohesion: đo gắn kết, hướng tới high cohesion.",
+        "memoryTip": "Tất cả đúng → All of the others."
+      },
+      "duplicateGroup": null,
+      "occurrences": 1,
+      "relatedBankIds": [
+        "src-0053"
+      ],
+      "parseWarning": null
+    },
+    {
+      "id": "fe-su21-multiple-choice-q36",
+      "number": 36,
+      "type": "single",
+      "question": "In Scrum, when is the sprint backlog created?",
+      "text": "In Scrum, when is the sprint backlog created?",
+      "code": null,
+      "options": [
+        "A. At the beginning of the project",
+        "B. During the sprint planning meeting",
+        "C. During the backlog refinement meeting",
+        "D. Whenever needed"
+      ],
+      "answer": [
+        "B"
+      ],
+      "answerSource": "independent solve + 284-question bank cross-check (no filename key)",
+      "confidence": "high",
+      "topic": "Scrum & XP",
+      "explanation": {
+        "whyCorrect": "Sprint Backlog được tạo trong Sprint Planning.",
+        "whyOthersWrong": {
+          "A": "Đầu dự án tạo Product Backlog.",
+          "C": "Refinement làm rõ backlog, không tạo Sprint Backlog chính thức.",
+          "D": "Sprint Backlog được tạo ở thời điểm xác định."
+        },
+        "keyConcept": "Sprint Backlog sinh ra ở Sprint Planning.",
+        "memoryTip": "Planning → Sprint Backlog."
+      },
+      "duplicateGroup": null,
+      "occurrences": 1,
+      "relatedBankIds": [
+        "src-0129"
+      ],
+      "parseWarning": null
+    },
+    {
+      "id": "fe-su21-multiple-choice-q37",
+      "number": 37,
+      "type": "single",
+      "question": "A team divided the application they were building into 4 parts and planning to build one part at a time. To build each part, they are planning to go through the steps of requirements, design, implementation, test, and deployment. Also, they are planning to complete each part fully with high fidelity. Based on this information, what type of model do you suggest they use for their software development process?",
+      "text": "A team divided the application they were building into 4 parts and planning to build one part at a time. To build each part, they are planning to go through the steps of requirements, design, implementation, test, and deployment. Also, they are planning to complete each part fully with high fidelity. Based on this information, what type of model do you suggest they use for their software development process?",
+      "code": null,
+      "options": [
+        "A. Iterative and Incremental",
+        "B. Incremental",
+        "C. Iterative"
+      ],
+      "answer": [
+        "B"
+      ],
+      "answerSource": "independent solve + 284-question bank cross-check (no filename key)",
+      "confidence": "high",
+      "topic": "Software Process Models",
+      "explanation": {
+        "whyCorrect": "Xây từng phần và hoàn thiện từng phần với độ hoàn thiện cao là incremental.",
+        "whyOthersWrong": {
+          "A": "Không có vòng lặp cải tiến toàn hệ thống.",
+          "C": "Iterative sẽ lặp lại để tăng fidelity dần."
+        },
+        "keyConcept": "Incremental = hoàn thiện và giao từng phần.",
+        "memoryTip": "Từng phần xong hẳn → Incremental."
+      },
+      "duplicateGroup": null,
+      "occurrences": 1,
+      "relatedBankIds": [],
+      "parseWarning": null
+    },
+    {
+      "id": "fe-su21-multiple-choice-q41",
+      "number": 41,
+      "type": "single",
+      "question": "A team is working on a problem where the requirements are well known but they are short on time. They prefer to start the design phase when some of the requirements have been defined. Similarly, they want to start coding when the design for part of the system is ready. What model will best fit their needs?",
+      "text": "A team is working on a problem where the requirements are well known but they are short on time. They prefer to start the design phase when some of the requirements have been defined. Similarly, they want to start coding when the design for part of the system is ready. What model will best fit their needs?",
+      "code": null,
+      "options": [
+        "A. Sashimi",
+        "B. V-model",
+        "C. Waterfall",
+        "D. Spiral"
+      ],
+      "answer": [
+        "A"
+      ],
+      "answerSource": "independent solve + 284-question bank cross-check (no filename key)",
+      "confidence": "high",
+      "topic": "Software Process Models",
+      "explanation": {
+        "whyCorrect": "Sashimi là waterfall nhưng các phase chồng lấn, cho phép bắt đầu design/coding sớm.",
+        "whyOthersWrong": {
+          "B": "V-model nhấn mạnh kiểm thử tương ứng từng phase.",
+          "C": "Waterfall thuần tuần tự.",
+          "D": "Spiral tập trung quản lý rủi ro qua các vòng lặp."
+        },
+        "keyConcept": "Sashimi = waterfall chồng lấn phase.",
+        "memoryTip": "Bắt đầu phase sau sớm = Sashimi."
+      },
+      "duplicateGroup": null,
+      "occurrences": 1,
+      "relatedBankIds": [
+        "src-0115",
+        "src-0102"
+      ],
+      "parseWarning": null
+    },
+    {
+      "id": "fe-su21-multiple-choice-q42",
+      "number": 42,
+      "type": "single",
+      "question": "The three types of loose coupling are:",
+      "text": "The three types of loose coupling are:",
+      "code": null,
+      "options": [
+        "A. Data; Message; Data Structure",
+        "B. Content; Common; External",
+        "C. Data; Message; None",
+        "D. Control; Data Structure; Loose"
+      ],
+      "answer": [
+        "C"
+      ],
+      "answerSource": "independent solve + 284-question bank cross-check (no filename key)",
+      "confidence": "high",
+      "topic": "Modularity",
+      "explanation": {
+        "whyCorrect": "Ba loại loose coupling là Data, Message và None.",
+        "whyOthersWrong": {
+          "A": "Data Structure là medium coupling.",
+          "B": "Content/Common/External là tight coupling.",
+          "D": "Control/Data Structure là medium coupling."
+        },
+        "keyConcept": "Loose coupling = Data, Message, None.",
+        "memoryTip": "Loose: Data – Message – None."
+      },
+      "duplicateGroup": null,
+      "occurrences": 1,
+      "relatedBankIds": [
+        "src-0049"
+      ],
+      "parseWarning": null
+    },
+    {
+      "id": "fe-su21-multiple-choice-q43",
+      "number": 43,
+      "type": "single",
+      "question": "What is the recommended amount of time to spend on the requirements stage?",
+      "text": "What is the recommended amount of time to spend on the requirements stage?",
+      "code": null,
+      "options": [
+        "A. 0% of the total time spent on the project",
+        "B. 5-10% of the total time spent on the project",
+        "C. 10% of the total time spent on the project",
+        "D. 20% of the total time spent on the project"
+      ],
+      "answer": [
+        "B"
+      ],
+      "answerSource": "independent solve + 284-question bank cross-check (no filename key)",
+      "confidence": "low",
+      "topic": "Requirements",
+      "explanation": {
+        "whyCorrect": "Theo bank, thời lượng khuyến nghị cho requirements stage là khoảng 5-10% tổng thời gian dự án.",
+        "whyOthersWrong": {
+          "A": "0% là bỏ qua requirements.",
+          "C": "10% nằm trong khoảng nhưng đáp án đầy đủ là 5-10%.",
+          "D": "20% cao hơn khuyến nghị."
+        },
+        "keyConcept": "Requirements: khoảng 5-10% tổng thời gian.",
+        "memoryTip": "5-10% cho requirements."
+      },
+      "duplicateGroup": null,
+      "occurrences": 1,
+      "relatedBankIds": [
+        "src-0018"
+      ],
+      "parseWarning": "Không có answer key trong tên file; OCR đọc không rõ ký tự và phần trăm của các lựa chọn. Đáp án B dựa trên bank src-0018 (5-10%)."
+    }
+  ]
+}

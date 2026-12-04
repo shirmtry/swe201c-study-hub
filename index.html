@@ -1,26 +1,41 @@
 <!doctype html>
-<html lang="en">
+<html lang="vi">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#09263d">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.tailwindcss.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
   <title>SWE201c Study Hub</title>
   <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/viewerjs/1.11.7/viewer.min.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/viewerjs/1.11.7/viewer.min.js"></script>
 </head>
 <body>
   <header class="topbar">
-    <a class="brand" href="#home" aria-label="SWE201c Study Hub home">
+    <a class="brand" href="#home" aria-label="SWE201c Study Hub - trang chủ">
       <span class="brand-mark">SW</span><span>SWE201c <b>Study Hub</b></span>
     </a>
     <button class="nav-toggle" aria-expanded="false" aria-controls="nav">Menu</button>
-    <nav id="nav" class="nav" aria-label="Main navigation">
-      <a href="#home">Home</a><a href="#materials">Materials</a><a href="#questions">Question Bank</a>
-      <a href="#exam">Exam</a><a href="#dashboard">Dashboard</a><a href="#about">About</a>
+    <nav id="nav" class="nav" aria-label="Điều hướng chính">
+      <a href="#home">Trang chủ</a><a href="#materials">Tài liệu</a><a href="#questions">Ngân hàng câu hỏi</a>
+      <a href="#solved">Thư viện đề</a><a href="#memory">Điểm cần nhớ</a>
+      <a href="#exam">Thi thử</a><a href="#dashboard">Tiến độ</a>
+      <a href="#vision" data-desktop-only hidden>Phân tích ảnh</a><a href="#about">Giới thiệu</a>
     </nav>
+    <button id="overlay-toggle" class="btn btn-secondary" type="button" aria-pressed="true" data-desktop-only hidden>Overlay: Bật</button>
+    <div id="desktop-controls" class="desktop-controls hidden">
+      <button id="window-minimize" type="button" aria-label="Thu nhỏ">–</button>
+      <button id="window-close" type="button" aria-label="Đóng">×</button>
+    </div>
   </header>
   <main id="app" tabindex="-1"></main>
-  <footer><span>SWE201c Study Hub</span><span>Built from the public SWE201c source repository</span></footer>
+  <footer><span>SWE201c Study Hub</span><span>Xây dựng từ kho tài liệu SWE201c công khai</span></footer>
+  <div id="answer-overlay" class="fixed bottom-4 left-4 z-50 bg-gray-900/90 border-2 border-green-500 text-white p-4 rounded-xl shadow-2xl backdrop-blur-md hidden" role="status" aria-live="polite">
+    <button id="overlay-close" class="overlay-close" type="button" aria-label="Đóng đáp án">X</button>
+    <div id="answer-overlay-content"></div>
+  </div>
+  <div id="toast" class="toast hidden" role="alert" aria-live="assertive"></div>
   <script type="module" src="./app.js"></script>
 </body>
 </html>

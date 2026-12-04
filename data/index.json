@@ -1,0 +1,86 @@
+[
+  {
+    "exam_id": "fe-sp22-hcm",
+    "exam_name": "FE SP22 HCM",
+    "exam_type": "FE",
+    "file": "solved-exams/fe-sp22-hcm.json",
+    "question_count": 50
+  },
+  {
+    "exam_id": "fe-sp22-hoalac",
+    "exam_name": "FE SP22 HoaLac",
+    "exam_type": "FE",
+    "file": "solved-exams/fe-sp22-hoalac.json",
+    "question_count": 50
+  },
+  {
+    "exam_id": "fe-su22",
+    "exam_name": "FE SU22",
+    "exam_type": "FE",
+    "file": "solved-exams/fe-su22.json",
+    "question_count": 44
+  },
+  {
+    "exam_id": "fe-sp22-multiple-choice",
+    "exam_name": "Final Spring 2022 Multiple Choice",
+    "exam_type": "FE",
+    "file": "solved-exams/fe-sp22-multiple-choice.json",
+    "question_count": 50
+  },
+  {
+    "exam_id": "fe-su21-multiple-choice",
+    "exam_name": "Final Multiple Choice Summer 2021",
+    "exam_type": "FE",
+    "file": "solved-exams/fe-su21-multiple-choice.json",
+    "question_count": 28
+  },
+  {
+    "exam_id": "pe-course-registration",
+    "exam_name": "PE Final - Course Registration (Wylie College)",
+    "exam_type": "PE",
+    "file": "solved-exams/pe-course-registration.json",
+    "question_count": 4
+  },
+  {
+    "exam_id": "pe-campus-automation",
+    "exam_name": "PE Final Fall 2021 - Ronald University Campus Automation",
+    "exam_type": "PE",
+    "file": "solved-exams/pe-campus-automation.json",
+    "question_count": 9
+  },
+  {
+    "exam_id": "pe-campus-retake-automation",
+    "exam_name": "PE Final Fall Retake 2021 - Ronald University Campus Automation (bản OCR thiếu)",
+    "exam_type": "PE",
+    "file": "solved-exams/pe-campus-retake-automation.json",
+    "question_count": 3
+  },
+  {
+    "exam_id": "pe-babysitter",
+    "exam_name": "PE Final SU22 - BabySitter Application",
+    "exam_type": "PE",
+    "file": "solved-exams/pe-babysitter.json",
+    "question_count": 5
+  },
+  {
+    "exam_id": "pe-mentcare",
+    "exam_name": "PE Final Summer 2021 - Mentcare System",
+    "exam_type": "PE",
+    "file": "solved-exams/pe-mentcare.json",
+    "question_count": 4
+  },
+  {
+    "exam_id": "pe-online-booking",
+    "exam_name": "PE Final Retake Summer 2021 - Online Booking Tool",
+    "exam_type": "PE",
+    "file": "solved-exams/pe-online-booking.json",
+    "question_count": 4
+  },
+  {
+    "exam_id": "pe-mamaspa-theory",
+    "exam_name": "PE Final Spring 2022 Theory - MamaSpa",
+    "exam_type": "PE",
+    "file": "solved-exams/pe-mamaspa-theory.json",
+    "question_count": 4
+  }
+]

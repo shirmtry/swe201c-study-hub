@@ -1,5 +1,7 @@
 .git
 node_modules
+.env*
+SWE201c-source
 release
 test-results
 playwright-report
@@ -7,6 +9,7 @@ playwright-report
 *.PNG
 *.png
 *.webp
+!SWE201c*.webp
 *.pdf
 *.docx
 *.pptx

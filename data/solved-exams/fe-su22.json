@@ -1,0 +1,1585 @@
+{
+  "exam_id": "fe-su22",
+  "exam_name": "FE SU22",
+  "exam_type": "FE",
+  "source": "FE SU22",
+  "question_count": 44,
+  "extracted_at": "2026-12-04",
+  "extraction": {
+    "method": "OCR text layer in SWE201c-source/data/raw/FE SU22 plus the answer letter encoded in each source image filename, cross-checked against the 284-question bank",
+    "vision_model": null,
+    "vision_model_note": "AgentRouter returned HTTP 401, so no vision request was made. Extraction used the archive OCR text and filename answer keys.",
+    "answer_key": "Filename suffix letter where present (for example 4B.jpg => B). Missing source pages are questions 11, 15, 29, 34, 37, 47.",
+    "solve_passes": "Pass 1: independent solve from OCR. Pass 2: cross-check filename key and the 284-question bank. Pass 3: reasoning for questions without a filename key; unresolved items are confidence=low."
+  },
+  "warnings": [
+    "Source paper is incomplete: images for questions 11, 15, 29, 34, 37, 47 are missing, so only 44 questions could be extracted.",
+    "Final SU22 HL is the same 44-page paper (same missing numbers, no filename answer letters); it is treated as a duplicate of FE SU22, not a separate exam.",
+    "Q1 has no filename key; it duplicates HCM Q40 and keeps the official key A, but B is also arguably false. Marked confidence=low.",
+    "Q3, Q7, Q23, Q45 have no filename key and rely on bank/reasoning; Q23 is marked confidence=low.",
+    "Some OCR option letters were scrambled by the screenshot layout; option text and answers were checked against bank items where available."
+  ],
+  "questions": [
+    {
+      "id": "fe-su22-q1",
+      "number": 1,
+      "type": "single",
+      "question": "Select the false statements",
+      "text": "Select the false statements",
+      "code": null,
+      "options": [
+        "A. Software design is the process of transforming the stated problem into a ready-to-use implementation.",
+        "B. Abstract solutions do not require extensive domain knowledge and effectively reduce the costs during the software design phase.",
+        "C. It is often advised that abstract solutions do not provide optimization details regarding the implementation.",
+        "D. When it comes to software design, it is always best to follow a solution that is widely popular in the industry."
+      ],
+      "answer": [
+        "A"
+      ],
+      "answerSource": "independent solve/bank cross-check (no filename key)",
+      "confidence": "low",
+      "topic": "Design Patterns & Principles",
+      "explanation": {
+        "whyCorrect": "Theo answer key của đề trùng HCM Q40, A là đáp án. A sai vì software design biến vấn đề thành thiết kế giải pháp, không phải 'ready-to-use implementation' (đó là implementation).",
+        "whyOthersWrong": {
+          "B": "B cũng sai trên thực tế (abstract solution vẫn cần domain knowledge), nên câu này có thể là dạng chọn nhiều đáp án.",
+          "C": "C là phát biểu đúng: abstract solution thường không đi vào chi tiết tối ưu implementation.",
+          "D": "D sai: không phải cứ giải pháp phổ biến là tốt nhất."
+        },
+        "keyConcept": "Software design tạo thiết kế giải pháp, không phải implementation hoàn chỉnh.",
+        "memoryTip": "Design ≠ ready-to-use implementation."
+      },
+      "duplicateGroup": "design-false-statements",
+      "occurrences": 2,
+      "relatedBankIds": [
+        "src-0026",
+        "src-0027",
+        "src-0028",
+        "src-0029"
+      ],
+      "parseWarning": "Đề ghi 'Select the false statements' (số nhiều) nhưng filename không có answer key; đáp án A lấy theo đề trùng HCM Q40. B cũng có thể sai."
+    },
+    {
+      "id": "fe-su22-q2",
+      "number": 2,
+      "type": "single",
+      "question": "Which elements are described in design pattern?",
+      "text": "Which elements are described in design pattern?",
+      "code": null,
+      "options": [
+        "A. Solution description",
+        "B. Consequences",
+        "C. All of the others",
+        "D. Problem description"
+      ],
+      "answer": [
+        "C"
+      ],
+      "answerSource": "filename key (2C) + independent solve",
+      "confidence": "high",
+      "topic": "Design Patterns & Principles",
+      "explanation": {
+        "whyCorrect": "Một design pattern mô tả problem, solution và consequences, nên cả A, B, D đều đúng.",
+        "whyOthersWrong": {
+          "A": "Chỉ là một thành phần của pattern.",
+          "B": "Chỉ là một thành phần của pattern.",
+          "D": "Chỉ là một thành phần của pattern."
+        },
+        "keyConcept": "Design pattern = Problem + Solution + Consequences.",
+        "memoryTip": "Bộ ba Problem–Solution–Consequences."
+      },
+      "duplicateGroup": null,
+      "occurrences": 1,
+      "relatedBankIds": [],
+      "parseWarning": null
+    },
+    {
+      "id": "fe-su22-q3",
+      "number": 3,
+      "type": "single",
+      "question": "Select the false statement:",
+      "text": "Select the false statement:",
+      "code": null,
+      "options": [
+        "A. Continuous Integration alerts to submitting developer of build or test failure, but cannot remove the code committed.",
+        "B. Tests which meet the code coverage criteria can still be poor tests.",
+        "C. New processes/reports are able to be added to the Jenkins Pipeline through plug-ins.",
+        "D. Continuous Integration is a subset of the capabilities in a Continuous Delivery pipeline."
+      ],
+      "answer": [
+        "A"
+      ],
+      "answerSource": "independent solve/bank cross-check (no filename key)",
+      "confidence": "medium",
+      "topic": "Testing",
+      "explanation": {
+        "whyCorrect": "Theo bank, phát biểu A là sai; các phát biểu còn lại đều đúng về CI/coverage/Jenkins.",
+        "whyOthersWrong": {
+          "B": "Đúng: test đạt coverage vẫn có thể chất lượng kém.",
+          "C": "Đúng: Jenkins hỗ trợ thêm process/report qua plug-in.",
+          "D": "Đúng: CI là tập con năng lực của Continuous Delivery."
+        },
+        "keyConcept": "CI không thể hiện đầy đủ Continuous Delivery; coverage không đảm bảo test tốt.",
+        "memoryTip": "CI ⊂ CD; coverage đạt ≠ test tốt."
+      },
+      "duplicateGroup": null,
+      "occurrences": 1,
+      "relatedBankIds": [
+        "src-0236",
+        "src-0237",
+        "src-0238",
+        "src-0239"
+      ],
+      "parseWarning": "Không có answer key trong tên file; đáp án A dựa trên bank src-0238 và đối chiếu các phát biểu còn lại."
+    },
+    {
+      "id": "fe-su22-q4",
+      "number": 4,
+      "type": "single",
+      "question": "The three types of loose coupling are",
+      "text": "The three types of loose coupling are",
+      "code": null,
+      "options": [
+        "A. Content; Common; External",
+        "B. Data; Message; None",
+        "C. Data; Message; Data Structure",
+        "D. Control; Data Structure; Loose"
+      ],
+      "answer": [
+        "B"
+      ],
+      "answerSource": "filename key (4B) + independent solve",
+      "confidence": "high",
+      "topic": "Modularity",
+      "explanation": {
+        "whyCorrect": "Ba loại loose coupling là Data, Message và None.",
+        "whyOthersWrong": {
+          "A": "Content/Common/External là tight coupling.",
+          "C": "Data Structure là medium coupling.",
+          "D": "Control/Data Structure là medium coupling."
+        },
+        "keyConcept": "Loose coupling = Data, Message, None.",
+        "memoryTip": "Loose: Data – Message – None."
+      },
+      "duplicateGroup": null,
+      "occurrences": 1,
+      "relatedBankIds": [
+        "src-0049"
+      ],
+      "parseWarning": null
+    },
+    {
+      "id": "fe-su22-q5",
+      "number": 5,
+      "type": "single",
+      "question": "The difference between subsystems and modules are:",
+      "text": "The difference between subsystems and modules are:",
+      "code": null,
+      "options": [
+        "A. Subsystems can communicate with other subsystems while modules cannot communicate with other modules.",
+        "B. Subsystems can independently comprise the business logic by itself while modules can't.",
+        "C. All of the answers."
+      ],
+      "answer": [
+        "B"
+      ],
+      "answerSource": "filename key (5B) + independent solve",
+      "confidence": "high",
+      "topic": "Architecture",
+      "explanation": {
+        "whyCorrect": "Subsystem có thể tự chứa business logic và vận hành độc lập; module không tự đảm nhận toàn bộ business logic.",
+        "whyOthersWrong": {
+          "A": "Module vẫn giao tiếp với module khác qua interface/parameter, nên câu này sai.",
+          "C": "Không phải mọi ý đều đúng vì A sai."
+        },
+        "keyConcept": "Subsystem tự chứa business logic; module thì không.",
+        "memoryTip": "Business logic độc lập → subsystem."
+      },
+      "duplicateGroup": null,
+      "occurrences": 1,
+      "relatedBankIds": [
+        "src-0013"
+      ],
+      "parseWarning": null
+    },
+    {
+      "id": "fe-su22-q6",
+      "number": 6,
+      "type": "single",
+      "question": "The two types of medium coupling are:",
+      "text": "The two types of medium coupling are:",
+      "code": null,
+      "options": [
+        "A. Content; Common",
+        "B. Control; Data Structure",
+        "C. Message; None",
+        "D. Data; Message"
+      ],
+      "answer": [
+        "B"
+      ],
+      "answerSource": "filename key (6B) + independent solve",
+      "confidence": "high",
+      "topic": "Modularity",
+      "explanation": {
+        "whyCorrect": "Hai loại medium coupling là Control và Data Structure.",
+        "whyOthersWrong": {
+          "A": "Content/Common là tight coupling.",
+          "C": "Message/None là loose coupling.",
+          "D": "Data/Message là loose coupling."
+        },
+        "keyConcept": "Medium coupling = Control + Data Structure.",
+        "memoryTip": "Trung bình: Control – Data Structure."
+      },
+      "duplicateGroup": null,
+      "occurrences": 1,
+      "relatedBankIds": [
+        "src-0046"
+      ],
+      "parseWarning": null
+    },
+    {
+      "id": "fe-su22-q7",
+      "number": 7,
+      "type": "single",
+      "question": "Which of the following models is best suited for a system that has a very complex set of concepts, which are widely used across functionality sets?",
+      "text": "Which of the following models is best suited for a system that has a very complex set of concepts, which are widely used across functionality sets?",
+      "code": null,
+      "options": [
+        "A. blackboard",
+        "B. client-server",
+        "C. layered",
+        "D. pipe-and-filter",
+        "E. event-based"
+      ],
+      "answer": [
+        "A"
+      ],
+      "answerSource": "independent solve/bank cross-check (no filename key)",
+      "confidence": "medium",
+      "topic": "Architecture",
+      "explanation": {
+        "whyCorrect": "Blackboard phù hợp khi hệ thống có một tập khái niệm/dữ liệu phức tạp được nhiều thành phần cùng chia sẻ và sử dụng.",
+        "whyOthersWrong": {
+          "B": "Client-server cần server trung tâm xử lý request.",
+          "C": "Layered phù hợp phân tầng logic, không phải chia sẻ khái niệm phức tạp.",
+          "D": "Pipe-and-filter phù hợp chuỗi xử lý dữ liệu.",
+          "E": "Event-based phản ứng sự kiện, không phải kho khái niệm dùng chung."
+        },
+        "keyConcept": "Khái niệm/dữ liệu phức tạp dùng chung → blackboard.",
+        "memoryTip": "Kho kiến thức dùng chung = blackboard."
+      },
+      "duplicateGroup": null,
+      "occurrences": 1,
+      "relatedBankIds": [
+        "src-0021"
+      ],
+      "parseWarning": "Không có answer key trong tên file; đáp án suy luận từ đặc điểm blackboard (shared complex knowledge)."
+    },
+    {
+      "id": "fe-su22-q8",
+      "number": 8,
+      "type": "single",
+      "question": "In which artifact is the customer requirements stored?",
+      "text": "In which artifact is the customer requirements stored?",
+      "code": null,
+      "options": [
+        "A. In a database",
+        "B. Nowhere. The Scrum Product Owner knows them",
+        "C. In the Product Backlog",
+        "D. In a Scrum Product Requirement Specification"
+      ],
+      "answer": [
+        "C"
+      ],
+      "answerSource": "filename key (8C) + independent solve",
+      "confidence": "high",
+      "topic": "Requirements",
+      "explanation": {
+        "whyCorrect": "Product Backlog là artifact Scrum lưu yêu cầu khách hàng.",
+        "whyOthersWrong": {
+          "A": "Database là nơi lưu trữ kỹ thuật.",
+          "B": "Yêu cầu phải được ghi lại, không chỉ nằm trong đầu Product Owner.",
+          "D": "Scrum không có artifact tên này."
+        },
+        "keyConcept": "Product Backlog chứa yêu cầu.",
+        "memoryTip": "Yêu cầu khách → Product Backlog."
+      },
+      "duplicateGroup": null,
+      "occurrences": 1,
+      "relatedBankIds": [
+        "src-0162"
+      ],
+      "parseWarning": null
+    },
+    {
+      "id": "fe-su22-q9",
+      "number": 9,
+      "type": "single",
+      "question": "What is a Sprint Burndown Chart?",
+      "text": "What is a Sprint Burndown Chart?",
+      "code": null,
+      "options": [
+        "A. A graph to measure human burnout effect due to fast pace of sprint",
+        "B. A chart showing the trend of work accomplished across time in a sprint",
+        "C. A chart showing the trend of work remaining across time in a sprint",
+        "D. A sprint plan which is burned to celebrate successful completion of sprint."
+      ],
+      "answer": [
+        "C"
+      ],
+      "answerSource": "filename key (9C) + independent solve",
+      "confidence": "high",
+      "topic": "Scrum & XP",
+      "explanation": {
+        "whyCorrect": "Sprint Burndown Chart thể hiện xu hướng công việc còn lại theo thời gian trong sprint.",
+        "whyOthersWrong": {
+          "A": "Đây là cách hiểu sai về 'burnout'.",
+          "B": "Đây là burn-up/accomplished, không phải burndown.",
+          "D": "Không phải nghi lễ ăn mừng."
+        },
+        "keyConcept": "Burndown = work remaining theo thời gian.",
+        "memoryTip": "Đường còn lại giảm dần → burndown."
+      },
+      "duplicateGroup": null,
+      "occurrences": 1,
+      "relatedBankIds": [],
+      "parseWarning": null
+    },
+    {
+      "id": "fe-su22-q10",
+      "number": 10,
+      "type": "single",
+      "question": "Where does software design fit in the traditional waterfall software development lifecycle?",
+      "text": "Where does software design fit in the traditional waterfall software development lifecycle?",
+      "code": null,
+      "options": [
+        "A. Between specification and architecture",
+        "B. Between architecture and implementation",
+        "C. Between implementation and deployment",
+        "D. Before requirements"
+      ],
+      "answer": [
+        "B"
+      ],
+      "answerSource": "filename key (10B) + independent solve",
+      "confidence": "high",
+      "topic": "Software Process Models",
+      "explanation": {
+        "whyCorrect": "Trong waterfall, software design nằm giữa architecture và implementation.",
+        "whyOthersWrong": {
+          "A": "Design không đứng trước architecture.",
+          "C": "Sau implementation là testing/deployment, không phải design.",
+          "D": "Design không thể đứng trước requirements."
+        },
+        "keyConcept": "Waterfall: requirements → specification → architecture → design → implementation.",
+        "memoryTip": "Design nằm giữa architecture và implementation."
+      },
+      "duplicateGroup": null,
+      "occurrences": 1,
+      "relatedBankIds": [
+        "src-0089"
+      ],
+      "parseWarning": null
+    },
+    {
+      "id": "fe-su22-q12",
+      "number": 12,
+      "type": "single",
+      "question": "Which of the following are non-functional requirements?",
+      "text": "Which of the following are non-functional requirements?",
+      "code": null,
+      "options": [
+        "A. External requirements imposed by external organization, like using specific development style, are non-functional requirements.",
+        "B. Organization requirements imposed by the company, like a specific coding style, are non-functional requirements.",
+        "C. Some product requirements, like using a specific encryption protocol, are non-functional requirements.",
+        "D. All of the answers"
+      ],
+      "answer": [
+        "D"
+      ],
+      "answerSource": "filename key (12D) + independent solve",
+      "confidence": "high",
+      "topic": "Requirements",
+      "explanation": {
+        "whyCorrect": "Non-functional gồm thuộc tính sản phẩm, ràng buộc tổ chức và ràng buộc bên ngoài, nên cả A, B, C đúng.",
+        "whyOthersWrong": {
+          "A": "Đúng nhưng chỉ là một nhóm.",
+          "B": "Đúng nhưng chỉ là một nhóm.",
+          "C": "Đúng nhưng chỉ là một nhóm."
+        },
+        "keyConcept": "Non-functional = product + organizational + external constraints.",
+        "memoryTip": "Ba nhóm non-functional → All of the answers."
+      },
+      "duplicateGroup": null,
+      "occurrences": 1,
+      "relatedBankIds": [
+        "src-0002",
+        "src-0003"
+      ],
+      "parseWarning": null
+    },
+    {
+      "id": "fe-su22-q13",
+      "number": 13,
+      "type": "single",
+      "question": "WRSPM stands for",
+      "text": "WRSPM stands for",
+      "code": null,
+      "options": [
+        "A. None of the others",
+        "B. World, Requirement, Specification, Program and Machine.",
+        "C. Wide, Requirement, Software, Planning and Model"
+      ],
+      "answer": [
+        "B"
+      ],
+      "answerSource": "filename key (13B) + independent solve",
+      "confidence": "high",
+      "topic": "WRSPM",
+      "explanation": {
+        "whyCorrect": "WRSPM = World, Requirement, Specification, Program, Machine.",
+        "whyOthersWrong": {
+          "A": "Có đáp án đúng nên không chọn None.",
+          "C": "Đây là cụm từ bịa, sai chữ cái."
+        },
+        "keyConcept": "WRSPM = World – Requirement – Specification – Program – Machine.",
+        "memoryTip": "Nhớ 5 chữ W-R-S-P-M."
+      },
+      "duplicateGroup": null,
+      "occurrences": 1,
+      "relatedBankIds": [
+        "src-0004",
+        "swe-012"
+      ],
+      "parseWarning": null
+    },
+    {
+      "id": "fe-su22-q14",
+      "number": 14,
+      "type": "single",
+      "question": "Modules only share parameters. This is an example of what type of coupling?",
+      "text": "Modules only share parameters. This is an example of what type of coupling?",
+      "code": null,
+      "options": [
+        "A. Loose no coupling",
+        "B. Loose data coupling",
+        "C. Loose message coupling"
+      ],
+      "answer": [
+        "B"
+      ],
+      "answerSource": "filename key (14B) + independent solve",
+      "confidence": "high",
+      "topic": "Modularity",
+      "explanation": {
+        "whyCorrect": "Chỉ chia sẻ parameter là loose data coupling.",
+        "whyOthersWrong": {
+          "A": "No coupling là không có liên hệ.",
+          "C": "Message coupling là truyền thông điệp."
+        },
+        "keyConcept": "Chia sẻ parameter → data coupling.",
+        "memoryTip": "Chỉ parameter = data coupling."
+      },
+      "duplicateGroup": "modules-share-parameters",
+      "occurrences": 2,
+      "relatedBankIds": [
+        "src-0050"
+      ],
+      "parseWarning": null
+    },
+    {
+      "id": "fe-su22-q16",
+      "number": 16,
+      "type": "single",
+      "question": "Which of the following is NOT true for Spiral model?",
+      "text": "Which of the following is NOT true for Spiral model?",
+      "code": null,
+      "options": [
+        "A. Spiral model is not a model but a process model generator",
+        "B. You always have to perform all the steps mentioned in the spiral model diagram",
+        "C. It is suitable for very large high risk projects",
+        "D. It minimizes waste by allowing teams to tailor the effort put into different processes based on the risk involved in each cycle"
+      ],
+      "answer": [
+        "B"
+      ],
+      "answerSource": "filename key (16B) + independent solve",
+      "confidence": "high",
+      "topic": "Software Process Models",
+      "explanation": {
+        "whyCorrect": "Phát biểu sai là 'luôn phải thực hiện tất cả các bước'; Spiral cho phép điều chỉnh effort theo rủi ro.",
+        "whyOthersWrong": {
+          "A": "Đúng: Spiral được xem là process model generator.",
+          "C": "Đúng: Spiral phù hợp dự án lớn, rủi ro cao.",
+          "D": "Đúng: Spiral tối ưu effort theo rủi ro từng vòng."
+        },
+        "keyConcept": "Spiral linh hoạt theo rủi ro, không bắt buộc mọi bước.",
+        "memoryTip": "Luôn làm đủ mọi bước = sai với Spiral."
+      },
+      "duplicateGroup": null,
+      "occurrences": 1,
+      "relatedBankIds": [
+        "src-0112",
+        "src-0113"
+      ],
+      "parseWarning": null
+    },
+    {
+      "id": "fe-su22-q17",
+      "number": 17,
+      "type": "single",
+      "question": "The waterfall model of software development is",
+      "text": "The waterfall model of software development is",
+      "code": null,
+      "options": [
+        "A. The best approach to use for projects with large development teams",
+        "B. A good approach when a working program is required quickly.",
+        "C. A reasonable approach when requirements are well defined.",
+        "D. An old fashioned model that is rarely used any more"
+      ],
+      "answer": [
+        "C"
+      ],
+      "answerSource": "filename key (17C) + independent solve",
+      "confidence": "high",
+      "topic": "Software Process Models",
+      "explanation": {
+        "whyCorrect": "Waterfall phù hợp khi yêu cầu đã được xác định rõ ràng và ít thay đổi.",
+        "whyOthersWrong": {
+          "A": "Waterfall không tự động tốt hơn cho team lớn.",
+          "B": "Waterfall thường chậm, không phù hợp khi cần chương trình chạy nhanh.",
+          "D": "Waterfall vẫn được dùng, không phải 'hiếm khi dùng'."
+        },
+        "keyConcept": "Waterfall hợp với yêu cầu rõ, ổn định.",
+        "memoryTip": "Yêu cầu rõ → Waterfall hợp lý."
+      },
+      "duplicateGroup": null,
+      "occurrences": 1,
+      "relatedBankIds": [],
+      "parseWarning": null
+    },
+    {
+      "id": "fe-su22-q18",
+      "number": 18,
+      "type": "single",
+      "question": "Which of the following is NOT an aspect of software design?",
+      "text": "Which of the following is NOT an aspect of software design?",
+      "code": null,
+      "options": [
+        "A. Cohesion",
+        "B. Polymorphism",
+        "C. Modularity",
+        "D. Coupling"
+      ],
+      "answer": [
+        "B"
+      ],
+      "answerSource": "filename key (18B) + independent solve",
+      "confidence": "high",
+      "topic": "Design Patterns & Principles",
+      "explanation": {
+        "whyCorrect": "Polymorphism là cơ chế OOP, không phải aspect của software design.",
+        "whyOthersWrong": {
+          "A": "Cohesion là aspect thiết kế.",
+          "C": "Modularity là aspect thiết kế.",
+          "D": "Coupling là aspect thiết kế."
+        },
+        "keyConcept": "Aspect thiết kế: cohesion, coupling, modularity — không có polymorphism.",
+        "memoryTip": "Polymorphism là OOP, không phải design aspect."
+      },
+      "duplicateGroup": null,
+      "occurrences": 1,
+      "relatedBankIds": [
+        "src-0090"
+      ],
+      "parseWarning": null
+    },
+    {
+      "id": "fe-su22-q19",
+      "number": 19,
+      "type": "single",
+      "question": "Analyzing the extent to which other modules must change when a module is modified is an example of which of the following?",
+      "text": "Analyzing the extent to which other modules must change when a module is modified is an example of which of the following?",
+      "code": null,
+      "options": [
+        "A. Information hiding",
+        "B. Modularity",
+        "C. Coupling",
+        "D. Cohesion"
+      ],
+      "answer": [
+        "C"
+      ],
+      "answerSource": "filename key (19C) + independent solve",
+      "confidence": "high",
+      "topic": "Modularity",
+      "explanation": {
+        "whyCorrect": "Mức độ module khác phải thay đổi khi một module thay đổi là coupling.",
+        "whyOthersWrong": {
+          "A": "Information hiding là che giấu implementation.",
+          "B": "Modularity là khái niệm tổng quát.",
+          "D": "Cohesion là gắn kết bên trong module."
+        },
+        "keyConcept": "Tác động lan truyền giữa module → coupling.",
+        "memoryTip": "Đo thay đổi lan sang module khác = coupling."
+      },
+      "duplicateGroup": null,
+      "occurrences": 1,
+      "relatedBankIds": [
+        "src-0092"
+      ],
+      "parseWarning": null
+    },
+    {
+      "id": "fe-su22-q20",
+      "number": 20,
+      "type": "single",
+      "question": "How do you deliver fast (i.e reduce cycle time) without compromising the quality?",
+      "text": "How do you deliver fast (i.e reduce cycle time) without compromising the quality?",
+      "code": null,
+      "options": [
+        "A. Finish the work and leave quality for later.",
+        "B. Ask people to work overtime.",
+        "C. Minimize the number of items in-process.",
+        "D. Have people work on multiple things at the same time."
+      ],
+      "answer": [
+        "C"
+      ],
+      "answerSource": "filename key (20C) + independent solve",
+      "confidence": "high",
+      "topic": "Lean & Kanban",
+      "explanation": {
+        "whyCorrect": "Giảm số item in-process (WIP) giúp rút cycle time mà không hy sinh chất lượng.",
+        "whyOthersWrong": {
+          "A": "Bỏ quality lại sau là vi phạm yêu cầu.",
+          "B": "Overtime dễ giảm chất lượng.",
+          "D": "Đa nhiệm làm tăng context switching."
+        },
+        "keyConcept": "Giảm WIP → giảm cycle time.",
+        "memoryTip": "Ít việc dở dang = nhanh hơn."
+      },
+      "duplicateGroup": null,
+      "occurrences": 1,
+      "relatedBankIds": [
+        "src-0183"
+      ],
+      "parseWarning": null
+    },
+    {
+      "id": "fe-su22-q21",
+      "number": 21,
+      "type": "single",
+      "question": "Different pieces of code are activated at the same time. This is an example of what type of cohesion?",
+      "text": "Different pieces of code are activated at the same time. This is an example of what type of cohesion?",
+      "code": null,
+      "options": [
+        "A. Coincidental cohesion",
+        "B. Logical association cohesion",
+        "C. Procedural cohesion",
+        "D. Temporal cohesion"
+      ],
+      "answer": [
+        "D"
+      ],
+      "answerSource": "filename key (21D) + independent solve",
+      "confidence": "high",
+      "topic": "Modularity",
+      "explanation": {
+        "whyCorrect": "Các phần code được kích hoạt cùng thời điểm là temporal cohesion.",
+        "whyOthersWrong": {
+          "A": "Coincidental là không liên quan gì nhau.",
+          "B": "Logical association là làm việc tương tự nhưng riêng biệt.",
+          "C": "Procedural là thứ tự thực hiện."
+        },
+        "keyConcept": "Cùng thời điểm → temporal cohesion.",
+        "memoryTip": "Same time = temporal."
+      },
+      "duplicateGroup": null,
+      "occurrences": 1,
+      "relatedBankIds": [
+        "src-0057"
+      ],
+      "parseWarning": null
+    },
+    {
+      "id": "fe-su22-q22",
+      "number": 22,
+      "type": "single",
+      "question": "Components do similar but separate things. This is an example of what type of cohesion?",
+      "text": "Components do similar but separate things. This is an example of what type of cohesion?",
+      "code": null,
+      "options": [
+        "A. Logical association cohesion",
+        "B. Procedural cohesion",
+        "C. Temporal cohesion",
+        "D. Coincidental cohesion"
+      ],
+      "answer": [
+        "A"
+      ],
+      "answerSource": "filename key (22A) + independent solve",
+      "confidence": "high",
+      "topic": "Modularity",
+      "explanation": {
+        "whyCorrect": "Các thành phần làm việc tương tự nhưng riêng biệt là logical association cohesion.",
+        "whyOthersWrong": {
+          "B": "Procedural là các bước theo thứ tự.",
+          "C": "Temporal là cùng thời điểm.",
+          "D": "Coincidental là không liên quan."
+        },
+        "keyConcept": "Tương tự nhưng riêng biệt → logical association.",
+        "memoryTip": "Similar but separate = logical."
+      },
+      "duplicateGroup": null,
+      "occurrences": 1,
+      "relatedBankIds": [
+        "src-0059"
+      ],
+      "parseWarning": null
+    },
+    {
+      "id": "fe-su22-q23",
+      "number": 23,
+      "type": "single",
+      "question": "What is the recommended amount of time to spend on the requirements stage?",
+      "text": "What is the recommended amount of time to spend on the requirements stage?",
+      "code": null,
+      "options": [
+        "A. 10%",
+        "B. 35%",
+        "C. 0%",
+        "D. 20%"
+      ],
+      "answer": [
+        "A"
+      ],
+      "answerSource": "independent solve/bank cross-check (no filename key)",
+      "confidence": "low",
+      "topic": "Requirements",
+      "explanation": {
+        "whyCorrect": "Theo bank, thời lượng khuyến nghị cho requirements stage là khoảng 5-10% tổng thời gian dự án; trong các lựa chọn đọc được, 10% là gần nhất.",
+        "whyOthersWrong": {
+          "B": "35% cao hơn khuyến nghị.",
+          "C": "0% là bỏ qua requirements, sai.",
+          "D": "20% cao hơn khuyến nghị 5-10%."
+        },
+        "keyConcept": "Requirements: khoảng 5-10% tổng thời gian.",
+        "memoryTip": "5-10% cho requirements."
+      },
+      "duplicateGroup": null,
+      "occurrences": 1,
+      "relatedBankIds": [
+        "src-0018"
+      ],
+      "parseWarning": "Không có answer key trong tên file. Bank ghi 5-10%, nhưng OCR chỉ đọc được '10%' ở option A; giữ nguyên option đọc được và đánh dấu low."
+    },
+    {
+      "id": "fe-su22-q24",
+      "number": 24,
+      "type": "single",
+      "question": "All of the following statements about design pattern are true EXCEPT",
+      "text": "All of the following statements about design pattern are true EXCEPT",
+      "code": null,
+      "options": [
+        "A. They are fundamental to design reuse in object-oriented development",
+        "B. None of the other choices",
+        "C. A pattern description should include a pattern name, a problem and solution description, and a statement of the results and trade-offs of using the pattern",
+        "D. Design patterns are detail-level abstractions that document successful design solutions"
+      ],
+      "answer": [
+        "D"
+      ],
+      "answerSource": "filename key (24D) + independent solve",
+      "confidence": "high",
+      "topic": "Design Patterns & Principles",
+      "explanation": {
+        "whyCorrect": "Design pattern là abstraction ở mức thiết kế, không phải 'detail-level abstractions'; các phát biểu còn lại đúng.",
+        "whyOthersWrong": {
+          "A": "Đúng: pattern là nền tảng tái sử dụng thiết kế OOP.",
+          "B": "Sai vì đã có phát biểu D sai rõ ràng.",
+          "C": "Đúng: mô tả pattern gồm tên, problem, solution, consequences/trade-offs."
+        },
+        "keyConcept": "Pattern là abstraction thiết kế, không phải chi tiết implementation.",
+        "memoryTip": "Pattern ≠ detail-level abstraction."
+      },
+      "duplicateGroup": "design-pattern-except",
+      "occurrences": 2,
+      "relatedBankIds": [],
+      "parseWarning": null
+    },
+    {
+      "id": "fe-su22-q25",
+      "number": 25,
+      "type": "single",
+      "question": "In Scrum, when is the sprint backlog created?",
+      "text": "In Scrum, when is the sprint backlog created?",
+      "code": null,
+      "options": [
+        "A. Whenever needed",
+        "B. At the beginning of the project",
+        "C. During the sprint planning meeting",
+        "D. During the backlog refinement meeting"
+      ],
+      "answer": [
+        "C"
+      ],
+      "answerSource": "filename key (25C) + independent solve",
+      "confidence": "high",
+      "topic": "Scrum & XP",
+      "explanation": {
+        "whyCorrect": "Sprint Backlog được tạo trong Sprint Planning.",
+        "whyOthersWrong": {
+          "A": "Không phải 'bất cứ khi nào'.",
+          "B": "Đầu dự án tạo Product Backlog.",
+          "D": "Refinement làm rõ backlog, không tạo Sprint Backlog chính thức."
+        },
+        "keyConcept": "Sprint Backlog sinh ra ở Sprint Planning.",
+        "memoryTip": "Planning → Sprint Backlog."
+      },
+      "duplicateGroup": null,
+      "occurrences": 1,
+      "relatedBankIds": [
+        "src-0129"
+      ],
+      "parseWarning": null
+    },
+    {
+      "id": "fe-su22-q26",
+      "number": 26,
+      "type": "single",
+      "question": "The three types of tight coupling are:",
+      "text": "The three types of tight coupling are:",
+      "code": null,
+      "options": [
+        "A. Control; Data Structure; Message",
+        "B. Data; Message; None",
+        "C. There is no such thing as tight coupling",
+        "D. Content; Common; External"
+      ],
+      "answer": [
+        "D"
+      ],
+      "answerSource": "filename key (26D) + independent solve",
+      "confidence": "high",
+      "topic": "Modularity",
+      "explanation": {
+        "whyCorrect": "Ba loại tight coupling là Content, Common, External.",
+        "whyOthersWrong": {
+          "A": "Control/Data Structure là medium; Message là loose.",
+          "B": "Data/Message/None là loose coupling.",
+          "C": "Tight coupling có tồn tại."
+        },
+        "keyConcept": "Tight coupling = Content, Common, External.",
+        "memoryTip": "Chặt: Content – Common – External."
+      },
+      "duplicateGroup": null,
+      "occurrences": 1,
+      "relatedBankIds": [
+        "src-0042"
+      ],
+      "parseWarning": null
+    },
+    {
+      "id": "fe-su22-q27",
+      "number": 27,
+      "type": "single",
+      "question": "An XP team is getting feedback more frequently than they can handle. What should they do?",
+      "text": "An XP team is getting feedback more frequently than they can handle. What should they do?",
+      "code": null,
+      "options": [
+        "A. Further increase the frequency and quantity of feedback",
+        "B. Work extra hours each day to address all of the feedback.",
+        "C. Slow down the frequency of feedback",
+        "D. Ignore the extra feedback."
+      ],
+      "answer": [
+        "C"
+      ],
+      "answerSource": "filename key (27C) + independent solve",
+      "confidence": "high",
+      "topic": "Scrum & XP",
+      "explanation": {
+        "whyCorrect": "Khi feedback quá dày khiến đội quá tải, cần giảm tần suất feedback để xử lý hiệu quả.",
+        "whyOthersWrong": {
+          "A": "Tăng thêm sẽ càng quá tải.",
+          "B": "Làm thêm giờ không giải quyết gốc rễ và dễ kiệt sức.",
+          "D": "Bỏ qua feedback là sai tinh thần Agile."
+        },
+        "keyConcept": "Feedback quá tải → giảm tần suất.",
+        "memoryTip": "Quá nhiều feedback = slow down."
+      },
+      "duplicateGroup": null,
+      "occurrences": 1,
+      "relatedBankIds": [
+        "src-0178"
+      ],
+      "parseWarning": null
+    },
+    {
+      "id": "fe-su22-q28",
+      "number": 28,
+      "type": "single",
+      "question": "What are system requirements?",
+      "text": "What are system requirements?",
+      "code": null,
+      "options": [
+        "A. A structured document setting out detailed descriptions of the system's functions, services and operational constraints.",
+        "B. None of the other choices",
+        "C. Requirements that come from the application domain of the system and that reflect characteristics of that domain",
+        "D. Statements in natural language plus diagrams of the services the system provides and its operational constraints. Written for customers"
+      ],
+      "answer": [
+        "A"
+      ],
+      "answerSource": "filename key (28A) + independent solve",
+      "confidence": "high",
+      "topic": "Requirements",
+      "explanation": {
+        "whyCorrect": "System requirements là tài liệu có cấu trúc mô tả chi tiết chức năng, dịch vụ và ràng buộc vận hành của hệ thống.",
+        "whyOthersWrong": {
+          "B": "Có đáp án đúng nên không chọn None.",
+          "C": "Đây là domain requirements, không phải định nghĩa system requirements.",
+          "D": "Đây là user requirements viết cho khách hàng."
+        },
+        "keyConcept": "System requirements = tài liệu chi tiết; user requirements = ngôn ngữ người dùng.",
+        "memoryTip": "Chi tiết hệ thống → system requirements."
+      },
+      "duplicateGroup": null,
+      "occurrences": 1,
+      "relatedBankIds": [],
+      "parseWarning": null
+    },
+    {
+      "id": "fe-su22-q30",
+      "number": 30,
+      "type": "single",
+      "question": "Which of the following models is best suited for a system that includes several subsets of functionality that are used in more than one area of the system?",
+      "text": "Which of the following models is best suited for a system that includes several subsets of functionality that are used in more than one area of the system?",
+      "code": null,
+      "options": [
+        "A. blackboard",
+        "B. client-server",
+        "C. layered",
+        "D. pipe-and-filter",
+        "E. event-based"
+      ],
+      "answer": [
+        "D"
+      ],
+      "answerSource": "filename key (30D) + independent solve",
+      "confidence": "high",
+      "topic": "Architecture",
+      "explanation": {
+        "whyCorrect": "Pipe-and-filter phù hợp khi các tập chức năng được dùng lại ở nhiều nơi và ghép nối qua luồng dữ liệu.",
+        "whyOthersWrong": {
+          "A": "Blackboard dùng kho dữ liệu chung.",
+          "B": "Client-server cần server trung tâm.",
+          "C": "Layered phân tầng.",
+          "E": "Event-based phản ứng sự kiện."
+        },
+        "keyConcept": "Chức năng dùng lại nhiều nơi → pipe-and-filter.",
+        "memoryTip": "Subsets dùng lại = pipe-and-filter."
+      },
+      "duplicateGroup": null,
+      "occurrences": 1,
+      "relatedBankIds": [
+        "src-0022"
+      ],
+      "parseWarning": null
+    },
+    {
+      "id": "fe-su22-q31",
+      "number": 31,
+      "type": "single",
+      "question": "Which of the following align with this principle: \"Working software is the primary measure of progress.\"",
+      "text": "Which of the following align with this principle: \"Working software is the primary measure of progress.\"",
+      "code": null,
+      "options": [
+        "A. If a team has delivered 5 features out of 10 features (or stories), team has made progress (they are more than 0% done)",
+        "B. If a team has written the requirements and done the design for 5 out of 10 stories, then the team has made some progress (they are more than 0% done)",
+        "C. On a 10 month project, the team has been working for 5 months. Thus, the project is 50% complete."
+      ],
+      "answer": [
+        "A"
+      ],
+      "answerSource": "filename key (31A) + independent solve",
+      "confidence": "high",
+      "topic": "Agile",
+      "explanation": {
+        "whyCorrect": "Tiến độ được đo bằng phần mềm chạy được/giao được, không phải số tài liệu đã viết hay thời gian trôi qua.",
+        "whyOthersWrong": {
+          "B": "Viết requirements/design chưa phải là working software.",
+          "C": "Thời gian trôi qua không đồng nghĩa hoàn thành 50%."
+        },
+        "keyConcept": "Đo tiến độ bằng working software đã giao.",
+        "memoryTip": "5 tính năng chạy được > 5 tài liệu."
+      },
+      "duplicateGroup": null,
+      "occurrences": 1,
+      "relatedBankIds": [],
+      "parseWarning": null
+    },
+    {
+      "id": "fe-su22-q32",
+      "number": 32,
+      "type": "single",
+      "question": "Which of the following would be considered a sub-system, rather than a module?",
+      "text": "Which of the following would be considered a sub-system, rather than a module?",
+      "code": null,
+      "options": [
+        "A. A set of classes which generates reports",
+        "B. A class which provides a service (e.g. AccountCreationService)",
+        "C. A set of classes which convert various values based on environment or parameter information",
+        "D. A class which represents the paying customer"
+      ],
+      "answer": [
+        "A"
+      ],
+      "answerSource": "filename key (32A) + independent solve",
+      "confidence": "high",
+      "topic": "Architecture",
+      "explanation": {
+        "whyCorrect": "Subsystem là tập hợp nhiều class đảm nhận một nhóm chức năng/business value, ví dụ tập class sinh báo cáo. Một class đơn lẻ là module.",
+        "whyOthersWrong": {
+          "B": "Một class đơn lẻ là module, không phải subsystem.",
+          "C": "Tập class chuyển đổi giá trị là module xử lý, không thể hiện business value rõ như subsystem báo cáo.",
+          "D": "Một class biểu diễn khách hàng là module."
+        },
+        "keyConcept": "Subsystem = tập class + business value; module = đơn vị nhỏ hơn.",
+        "memoryTip": "Nhiều class + chức năng nghiệp vụ → subsystem."
+      },
+      "duplicateGroup": null,
+      "occurrences": 1,
+      "relatedBankIds": [],
+      "parseWarning": null
+    },
+    {
+      "id": "fe-su22-q33",
+      "number": 33,
+      "type": "single",
+      "question": "Modules only share parameters. This is an example of what type of coupling?",
+      "text": "Modules only share parameters. This is an example of what type of coupling?",
+      "code": null,
+      "options": [
+        "A. Loose data coupling",
+        "B. Loose no coupling",
+        "C. Loose message coupling"
+      ],
+      "answer": [
+        "A"
+      ],
+      "answerSource": "filename key (33A) + independent solve",
+      "confidence": "high",
+      "topic": "Modularity",
+      "explanation": {
+        "whyCorrect": "Chỉ chia sẻ parameter là loose data coupling.",
+        "whyOthersWrong": {
+          "B": "No coupling là không có liên hệ.",
+          "C": "Message coupling là truyền thông điệp."
+        },
+        "keyConcept": "Chia sẻ parameter → data coupling.",
+        "memoryTip": "Chỉ parameter = data coupling."
+      },
+      "duplicateGroup": "modules-share-parameters",
+      "occurrences": 2,
+      "relatedBankIds": [
+        "src-0050"
+      ],
+      "parseWarning": null
+    },
+    {
+      "id": "fe-su22-q35",
+      "number": 35,
+      "type": "single",
+      "question": "Which of these is a user requirement?",
+      "text": "Which of these is a user requirement?",
+      "code": null,
+      "options": [
+        "A. Retry posting the message up to 3 times every 5 minutes if the post is rejected by the server",
+        "B. Allow the user to post a message to Facebook",
+        "C. Use the MariaDB database for internal data persistence",
+        "D. Allow an authorized user to post a message of no more than 136 characters to the Facebook POST API"
+      ],
+      "answer": [
+        "B"
+      ],
+      "answerSource": "filename key (35B) + independent solve",
+      "confidence": "high",
+      "topic": "Requirements",
+      "explanation": {
+        "whyCorrect": "User requirement diễn đạt nhu cầu bằng ngôn ngữ người dùng: cho phép người dùng đăng message lên Facebook.",
+        "whyOthersWrong": {
+          "A": "Đây là chi tiết kỹ thuật/retry, thuộc system requirement.",
+          "C": "Ràng buộc công nghệ database, thuộc system requirement.",
+          "D": "Chi tiết API và giới hạn ký tự, thuộc system requirement."
+        },
+        "keyConcept": "User requirement = ngôn ngữ người dùng, không chi tiết kỹ thuật.",
+        "memoryTip": "Người dùng làm được gì → user requirement."
+      },
+      "duplicateGroup": null,
+      "occurrences": 1,
+      "relatedBankIds": [
+        "swe-008"
+      ],
+      "parseWarning": null
+    },
+    {
+      "id": "fe-su22-q36",
+      "number": 36,
+      "type": "single",
+      "question": "Which of the following statements align with the following Agile Principle: \"Deliver working software frequently, from a couple of weeks to a couple of months, with a preference for the shorter timescale\"?",
+      "text": "Which of the following statements align with the following Agile Principle: \"Deliver working software frequently, from a couple of weeks to a couple of months, with a preference for the shorter timescale\"?",
+      "code": null,
+      "options": [
+        "A. We should frequently deliver software in some environment (not necessarily to production always) to gather user/client feedback",
+        "B. We MUST release software to actual users every couple weeks.",
+        "C. We should NOT release software to a production environment on a shorter timeframe. We should ONLY release it in lower environment (e.g. a test environment)."
+      ],
+      "answer": [
+        "A"
+      ],
+      "answerSource": "filename key (36A) + independent solve",
+      "confidence": "high",
+      "topic": "Agile",
+      "explanation": {
+        "whyCorrect": "Nguyên lý yêu cầu giao phần mềm chạy được thường xuyên để lấy feedback; không bắt buộc mọi lần đều lên production.",
+        "whyOthersWrong": {
+          "B": "Không bắt buộc release cho người dùng thật mỗi vài tuần.",
+          "C": "Cấm release production nhanh là cực đoan, sai tinh thần nguyên lý."
+        },
+        "keyConcept": "Deliver working software frequently để lấy feedback.",
+        "memoryTip": "Thường xuyên giao + lấy feedback."
+      },
+      "duplicateGroup": null,
+      "occurrences": 1,
+      "relatedBankIds": [
+        "src-0135"
+      ],
+      "parseWarning": null
+    },
+    {
+      "id": "fe-su22-q38",
+      "number": 38,
+      "type": "single",
+      "question": "Which of the following is an example of validation?",
+      "text": "Which of the following is an example of validation?",
+      "code": null,
+      "options": [
+        "A. software is well-received by the user",
+        "B. software recognizes incorrect inputs",
+        "C. ensuring the system locks out an account after three failed log-in attempts",
+        "D. use of the software provides the correct results as documented"
+      ],
+      "answer": [
+        "A"
+      ],
+      "answerSource": "filename key (38A) + independent solve",
+      "confidence": "high",
+      "topic": "Testing",
+      "explanation": {
+        "whyCorrect": "Validation kiểm tra 'are we building the right product' — phần mềm có được người dùng chấp nhận/đáp ứng nhu cầu không.",
+        "whyOthersWrong": {
+          "B": "Nhận diện input sai là verification/robustness.",
+          "C": "Khóa tài khoản là yêu cầu chức năng/verification.",
+          "D": "Cho kết quả đúng như tài liệu là verification."
+        },
+        "keyConcept": "Validation = đúng sản phẩm; verification = làm sản phẩm đúng.",
+        "memoryTip": "Người dùng hài lòng → validation."
+      },
+      "duplicateGroup": null,
+      "occurrences": 1,
+      "relatedBankIds": [],
+      "parseWarning": null
+    },
+    {
+      "id": "fe-su22-q39",
+      "number": 39,
+      "type": "single",
+      "question": "Lean helps increase productivity by:",
+      "text": "Lean helps increase productivity by:",
+      "code": null,
+      "options": [
+        "A. Increasing inputs to directly increase outputs.",
+        "B. Giving staff more work to help create more output.",
+        "C. Adding additional resources to help decrease the burden of the workload",
+        "D. Reducing the amount of useless activity that our resources (the team members) are currently burdened with,"
+      ],
+      "answer": [
+        "D"
+      ],
+      "answerSource": "filename key (39D) + independent solve",
+      "confidence": "high",
+      "topic": "Lean & Kanban",
+      "explanation": {
+        "whyCorrect": "Lean tăng năng suất bằng cách loại bỏ hoạt động lãng phí, giúp đội tập trung vào việc tạo giá trị.",
+        "whyOthersWrong": {
+          "A": "Tăng input không giải quyết waste.",
+          "B": "Giao thêm việc không phải Lean.",
+          "C": "Thêm resource không phải cách Lean cốt lõi."
+        },
+        "keyConcept": "Lean = loại bỏ waste.",
+        "memoryTip": "Bớt lãng phí = Lean."
+      },
+      "duplicateGroup": null,
+      "occurrences": 1,
+      "relatedBankIds": [
+        "src-0185"
+      ],
+      "parseWarning": null
+    },
+    {
+      "id": "fe-su22-q40",
+      "number": 40,
+      "type": "single",
+      "question": "All of the following statements about design pattern are true EXCEPT",
+      "text": "All of the following statements about design pattern are true EXCEPT",
+      "code": null,
+      "options": [
+        "A. A pattern description should include a pattern name, a problem and solution description, and a statement of the results and trade-offs of using the pattern",
+        "B. Design patterns are detail-level abstractions that document successful design solutions.",
+        "C. None of the other choices",
+        "D. They are fundamental to design reuse in object-oriented development"
+      ],
+      "answer": [
+        "B"
+      ],
+      "answerSource": "filename key (40B) + independent solve",
+      "confidence": "high",
+      "topic": "Design Patterns & Principles",
+      "explanation": {
+        "whyCorrect": "Phát biểu sai là 'detail-level abstractions'; design pattern là abstraction thiết kế, không phải chi tiết implementation.",
+        "whyOthersWrong": {
+          "A": "Đúng: mô tả pattern gồm tên, problem, solution, consequences.",
+          "C": "Sai vì đã có B sai rõ ràng.",
+          "D": "Đúng: pattern là nền tảng tái sử dụng thiết kế OOP."
+        },
+        "keyConcept": "Pattern là abstraction thiết kế, không phải detail-level.",
+        "memoryTip": "Pattern ≠ detail-level abstraction."
+      },
+      "duplicateGroup": "design-pattern-except",
+      "occurrences": 2,
+      "relatedBankIds": [],
+      "parseWarning": null
+    },
+    {
+      "id": "fe-su22-q41",
+      "number": 41,
+      "type": "single",
+      "question": "When is testing complete?",
+      "text": "When is testing complete?",
+      "code": null,
+      "options": [
+        "A. When you have completed all the tests in the test plan",
+        "B. When you run out of time",
+        "C. When you find the last bug",
+        "D. When you have tested every input"
+      ],
+      "answer": [
+        "B"
+      ],
+      "answerSource": "filename key (41B) + independent solve",
+      "confidence": "high",
+      "topic": "Testing",
+      "explanation": {
+        "whyCorrect": "Theo bank, testing được xem là kết thúc khi hết thời gian (run out of time); không thể test vét cạn mọi input.",
+        "whyOthersWrong": {
+          "A": "Hoàn thành test plan vẫn chưa chứng minh hết lỗi.",
+          "C": "Không thể biết đã tìm được bug cuối cùng.",
+          "D": "Không thể test mọi input."
+        },
+        "keyConcept": "Testing không bao giờ chứng minh hết lỗi; kết thúc theo thời gian/ngân sách.",
+        "memoryTip": "Hết thời gian → testing dừng."
+      },
+      "duplicateGroup": null,
+      "occurrences": 1,
+      "relatedBankIds": [
+        "src-0098"
+      ],
+      "parseWarning": null
+    },
+    {
+      "id": "fe-su22-q42",
+      "number": 42,
+      "type": "single",
+      "question": "Which is NOT an aspect of modularity?",
+      "text": "Which is NOT an aspect of modularity?",
+      "code": null,
+      "options": [
+        "A. Coupling",
+        "B. Components",
+        "C. Cohesion",
+        "D. Data Encapsulation"
+      ],
+      "answer": [
+        "B"
+      ],
+      "answerSource": "filename key (42B) + independent solve",
+      "confidence": "high",
+      "topic": "Modularity",
+      "explanation": {
+        "whyCorrect": "'Components' không phải aspect của modularity; các aspect gồm coupling, cohesion, information hiding/data encapsulation.",
+        "whyOthersWrong": {
+          "A": "Coupling là aspect của modularity.",
+          "C": "Cohesion là aspect của modularity.",
+          "D": "Data encapsulation là aspect của modularity."
+        },
+        "keyConcept": "Aspect modularity: coupling, cohesion, information hiding, data encapsulation.",
+        "memoryTip": "Components không nằm trong bốn aspect."
+      },
+      "duplicateGroup": null,
+      "occurrences": 1,
+      "relatedBankIds": [
+        "src-0031"
+      ],
+      "parseWarning": null
+    },
+    {
+      "id": "fe-su22-q43",
+      "number": 43,
+      "type": "single",
+      "question": "Which of the following statements about security is NOT true?",
+      "text": "Which of the following statements about security is NOT true?",
+      "code": null,
+      "options": [
+        "A. Security risk management involves assessing the losses that might ensue from attacks on a system and deriving security requirements that are aimed at eliminating or reducing these losses,",
+        "B. Security threats can be threats to the only confidentiality and integrity of a system or its data.",
+        "C. Security engineering focuses on how to develop and maintain software systems that can resist malicious attacks that are intended to damage a computer-based system or its data",
+        "D. None of the other choices"
+      ],
+      "answer": [
+        "B"
+      ],
+      "answerSource": "filename key (43B) + independent solve",
+      "confidence": "high",
+      "topic": "Security",
+      "explanation": {
+        "whyCorrect": "Phát biểu sai là B: threat còn có thể ảnh hưởng availability, không chỉ confidentiality và integrity.",
+        "whyOthersWrong": {
+          "A": "Đúng: risk management đánh giá tổn thất và rút ra yêu cầu bảo mật.",
+          "C": "Đúng: security engineering xây hệ thống chống tấn công độc hại.",
+          "D": "Có đáp án sai nên không chọn None."
+        },
+        "keyConcept": "Security gồm confidentiality, integrity, availability (CIA).",
+        "memoryTip": "Threat không chỉ C và I → còn A."
+      },
+      "duplicateGroup": null,
+      "occurrences": 1,
+      "relatedBankIds": [],
+      "parseWarning": null
+    },
+    {
+      "id": "fe-su22-q44",
+      "number": 44,
+      "type": "single",
+      "question": "Which is statement false?",
+      "text": "Which is statement false?",
+      "code": null,
+      "options": [
+        "A. Strategy Pattern helps maintain the Open/Closed Principle.",
+        "B. Observer is an implementation of the Dependency Inversion principle.",
+        "C. In the Observer pattern, one difficulty is that the Subject cannot pass an instance of itself to the Observer being updated, due to circular dependencies"
+      ],
+      "answer": [
+        "C"
+      ],
+      "answerSource": "filename key (44C) + independent solve",
+      "confidence": "high",
+      "topic": "Design Patterns & Principles",
+      "explanation": {
+        "whyCorrect": "Theo bank, phát biểu C sai; Observer vẫn có thể xử lý circular dependency bằng interface/callback.",
+        "whyOthersWrong": {
+          "A": "Đúng: Strategy giúp mở rộng thuật toán mà không sửa client (OCP).",
+          "B": "Đúng: Observer là một cách hiện thực Dependency Inversion."
+        },
+        "keyConcept": "Observer không bị chặn bởi circular dependency như phát biểu C.",
+        "memoryTip": "Subject→Observer vẫn làm được → C sai."
+      },
+      "duplicateGroup": null,
+      "occurrences": 1,
+      "relatedBankIds": [
+        "src-0208",
+        "src-0211",
+        "src-0212"
+      ],
+      "parseWarning": null
+    },
+    {
+      "id": "fe-su22-q45",
+      "number": 45,
+      "type": "single",
+      "question": "If you need to have a cutover strategy where the replacement services are ready for the redirection of data with no installation, then you would choose which of the following cutover strategies?",
+      "text": "If you need to have a cutover strategy where the replacement services are ready for the redirection of data with no installation, then you would choose which of the following cutover strategies?",
+      "code": null,
+      "options": [
+        "A. Hot failover",
+        "B. Cold backup",
+        "C. Warm standby",
+        "D. Warm failover"
+      ],
+      "answer": [
+        "A"
+      ],
+      "answerSource": "independent solve/bank cross-check (no filename key)",
+      "confidence": "medium",
+      "topic": "Deployment",
+      "explanation": {
+        "whyCorrect": "Hot failover: dịch vụ thay thế đã chạy và sẵn sàng nhận/redirect dữ liệu ngay, không cần cài đặt.",
+        "whyOthersWrong": {
+          "B": "Cold backup cần setup/install đầy đủ.",
+          "C": "Warm standby cần một số bước chuẩn bị.",
+          "D": "Warm failover không phải chiến lược cutover chuẩn."
+        },
+        "keyConcept": "Hot failover = sẵn sàng tiếp quản ngay.",
+        "memoryTip": "Redirect ngay, không install → hot failover."
+      },
+      "duplicateGroup": null,
+      "occurrences": 1,
+      "relatedBankIds": [
+        "src-0079"
+      ],
+      "parseWarning": "Không có answer key trong tên file; đáp án dựa trên bank src-0079 (hot failover) và mô tả 'no installation'."
+    },
+    {
+      "id": "fe-su22-q46",
+      "number": 46,
+      "type": "single",
+      "question": "Modules A and B both rely on global data or a global variable. This is an example of what type of coupling?",
+      "text": "Modules A and B both rely on global data or a global variable. This is an example of what type of coupling?",
+      "code": null,
+      "options": [
+        "A. Tight external coupling",
+        "B. Tight content coupling",
+        "C. Tight common coupling"
+      ],
+      "answer": [
+        "C"
+      ],
+      "answerSource": "filename key (46C) + independent solve",
+      "confidence": "high",
+      "topic": "Modularity",
+      "explanation": {
+        "whyCorrect": "Cùng dùng global data/variable là tight common coupling.",
+        "whyOthersWrong": {
+          "A": "External coupling là phụ thuộc format/protocol.",
+          "B": "Content coupling là truy cập trực tiếp bên trong module khác."
+        },
+        "keyConcept": "Global data dùng chung → common coupling.",
+        "memoryTip": "Biến global = common coupling."
+      },
+      "duplicateGroup": null,
+      "occurrences": 1,
+      "relatedBankIds": [
+        "src-0044"
+      ],
+      "parseWarning": null
+    },
+    {
+      "id": "fe-su22-q48",
+      "number": 48,
+      "type": "single",
+      "question": "If you need to have a cutover strategy where the replacement machine is ready for a full setup and install, then you would choose which of the following cutover strategies?",
+      "text": "If you need to have a cutover strategy where the replacement machine is ready for a full setup and install, then you would choose which of the following cutover strategies?",
+      "code": null,
+      "options": [
+        "A. Hot failover",
+        "B. Warm standby",
+        "C. Cold backup",
+        "D. Warm failover"
+      ],
+      "answer": [
+        "C"
+      ],
+      "answerSource": "filename key (48C) + independent solve",
+      "confidence": "high",
+      "topic": "Deployment",
+      "explanation": {
+        "whyCorrect": "Cold backup: máy thay thế cần setup/install đầy đủ trước khi dùng.",
+        "whyOthersWrong": {
+          "A": "Hot failover đã chạy sẵn sàng ngay.",
+          "B": "Warm standby đã chạy một phần.",
+          "D": "Warm failover không phải chiến lược chuẩn."
+        },
+        "keyConcept": "Cold backup = cần full setup/install.",
+        "memoryTip": "Cần setup đầy đủ → cold backup."
+      },
+      "duplicateGroup": null,
+      "occurrences": 1,
+      "relatedBankIds": [
+        "src-0078"
+      ],
+      "parseWarning": null
+    },
+    {
+      "id": "fe-su22-q49",
+      "number": 49,
+      "type": "single",
+      "question": "Which of the following is LEAST desirable?",
+      "text": "Which of the following is LEAST desirable?",
+      "code": null,
+      "options": [
+        "A. including functionality which relies on the same input",
+        "B. including functionality which modifies an object's own attributes",
+        "C. including functionality which occurs around the same time.",
+        "D. including functionality which entirely encapsulates all the necessary function for a specific task"
+      ],
+      "answer": [
+        "C"
+      ],
+      "answerSource": "filename key (49C) + independent solve",
+      "confidence": "high",
+      "topic": "Modularity",
+      "explanation": {
+        "whyCorrect": "Ít mong muốn nhất là temporal cohesion: gom các chức năng chỉ vì xảy ra cùng thời điểm, không vì liên quan logic.",
+        "whyOthersWrong": {
+          "A": "Cùng input là communicational cohesion — mức trung bình, tốt hơn temporal.",
+          "B": "Sửa thuộc tính object là object cohesion — strong.",
+          "D": "Bao trọn chức năng cho một task là functional cohesion — strong nhất."
+        },
+        "keyConcept": "Temporal cohesion là loại yếu, ít mong muốn.",
+        "memoryTip": "Cùng thời điểm = temporal = ít tốt."
+      },
+      "duplicateGroup": null,
+      "occurrences": 1,
+      "relatedBankIds": [],
+      "parseWarning": null
+    },
+    {
+      "id": "fe-su22-q50",
+      "number": 50,
+      "type": "single",
+      "question": "When all of the responsibilities of a module are easily classified as being strongly related, this is an example of high what?",
+      "text": "When all of the responsibilities of a module are easily classified as being strongly related, this is an example of high what?",
+      "code": null,
+      "options": [
+        "A. Coupling",
+        "B. Information hiding",
+        "C. Cohesion",
+        "D. Modularity"
+      ],
+      "answer": [
+        "C"
+      ],
+      "answerSource": "filename key (50C) + independent solve",
+      "confidence": "high",
+      "topic": "Modularity",
+      "explanation": {
+        "whyCorrect": "Các trách nhiệm trong module liên quan chặt với nhau thể hiện high cohesion.",
+        "whyOthersWrong": {
+          "A": "Coupling là quan hệ giữa các module.",
+          "B": "Information hiding là che giấu chi tiết.",
+          "D": "Modularity là khái niệm tổng quát."
+        },
+        "keyConcept": "Trách nhiệm liên quan chặt trong module → cohesion cao.",
+        "memoryTip": "Strongly related bên trong → cohesion."
+      },
+      "duplicateGroup": null,
+      "occurrences": 1,
+      "relatedBankIds": [
+        "src-0093"
+      ],
+      "parseWarning": null
+    }
+  ]
+}

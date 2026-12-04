@@ -1,26 +1,30 @@
-# SWE201c Deployment Report
+# Deployment Report
 
-## Hosting
-- Provider: Vercel
-- Authenticated account: shirmtry
-- Configuration: vercel.json
-- Build command: npm run build
-- Output directory: dist
+Updated: 2026-12-04
 
-## Status
-Deployment succeeded and Vercel confirmed READY.
+## Existing production site
 
-- Deployment URL: https://swe201c-qi11qh6hb-shirmtrys-projects.vercel.app
-- Production alias: https://swe201c.vercel.app
-- Deployment ID: dpl_4mTDePHUUWbrMBrrsSZKt6Nd8d6J
-- Final deployment URL: https://swe201c-3dc1m5ixg-shirmtrys-projects.vercel.app
-- Final deployment ID: dpl_CoAgW7p7KyfvssyLazVvC6366EkG
-- Final alias verification: https://swe201c.vercel.app
+- URL: https://swe201c.vercel.app
+- The homepage is publicly reachable without Vercel authentication.
+- Vercel CLI is authenticated as the existing project owner.
 
-## Local smoke test
-- Homepage: HTTP 200
-- Server: http://localhost:4173
-- Static production build: dist/
+## This pass
 
-## Known limitations
-- Browser automation was unavailable for visual and console verification
+- Static build command: `npm run build:web`.
+- Output directory: `dist/`.
+- `vercel.json` contains only the static build/output configuration. There are
+  no API rewrites or serverless functions, and `api/` was removed.
+- Production therefore serves static JSON with no API-key dependency. The
+  AgentRouter vision feature is hidden/disabled outside the local Electron app.
+- All five FE and seven PE sets are included in `data/index.json` and copied to
+  `dist/data/solved-exams/`.
+- Redistribution rights were confirmed by the user. The public source
+  repository has no license metadata, so this confirmation is the basis for
+  publication.
+
+## Deployment steps
+
+1. Stage only the intended files; never stage `.env` or `SWE201c-source`.
+2. Commit and push to the configured remotes.
+3. Run `npx vercel --prod --yes`.
+4. Verify the public site opens without login and test sample FE and PE pages.

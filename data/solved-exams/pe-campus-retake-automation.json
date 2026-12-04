@@ -1,0 +1,170 @@
+{
+  "exam_id": "pe-campus-retake-automation",
+  "exam_name": "PE Final Fall Retake 2021 - Ronald University Campus Automation (bản OCR thiếu)",
+  "exam_type": "PE",
+  "source": "Các dạng đề PE/Final Fall Retake 2021",
+  "question_count": 3,
+  "extracted_at": "2026-12-04",
+  "extraction": {
+    "method": "OCR text layer trong SWE201c-source/data/raw/Các dạng đề PE/Final Fall Retake 2021",
+    "vision_model": null,
+    "vision_model_note": "AgentRouter trả HTTP 401 nên không gửi request vision. Ảnh gốc bị OCR rất kém; chỉ giữ những phần đọc được.",
+    "answer_key": "Không có answer key. Bài giải tự luận dựa trên các mảnh case study đọc được và lý thuyết chuẩn của môn SWE201c.",
+    "solve_passes": "Pass 1: đọc 5 trang OCR và đánh dấu phần không đọc được. Pass 2: chỉ tái dựng câu hỏi từ các cụm từ rõ ràng. Pass 3: đối chiếu với Final Fall 2021 để nhận diện biến thể và ghi cảnh báo."
+  },
+  "scenario": {
+    "title": "Ronald University Campus Automation - bản Fall Retake 2021",
+    "context": [
+      "A Ronald university would like to automate various academic and administrative activities of the institute. Users of the campus automation software include students, faculty members, administrative staff members, and sometimes the general public who wish to access information about the institute. The system shall have 4 main sections (phần tên section bị OCR mất một phần).",
+      "The project has 4 developers and 2 testers. Most team members have offices on different floors of the building and generally work in their office. The team members have some experience in mobile development but none in web development. Nobody on the team has performance testing experience or User experience expertise. Since this is the first agile project for the team, they are not familiar with engineering practices like automated testing and continuous integration.",
+      "The business stakeholders who wrote the high-level vision for the web application are going to help refine or define the user needs. They currently sit in a different building and are working on writing detailed requirements, planning to hand them off in 2 weeks. Requirements are described as a minimal set of functionalities and features.",
+      "Các mảnh chức năng đọc được: Student account management (admin quản lý học phí, teaching assistantship, scholarships; student xem tài khoản của mình); Employee Accounts Management (salaries theo tháng có tách thành phần và trừ thuế thu nhập, nhân viên xem chi tiết và báo sai lệch; leave management cho phép gửi yêu cầu nghỉ kèm tài liệu, theo dõi trạng thái approved/rejected bởi Head of Department, gồm casual leave, duty leave và loss of pay); hệ thống phải import/export được với Microsoft Excel ở định dạng chuẩn.",
+      "Các đoạn còn lại của case study và một số câu hỏi bị OCR hỏng nặng, không thể đọc đầy đủ. Nội dung dưới đây chỉ tái dựng những câu hỏi có cụm từ rõ ràng trong trang 5."
+    ]
+  },
+  "warnings": [
+    "Đề gốc gồm 5 ảnh JPG nhưng OCR bị lỗi nặng: nhiều dòng bị cắt, sai ký tự và mất tiêu đề section. Không thể đọc đầy đủ đề.",
+    "Chỉ 3 câu hỏi có đủ cụm từ để tái dựng; các câu còn lại (nếu có) không được đoán nội dung. Bộ đề vì vậy ngắn hơn đề gốc và không được padding.",
+    "Tất cả câu đều confidence=low và có parseWarning vì đề không đọc được đầy đủ.",
+    "Không có answer key chính thức; đáp án là bài tự giải theo các mảnh case study và lý thuyết chuẩn.",
+    "Final Fall 2021 dùng cùng bối cảnh Ronald University nhưng khác nội dung (Academic program, team làm web); đây là biến thể riêng, không phải bản trùng."
+  ],
+  "questions": [
+    {
+      "id": "pe-campus-retake-automation-q1",
+      "number": 1,
+      "type": "essay",
+      "question": "List the functional requirements of the Student account management and Employee accounts management features described in the case study. (2 points)",
+      "text": "List the functional requirements of the Student account management and Employee accounts management features described in the case study. (2 points)",
+      "code": null,
+      "answerSource": "Tự giải từ phần case study đọc được + lý thuyết Agile/requirements; không có answer key chính thức",
+      "confidence": "low",
+      "topic": "Requirements",
+      "solution": {
+        "steps": [
+          {
+            "title": "Bước 1 - Chỉ dùng phần đọc được",
+            "detail": "Đề bị OCR hỏng; chỉ lấy các chức năng đọc rõ: student account, học phí/teaching assistantship/scholarships, salary, leave, Excel import/export."
+          },
+          {
+            "title": "Bước 2 - Tách theo actor",
+            "detail": "Student xem tài khoản; admin quản lý học phí và trợ cấp; admin quản lý lương; employee xem phiếu lương và báo sai lệch; employee gửi đơn nghỉ và theo dõi trạng thái."
+          },
+          {
+            "title": "Bước 3 - Viết FR",
+            "detail": "Mỗi FR bắt đầu bằng 'The system shall allow...' và bám đúng actor."
+          }
+        ],
+        "finalAnswer": "Student account management: (1) The system shall allow an admin to manage student fees, teaching assistantships and scholarships. (2) The system shall allow a student to view their own account. Employee accounts management: (3) The system shall allow an admin to keep monthly salary accounts with component-wise breakdown, income tax deducted, and payment date. (4) The system shall allow an employee to view salary details and report a discrepancy. (5) The system shall allow an employee to submit a leave request with supporting documents. (6) The system shall allow an employee to check whether a leave request is approved or rejected by the Head of Department, covering casual leave, duty leave and loss of pay.",
+        "mermaid": "flowchart TD\n  A[Admin] --> A1[Manage student fees, assistantships, scholarships]\n  S[Student] --> S1[View own account]\n  A --> A2[Manage monthly salary accounts]\n  E[Employee] --> E1[View salary details]\n  E --> E2[Report salary discrepancy]\n  E --> E3[Submit leave request with documents]\n  E --> E4[Check leave approval status]",
+        "code": null,
+        "codeLanguage": null
+      },
+      "keyPoints": [
+        "Chỉ dùng chức năng đọc được từ case study, không thêm chức năng ngoài đề.",
+        "Phân biệt rõ student account và employee account.",
+        "Leave management gồm gửi đơn, tài liệu kèm theo và trạng thái duyệt."
+      ],
+      "commonMistakes": [
+        "Thêm chức năng không có trong case study vì đoán đề.",
+        "Gộp salary và leave thành một yêu cầu mơ hồ.",
+        "Bỏ qua Excel import/export dù đề có nhắc."
+      ],
+      "parseWarning": "Trang 3-4 bị OCR mất nhiều dòng; câu hỏi và danh sách chức năng được tái dựng từ các cụm từ đọc được, không phải nguyên văn đầy đủ.",
+      "duplicateGroup": null,
+      "occurrences": 1
+    },
+    {
+      "id": "pe-campus-retake-automation-q2",
+      "number": 2,
+      "type": "essay",
+      "question": "Draw a story map (at least 3 levels) for the campus automation features described in the case study. (2 points)",
+      "text": "Draw a story map (at least 3 levels) for the campus automation features described in the case study. (2 points)",
+      "code": null,
+      "answerSource": "Tự giải từ phần case study đọc được + lý thuyết Agile/requirements; không có answer key chính thức",
+      "confidence": "low",
+      "topic": "Requirements",
+      "solution": {
+        "steps": [
+          {
+            "title": "Bước 1 - Backbone",
+            "detail": "Backbone theo hành trình: quản lý tài khoản student → quản lý lương nhân viên → quản lý nghỉ phép → import/export Excel."
+          },
+          {
+            "title": "Bước 2 - Chia level",
+            "detail": "Level 1: Campus automation. Level 2: các nhóm chức năng. Level 3: task chi tiết cho admin/student/employee."
+          },
+          {
+            "title": "Bước 3 - Sắp theo actor",
+            "detail": "Mỗi task gắn với actor và mục tiêu nghiệp vụ."
+          }
+        ],
+        "finalAnswer": "Level 1: Campus automation. Level 2: Student account management; Employee accounts management; Leave management; Excel import/export. Level 3: admin updates fees/assistantships/scholarships; student views account; admin records monthly salary with tax; employee views salary and reports discrepancy; employee submits leave with documents; employee checks approval status; user imports/exports standard Excel files.",
+        "mermaid": "flowchart TD\n  C[Campus automation] --> S[Student account management]\n  C --> E[Employee accounts management]\n  C --> L[Leave management]\n  C --> X[Excel import/export]\n  S --> S1[Admin manages fees and scholarships]\n  S --> S2[Student views own account]\n  E --> E1[Admin records monthly salary]\n  E --> E2[Employee views salary and reports discrepancy]\n  L --> L1[Submit leave request with documents]\n  L --> L2[Check approval status]\n  X --> X1[Import from Excel]\n  X --> X2[Export to Excel]",
+        "code": null,
+        "codeLanguage": null
+      },
+      "keyPoints": [
+        "Story map cần 3 cấp: hệ thống, nhóm chức năng, task.",
+        "Task phải gắn với actor.",
+        "Excel import/export là một nhánh riêng vì là ràng buộc tích hợp."
+      ],
+      "commonMistakes": [
+        "Chỉ liệt kê 4 section mà không có task level.",
+        "Đưa task kỹ thuật database vào story map người dùng.",
+        "Bỏ qua leave management."
+      ],
+      "parseWarning": "Câu hỏi story map chỉ đọc được một phần ở trang 5; nội dung 3 cấp được tái dựng từ các chức năng đọc được, không phải nguyên văn.",
+      "duplicateGroup": null,
+      "occurrences": 1
+    },
+    {
+      "id": "pe-campus-retake-automation-q3",
+      "number": 3,
+      "type": "essay",
+      "question": "Your manager requires Agile. (a) Identify the reasons for choosing Agile and explain them appropriately. (b) Are there any project constraints laid out in the case study that need to be changed or managed when using Agile, regarding planning, estimation and tracking? (1 point)",
+      "text": "Your manager requires Agile. (a) Identify the reasons for choosing Agile and explain them appropriately. (b) Are there any project constraints laid out in the case study that need to be changed or managed when using Agile, regarding planning, estimation and tracking? (1 point)",
+      "code": null,
+      "answerSource": "Tự giải từ phần case study đọc được + lý thuyết Agile/requirements; không có answer key chính thức",
+      "confidence": "low",
+      "topic": "Agile",
+      "solution": {
+        "steps": [
+          {
+            "title": "Bước 1 - Lý do chọn Agile",
+            "detail": "Requirements đang được stakeholders hoàn thiện và bàn giao sau 2 tuần; team cần feedback sớm và thích nghi khi requirements thay đổi."
+          },
+          {
+            "title": "Bước 2 - Gắn với bối cảnh",
+            "detail": "Đây là dự án Agile đầu tiên của team, team thiếu kinh nghiệm automated testing/CI và chưa có performance/UX expertise."
+          },
+          {
+            "title": "Bước 3 - Constraint",
+            "detail": "Stakeholders ở building khác, team ở khác tầng, hand-off requirements sau 2 tuần, team thiếu kỹ năng, đồng thời có deadline/ngân sách."
+          },
+          {
+            "title": "Bước 4 - Cách quản lý",
+            "detail": "Sprint ngắn, backlog ưu tiên, online refinement/review, story point + velocity, burndown, Definition of Done gồm automated test/CI, training hoặc thuê ngoài cho performance/UX."
+          }
+        ],
+        "finalAnswer": "(a) Agile is suitable because the stakeholders are still refining the requirements and will hand them over in two weeks, so the team needs short feedback loops and the ability to respond to change. Agile values working software and customer collaboration, which helps validate the campus features early. (b) Constraints that must be managed: stakeholders are in a different building, the team works on different floors, detailed requirements arrive after two weeks, the team is new to Agile and lacks automated testing/CI, performance-testing and UX skills, and the project still has budget/deadline pressure. Planning should use short sprints and a prioritized backlog; estimation should use story points and velocity; tracking should use a burndown chart and sprint reviews; the Definition of Done must include automated tests and CI, and the team needs training or external support. Scope must remain negotiable.",
+        "mermaid": "flowchart TD\n  C[Constraints] --> C1[Stakeholders in another building]\n  C --> C2[Requirements hand-off in 2 weeks]\n  C --> C3[First Agile project]\n  C --> C4[Missing performance/UX/CI skills]\n  C1 --> M1[Online refinement and review]\n  C2 --> M2[Short sprints and prioritized backlog]\n  C3 --> M3[Training and coaching]\n  C4 --> M4[Definition of Done with automated test and CI]",
+        "code": null,
+        "codeLanguage": null
+      },
+      "keyPoints": [
+        "Agile phù hợp vì requirements còn được hoàn thiện và cần feedback sớm.",
+        "Phải nêu constraint cụ thể của case, không chỉ định nghĩa Agile.",
+        "Definition of Done cần automated test và CI vì team chưa quen."
+      ],
+      "commonMistakes": [
+        "Nói 'Agile vì Agile là tốt nhất' mà không gắn case.",
+        "Bỏ qua việc team chưa có kinh nghiệm Agile/CI.",
+        "Không đề xuất cách quản lý planning, estimation, tracking."
+      ],
+      "parseWarning": "Câu hỏi được tái dựng từ các cụm từ đọc được ở trang 5; phần (a)/(b) và một số từ bị OCR hỏng nên wording có thể chưa khớp nguyên văn.",
+      "duplicateGroup": null,
+      "occurrences": 1
+    }
+  ]
+}

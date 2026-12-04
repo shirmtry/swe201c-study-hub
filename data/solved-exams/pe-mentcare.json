@@ -1,0 +1,210 @@
+{
+  "exam_id": "pe-mentcare",
+  "exam_name": "PE Final Summer 2021 - Mentcare System",
+  "exam_type": "PE",
+  "source": "Các dạng đề PE/Final Summer 2021 (kèm SWE201c(10d).docx)",
+  "question_count": 4,
+  "extracted_at": "2026-12-04",
+  "extraction": {
+    "method": "OCR text layer + DOCX SWE201c(10d).docx trong SWE201c-source/data/raw/Các dạng đề PE/Final Summer 2021",
+    "vision_model": null,
+    "vision_model_note": "AgentRouter trả HTTP 401 nên không gửi request vision. Nội dung lấy từ lớp OCR/DOCX trong SWE201c-source.",
+    "answer_key": "Không có answer key chính thức; SWE201c(10d).docx là bài làm tham khảo của sinh viên.",
+    "solve_passes": "Pass 1: đọc case study. Pass 2: tự trả lời 4 câu. Pass 3: đối chiếu bài làm tham khảo và kiểm tra tính nhất quán."
+  },
+  "scenario": {
+    "title": "Mentcare - Mental Health Care Patient Information System",
+    "context": [
+      "The patient information system to support mental health care (the Mentcare system) is a medical information system that maintains information about patients suffering from mental health problems and the treatments that they have received. The Mentcare system has to provide both management and clinical information: management information that allows health service managers to assess performance against local and government targets and to monitor the costs of treatment; and clinical information on medical history, diagnoses and treatments.",
+      "The system is used to record information about patients (name, address, age, next of kin, etc.), consultations (date, doctor seen, subjective impressions of the patient, etc.), conditions and treatments. Reports are generated at regular intervals for medical staff and health authority managers. Typically, reports for medical staff focus on information about individual patients whereas management reports are anonymized and are concerned with conditions, costs of treatment, etc.",
+      "Key features: (1) Individual care management - clinicians can create records for patients, edit information, view patient history, and read data summaries. (2) Patient monitoring - the system regularly monitors records and issues warnings if possible problems are detected, including keeping track of sectioned patients and legally required checks. (3) Managing involuntary detention - the system must support patients who are detained and ensure that all required legal processes are followed and documented. (4) Administrative reporting - monthly management reports showing patients treated per clinic, patients entering/leaving care, number of patients sectioned, drugs prescribed and costs.",
+      "The overall design has to take into account safety and privacy. Safety: some mental illnesses cause patients to become suicidal or a danger to others; the system should warn staff about potentially suicidal or dangerous patients, check drug dosage and medication, and be available when needed. Privacy: patient information must be confidential and never disclosed except to authorized medical staff and the patient; hospital managers should not have access to individual patient information.",
+      "There are 4 types of user: (1) Clinical staff - look up and modify patient information, maintain consultation history and record treatment/medication. (2) Administrators - use the system with a generic appointments system, record appointment date and attendance, and generate reports for clinic management. (3) System administrators and records managers - ensure data integrity/security, integrate with other patient record systems, and ensure legal compliance for personal information. (4) Health service management - do not interact directly; they use anonymized reports covering consultations, diagnoses and treatments, initiated by medical records staff.",
+      "The Mentcare system will be used by a range of professional and administrative staff including senior doctors and consultants. For acceptance, close attention must be paid to usability so that users can learn quickly, work without undue effort during a consultation, and make as few errors as possible. The team consists of 14 developers, 4 QAs, 1 BA and 1 Team Leader. The IT department of the medical center can support the team in understanding the business terms but rarely."
+    ]
+  },
+  "warnings": [
+    "Đề gốc có 6 ảnh OCR (1.PNG-6.PNG) và một file bài làm SWE201c(10d).docx; không có answer key chính thức.",
+    "SWE201c_PE_PaperNo1_DE150233 là bài làm của sinh viên cho cùng hệ thống Mentcare (team size khác), không tạo file trùng.",
+    "Đáp án là bài tự giải, đối chiếu với bài làm tham khảo SWE201c(10d).docx."
+  ],
+  "questions": [
+    {
+      "id": "pe-mentcare-q1",
+      "number": 1,
+      "type": "essay",
+      "question": "List out 6 functional requirements (Health service management: 3; System administrators and records managers: 3) and 2 non-functional requirements of the system. (2 points)",
+      "text": "List out 6 functional requirements (Health service management: 3; System administrators and records managers: 3) and 2 non-functional requirements of the system. (2 points)",
+      "code": null,
+      "answerSource": "Tự giải + đối chiếu bài làm SWE201c(10d).docx (bài làm tham khảo)",
+      "confidence": "medium",
+      "topic": "Requirements",
+      "solution": {
+        "steps": [
+          {
+            "title": "Bước 1 - Tách theo actor",
+            "detail": "Đề yêu cầu đúng 3 FR cho Health service management và 3 FR cho System administrators/records managers."
+          },
+          {
+            "title": "Bước 2 - Viết FR từ case",
+            "detail": "Health service management dùng báo cáo anonymized; system admins/records managers đảm bảo integrity, security, tích hợp và tuân thủ pháp lý."
+          },
+          {
+            "title": "Bước 3 - Chọn NFR",
+            "detail": "Hai NFR nổi bật nhất là safety và privacy/security."
+          },
+          {
+            "title": "Bước 4 - Kiểm tra",
+            "detail": "Đủ 6 FR + 2 NFR, không lẫn chức năng của clinical staff/admin vào nhóm được yêu cầu."
+          }
+        ],
+        "finalAnswer": "Health service management (3 FR): (1) The system shall generate anonymized management reports covering consultations, diagnoses and treatments. (2) The system shall let managers assess performance against local and government targets. (3) The system shall let managers monitor the costs of treatment. System administrators and records managers (3 FR): (4) The system shall ensure the overall integrity and security of patient data. (5) The system shall integrate with other patient record systems and share information when required. (6) The system shall ensure that records comply with legal requirements on personal information. 2 NFR: (1) Safety - the system shall warn staff about potentially suicidal or dangerous patients, check drug dosage, and be available when needed. (2) Privacy/security - patient information shall be confidential and accessible only to authorized clinical staff and the patient; hospital managers shall not access individual records.",
+        "mermaid": "flowchart TD\n  H[Health service management] --> H1[Anonymized reports]\n  H --> H2[Assess performance]\n  H --> H3[Monitor treatment costs]\n  S[System admin and records managers] --> S1[Data integrity and security]\n  S --> S2[Integrate patient record systems]\n  S --> S3[Legal compliance]\n  N[NFR] --> N1[Safety]\n  N --> N2[Privacy]",
+        "code": null,
+        "codeLanguage": null
+      },
+      "keyPoints": [
+        "Phân biệt Health service management (báo cáo anonymized) với System administrators/records managers (integrity, security, legal).",
+        "Safety và privacy là hai NFR trọng tâm của hệ thống y tế."
+      ],
+      "commonMistakes": [
+        "Đưa chức năng của clinical staff vào nhóm Health service management.",
+        "Chỉ nêu 'bảo mật' mà không nêu 'an toàn' (safety)."
+      ],
+      "parseWarning": null,
+      "duplicateGroup": null,
+      "occurrences": 1
+    },
+    {
+      "id": "pe-mentcare-q2",
+      "number": 2,
+      "type": "essay",
+      "question": "Write 2 user stories for the Administrators and Health service management. (2 points)",
+      "text": "Write 2 user stories for the Administrators and Health service management. (2 points)",
+      "code": null,
+      "answerSource": "Tự giải theo case study + đối chiếu bài làm tham khảo (nếu có)",
+      "confidence": "medium",
+      "topic": "Requirements",
+      "solution": {
+        "steps": [
+          {
+            "title": "Bước 1 - Xác định nhu cầu từng actor",
+            "detail": "Administrator cần ghi nhận lịch hẹn và tạo báo cáo; Health service management cần báo cáo tổng hợp để đánh giá dịch vụ."
+          },
+          {
+            "title": "Bước 2 - Viết template",
+            "detail": "As a <role>, I want <goal> so that <benefit>."
+          },
+          {
+            "title": "Bước 3 - Đảm bảo đúng vai trò",
+            "detail": "Health service management không thao tác trực tiếp trên hồ sơ bệnh nhân."
+          }
+        ],
+        "finalAnswer": "Administrators: (1) As an administrator, I want to record appointment information (date, doctor, attendance) so that the clinic can track patient visits accurately. (2) As an administrator, I want to generate reports for clinic management so that managers can supervise the clinic's work. Health service management: (3) As a health service manager, I want anonymized reports covering consultations, diagnoses and treatments so that I can assess service performance and costs without accessing personal patient records.",
+        "mermaid": "flowchart LR\n  A[Administrator] --> A1[Record appointments]\n  A --> A2[Generate clinic reports]\n  H[Health service management] --> H1[Receive anonymized reports]\n  H1 --> H2[Assess performance and costs]",
+        "code": null,
+        "codeLanguage": null
+      },
+      "keyPoints": [
+        "Administrator thao tác trực tiếp; Health service management chỉ nhận báo cáo.",
+        "Benefit phải gắn với mục tiêu quản lý."
+      ],
+      "commonMistakes": [
+        "Cho Health service management xem hồ sơ bệnh nhân chi tiết.",
+        "Viết user story không có benefit."
+      ],
+      "parseWarning": null,
+      "duplicateGroup": null,
+      "occurrences": 1
+    },
+    {
+      "id": "pe-mentcare-q3",
+      "number": 3,
+      "type": "essay",
+      "question": "Suggest the most suitable software development model to build this system and clarify why by: (a) requirements characteristics, (b) development team, (c) user involvement. (3 points)",
+      "text": "Suggest the most suitable software development model to build this system and clarify why by: (a) requirements characteristics, (b) development team, (c) user involvement. (3 points)",
+      "code": null,
+      "answerSource": "Tự giải + đối chiếu bài làm SWE201c(10d).docx (bài làm tham khảo, kết luận Incremental)",
+      "confidence": "medium",
+      "topic": "Software Process Models",
+      "solution": {
+        "steps": [
+          {
+            "title": "Bước 1 - Phân tích requirements",
+            "detail": "Hệ thống có 4 key features rõ ràng, yêu cầu safety/privacy cao, có thể định nghĩa sớm nhưng cần kiểm chứng nghiệp vụ y tế."
+          },
+          {
+            "title": "Bước 2 - Phân tích team",
+            "detail": "14 developers, 4 QAs, 1 BA, 1 Team Leader; team lớn, có BA, nhưng IT department hỗ trợ hiểu nghiệp vụ 'rarely'."
+          },
+          {
+            "title": "Bước 3 - Phân tích user",
+            "detail": "User involvement large vì hệ thống phải được bác sĩ/consultant chấp nhận, usability ảnh hưởng trực tiếp đến an toàn."
+          },
+          {
+            "title": "Bước 4 - Kết luận",
+            "detail": "Incremental: chia 4 key features thành các phần, giao từng phần và kiểm chứng với clinical staff. Có thể dùng V-model cho từng phần vì yêu cầu safety cao, nhưng tổng thể vẫn incremental."
+          }
+        ],
+        "finalAnswer": "Incremental model, possibly with V-model verification inside each increment. The system has four clear key features, so it can be delivered in parts. Requirements are fairly stable and can be defined early, but safety and privacy require strong verification. The team is large (14 developers, 4 QAs, 1 BA, 1 team leader) but gets little ongoing IT-domain support, so early clinical feedback is essential. User involvement is large because senior doctors and consultants must accept the system. Delivering incrementally reduces risk while allowing each increment to go through verification and validation.",
+        "mermaid": "flowchart LR\n  R[Requirements] --> D[Design]\n  D --> I[Implement]\n  I --> V[Verify and validate]\n  V --> U[Clinical review]\n  U --> N[Next increment]",
+        "code": null,
+        "codeLanguage": null
+      },
+      "keyPoints": [
+        "4 key features => có thể chia increment.",
+        "Safety/privacy => cần verification mạnh trong từng increment.",
+        "User involvement large vì bác sĩ/consultant phải chấp nhận hệ thống."
+      ],
+      "commonMistakes": [
+        "Chọn Waterfall vì requirements rõ nhưng bỏ qua nhu cầu feedback y tế.",
+        "Chọn Agile thuần mà không nhấn mạnh verification/safety."
+      ],
+      "parseWarning": null,
+      "duplicateGroup": null,
+      "occurrences": 1
+    },
+    {
+      "id": "pe-mentcare-q4",
+      "number": 4,
+      "type": "essay",
+      "question": "Draw a story map (at least 3 levels) for the 'Managing involuntary detention' feature. (3 points)",
+      "text": "Draw a story map (at least 3 levels) for the 'Managing involuntary detention' feature. (3 points)",
+      "code": null,
+      "answerSource": "Tự giải theo case study + đối chiếu bài làm tham khảo (nếu có)",
+      "confidence": "medium",
+      "topic": "Requirements",
+      "solution": {
+        "steps": [
+          {
+            "title": "Bước 1 - Backbone",
+            "detail": "Detect risk → Create detention record → Verify legal process → Monitor/review → Release/close."
+          },
+          {
+            "title": "Bước 2 - Task chi tiết",
+            "detail": "Ghi nhận người bệnh, lý do, người có thẩm quyền, thời hạn, kiểm tra định kỳ, tài liệu pháp lý."
+          },
+          {
+            "title": "Bước 3 - Sắp theo luồng pháp lý",
+            "detail": "Mỗi bước phải có bằng chứng/tài liệu và quyền truy cập phù hợp."
+          }
+        ],
+        "finalAnswer": "Level 1: Managing involuntary detention. Level 2: Identify risk, Create detention record, Obtain legal approval, Monitor periodic checks, Close/release. Level 3: record patient and reason; capture authorized practitioner and legal basis; set review dates; log checks and documents; notify responsible staff; archive the legal record.",
+        "mermaid": "flowchart TD\n  A[Managing involuntary detention] --> B[Identify risk]\n  A --> C[Create detention record]\n  A --> D[Obtain legal approval]\n  A --> E[Monitor periodic checks]\n  A --> F[Close or release]\n  B --> B1[Assess danger to self/others]\n  C --> C1[Record patient, reason, authorized practitioner]\n  D --> D1[Capture legal basis and documents]\n  E --> E1[Schedule checks and reminders]\n  E --> E2[Log evidence]\n  F --> F1[Archive legal record]",
+        "code": null,
+        "codeLanguage": null
+      },
+      "keyPoints": [
+        "Story map phải phản ánh quy trình pháp lý, không chỉ UI.",
+        "Có 3 cấp: feature, bước, task."
+      ],
+      "commonMistakes": [
+        "Bỏ qua bước phê duyệt pháp lý.",
+        "Chỉ vẽ màn hình nhập liệu."
+      ],
+      "parseWarning": null,
+      "duplicateGroup": null,
+      "occurrences": 1
+    }
+  ]
+}

@@ -1,11 +1,13 @@
 node_modules/
 dist/
-.env
-.env.local
+.next/
+.env*
+!.env.example
 .vercel/
 release/
 test-results/
 playwright-report/
+SWE201c-source/
 SWE201c SP26*.webp
 SWE201c SU26*.webp
 .vercel
