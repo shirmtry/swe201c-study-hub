@@ -286,3 +286,17 @@ test("question search and filters keep their state and can be cleared", async ({
   await expect(page.locator("#topic-filter")).toHaveValue("");
   await expect(page.locator(".question-meta span").last()).toHaveText("1 / 284");
 });
+
+test("mobile study shell stacks source and solution tabs", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/#solved");
+  await page.locator("#sidebar-mobile-toggle").click();
+  await page.locator('[data-study-exam="cac-dang-de-pe-final-su22"]').click();
+  await expect(page.locator('[data-mobile-tab="source"]')).toBeVisible();
+  await page.locator('[data-mobile-tab="answer"]').click();
+  await expect(page.locator(".answer-panel")).toBeVisible();
+  await page.locator('[data-mobile-tab="source"]').click();
+  await expect(page.locator(".source-panel")).toBeVisible();
+  await page.locator("#sidebar-mobile-toggle").click();
+  await expect(page.locator("#study-sidebar")).toHaveClass(/open/);
+});

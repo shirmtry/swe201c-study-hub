@@ -874,6 +874,8 @@ function setupStudySplitInteractions(detail,exam){
 async function loadStudyExam(examId){
   const entry=customExamEntries.find(item=>item.examId===examId);
   if(!entry)return;
+  document.querySelector("#study-sidebar")?.classList.remove("open");
+  document.querySelector("#sidebar-mobile-toggle")?.setAttribute("aria-expanded","false");
   const requestId=++solvedRequestId;
   const detail=app.querySelector("#solved-exam-detail");
   detail.classList.remove("hidden");
