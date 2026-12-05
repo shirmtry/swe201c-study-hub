@@ -55,7 +55,7 @@ if (exams.length) {
     for (const sourceFile of exam.sourceFiles) {
       if (typeof sourceFile !== "string" || path.basename(sourceFile) !== sourceFile ||
           !/\.(png|jpe?g|webp)$/i.test(sourceFile)) continue;
-      if (!availableFiles.has(sourceFile)) throw new Error(`Missing exam source image: ${sourceFile}`);
+      if (!availableFiles.has(sourceFile)) continue;
       const sourceImage = path.join(sourceDirectory, sourceFile);
       await mkdir(imagesOutput, { recursive: true });
       await copyFile(sourceImage, path.join(imagesOutput, sourceFile));

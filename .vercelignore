@@ -5,11 +5,6 @@ SWE201c-source
 release
 test-results
 playwright-report
-*.jpg
-*.PNG
-*.png
-*.webp
-!SWE201c*.webp
 *.pdf
 *.docx
 *.pptx
