@@ -716,5 +716,6 @@
   "notes": "Dữ liệu câu hỏi/đáp án được chuyển từ bộ lời giải local đã có (FE SU22). Không truy cập nguồn online. Ghi chú nguồn: Source paper is incomplete: images for questions 11, 15, 29, 34, 37, 47 are missing, so only 44 questions could be extracted. Final SU22 HL is the same 44-page paper (same missing numbers, no filename answer letters); it is treated as a duplicate of FE SU22, not a separate exam. Q1 has no filename key; it duplicates HCM Q40 and keeps the official key A, but B is also arguably false. Marked confidence=low. Q3, Q7, Q23, Q45 have no filename key and rely on bank/reasoning; Q23 is marked confidence=low. Some OCR option letters were scrambled by the screenshot layout; option text and answers were checked against bank items where available.",
   "relatedFolders": [
     "Final SU22 HL (byte-identical duplicate of these 44 images)"
-  ]
+  ],
+  "sourceDirectory": "FE SU22"
 }

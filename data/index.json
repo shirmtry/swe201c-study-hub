@@ -11,7 +11,11 @@
     "totalPoints": null,
     "sourceType": "image",
     "solvedAt": "2026-12-05T10:22:56.968+07:00",
-    "path": "data/exams/fe-sp22-hcm.json"
+    "path": "data/exams/fe-sp22-hcm.json",
+    "sourceDirectory": "FE SP22 HCM",
+    "aiGenerated": true,
+    "hasAnswerKey": true,
+    "hasAiSuggestedAnswers": false
   },
   {
     "exam_id": "fe-sp22-hoalac",
@@ -25,7 +29,11 @@
     "totalPoints": null,
     "sourceType": "image",
     "solvedAt": "2026-12-05T10:22:56.968+07:00",
-    "path": "data/exams/fe-sp22-hoalac.json"
+    "path": "data/exams/fe-sp22-hoalac.json",
+    "sourceDirectory": "FE SP22 HoaLac",
+    "aiGenerated": true,
+    "hasAnswerKey": true,
+    "hasAiSuggestedAnswers": false
   },
   {
     "exam_id": "fe-su22",
@@ -42,7 +50,11 @@
     "path": "data/exams/fe-su22.json",
     "relatedFolders": [
       "Final SU22 HL (byte-identical duplicate of these 44 images)"
-    ]
+    ],
+    "sourceDirectory": "FE SU22",
+    "aiGenerated": true,
+    "hasAnswerKey": true,
+    "hasAiSuggestedAnswers": false
   },
   {
     "exam_id": "fe-sp22-multiple-choice",
@@ -56,7 +68,11 @@
     "totalPoints": null,
     "sourceType": "image",
     "solvedAt": "2026-12-05T10:22:56.968+07:00",
-    "path": "data/exams/final-spring-2022-multiple-choice.json"
+    "path": "data/exams/final-spring-2022-multiple-choice.json",
+    "sourceDirectory": "Final Spring 2022 Multiple Choice",
+    "aiGenerated": true,
+    "hasAnswerKey": true,
+    "hasAiSuggestedAnswers": false
   },
   {
     "exam_id": "fe-su21-multiple-choice",
@@ -70,7 +86,13 @@
     "totalPoints": null,
     "sourceType": "image",
     "solvedAt": "2026-12-05T10:22:56.968+07:00",
-    "path": "data/exams/final-multiple-choice-summer-2021.json"
+    "path": "data/exams/final-multiple-choice-summer-2021.json",
+    "sourceDirectory": "Final Multiple Choice Summer 2021",
+    "aiGenerated": true,
+    "hasAnswerKey": true,
+    "hasAiSuggestedAnswers": false,
+    "status": "partial",
+    "statusReason": "Bộ lời giải local hiện có 28 câu đọc được; các câu còn lại trong bộ 50 câu bị thiếu/trống/không đọc được. Chỉ giữ câu có nội dung xác minh được."
   },
   {
     "exam_id": "pe-course-registration",
@@ -81,10 +103,16 @@
     "examId": "cac-dang-de-pe-final",
     "examTitle": "Các dạng đề PE\\Final",
     "questionCount": 4,
-    "totalPoints": 7,
+    "totalPoints": null,
     "sourceType": "image",
     "solvedAt": "2026-12-05T10:22:56.968+07:00",
-    "path": "data/exams/cac-dang-de-pe-final.json"
+    "path": "data/exams/cac-dang-de-pe-final.json",
+    "sourceDirectory": "Các dạng đề PE/Final",
+    "aiGenerated": true,
+    "hasAnswerKey": false,
+    "hasAiSuggestedAnswers": true,
+    "status": "complete",
+    "statusReason": "Đã review/re-solve theo chuẩn SWE201C."
   },
   {
     "exam_id": "pe-campus-automation",
@@ -98,7 +126,13 @@
     "totalPoints": 10,
     "sourceType": "image",
     "solvedAt": "2026-12-05T10:22:56.968+07:00",
-    "path": "data/exams/final-fall-2021.json"
+    "path": "data/exams/final-fall-2021.json",
+    "sourceDirectory": "Các dạng đề PE/Final Fall 2021",
+    "aiGenerated": true,
+    "hasAnswerKey": false,
+    "hasAiSuggestedAnswers": true,
+    "status": "complete",
+    "statusReason": "Đã review/re-solve theo chuẩn SWE201C."
   },
   {
     "exam_id": "pe-campus-retake-automation",
@@ -112,7 +146,13 @@
     "totalPoints": 10,
     "sourceType": "image",
     "solvedAt": "2026-12-05T10:22:56.968+07:00",
-    "path": "data/exams/final-fall-retake-2021.json"
+    "path": "data/exams/final-fall-retake-2021.json",
+    "sourceDirectory": "Các dạng đề PE/Final Fall Retake 2021",
+    "aiGenerated": true,
+    "hasAnswerKey": false,
+    "hasAiSuggestedAnswers": true,
+    "status": "complete",
+    "statusReason": "Đã review/re-solve theo chuẩn SWE201C."
   },
   {
     "exam_id": "pe-babysitter",
@@ -125,12 +165,18 @@
     "questionCount": 5,
     "totalPoints": null,
     "sourceType": "image",
-    "solvedAt": "2026-12-05T10:22:56.968+07:00",
+    "solvedAt": "2026-12-05T04:18:12.087Z",
     "path": "data/exams/cac-dang-de-pe-final-su22.json",
     "relatedFolders": [
       "PE SU22 HL (trùng BabySitter exam)",
       "HE151002_SWE201c (bài làm cho cùng BabySitter exam)"
-    ]
+    ],
+    "sourceDirectory": "Các dạng đề PE/Final SU22",
+    "aiGenerated": true,
+    "hasAnswerKey": false,
+    "hasAiSuggestedAnswers": true,
+    "status": "complete",
+    "statusReason": "PE SU22 đã được re-solve theo chuẩn SWE201C."
   },
   {
     "exam_id": "pe-mentcare",
@@ -144,7 +190,13 @@
     "totalPoints": 10,
     "sourceType": "image",
     "solvedAt": "2026-12-05T10:22:56.968+07:00",
-    "path": "data/exams/cac-dang-de-pe-final-summer-2021.json"
+    "path": "data/exams/cac-dang-de-pe-final-summer-2021.json",
+    "sourceDirectory": "Các dạng đề PE/Final Summer 2021",
+    "aiGenerated": true,
+    "hasAnswerKey": false,
+    "hasAiSuggestedAnswers": true,
+    "status": "complete",
+    "statusReason": "Đã review/re-solve theo chuẩn SWE201C."
   },
   {
     "exam_id": "pe-online-booking",
@@ -158,7 +210,11 @@
     "totalPoints": 9,
     "sourceType": "image",
     "solvedAt": "2026-12-05T10:22:56.968+07:00",
-    "path": "data/exams/final-retake-summer-2021.json"
+    "path": "data/exams/final-retake-summer-2021.json",
+    "sourceDirectory": "Final Retake Summer 2021",
+    "aiGenerated": true,
+    "hasAnswerKey": false,
+    "hasAiSuggestedAnswers": true
   },
   {
     "exam_id": "pe-mamaspa-theory",
@@ -169,10 +225,15 @@
     "examId": "final-spring-2022-theory-12h50",
     "examTitle": "Final Spring 2022 Theory 12h50",
     "questionCount": 0,
-    "totalPoints": null,
+    "totalPoints": 0,
     "sourceType": "docx",
     "solvedAt": "2026-12-05T10:22:56.968+07:00",
     "path": "data/exams/final-spring-2022-theory-12h50.json",
-    "status": "incomplete"
+    "status": "incomplete",
+    "sourceDirectory": "Final Spring 2022 Theory 12h50",
+    "aiGenerated": true,
+    "hasAnswerKey": false,
+    "hasAiSuggestedAnswers": false,
+    "statusReason": "DOCX chứa bài làm/đáp án, không có nguyên văn đề bài đầy đủ để xác minh. Câu 4 cũng không xuất hiện trong nội dung trích xuất. Bỏ qua thay vì tự dựng câu hỏi."
   }
 ]

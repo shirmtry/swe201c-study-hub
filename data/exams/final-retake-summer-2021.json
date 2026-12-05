@@ -66,5 +66,6 @@
       "notes": "Ngu?n/ghi ch? ??p ?n: Tự giải theo case study + đối chiếu bài làm tham khảo (nếu có) | ?? tin c?y: medium"
     }
   ],
-  "notes": "Dữ liệu câu hỏi/đáp án được chuyển từ bộ lời giải local đã có (PE Final Retake Summer 2021 - Online Booking Tool). Không truy cập nguồn online. Ghi chú nguồn: Đề gốc có 4 ảnh OCR và file bài làm (9.5d).docx; không có answer key chính thức. introduction-to-software-engineering-practice-fe-exam.pdf và 9-pe-swe201c.pdf dùng cùng case Online Booking Tool; được xem là tài liệu trùng/bổ sung, không tạo file trùng. Đáp án là bài tự giải, đối chiếu với bài làm tham khảo (9.5d).docx."
+  "notes": "Dữ liệu câu hỏi/đáp án được chuyển từ bộ lời giải local đã có (PE Final Retake Summer 2021 - Online Booking Tool). Không truy cập nguồn online. Ghi chú nguồn: Đề gốc có 4 ảnh OCR và file bài làm (9.5d).docx; không có answer key chính thức. introduction-to-software-engineering-practice-fe-exam.pdf và 9-pe-swe201c.pdf dùng cùng case Online Booking Tool; được xem là tài liệu trùng/bổ sung, không tạo file trùng. Đáp án là bài tự giải, đối chiếu với bài làm tham khảo (9.5d).docx.",
+  "sourceDirectory": "Final Retake Summer 2021"
 }

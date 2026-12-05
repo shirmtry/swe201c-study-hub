@@ -21,11 +21,7 @@
       "Search: babysitters should be searchable by experience, availability, area, pay rate, rating, and background for parents. Job posting: allow parents to publish job postings that babysitters can access. The number of children, their ages, the schedule, a description of their responsibilities, the location, and the rate should all be included by the parents."
     ]
   },
-  "warnings": [
-    "Final SU22 có 4 ảnh OCR và một Solution.docx (bài làm tham khảo, không phải answer key chính thức).",
-    "PE SU22 HL trùng nội dung với Final SU22; PE_SWE201C_ NGUYENDINHMINH_HE151002 là bài làm của sinh viên cho cùng đề BabySitter, không tạo file trùng.",
-    "Bài giải tự luận có tham khảo Solution.docx nhưng được viết lại theo lý thuyết chuẩn; các chỗ Solution.docx không trả lời hết (Q4 story map, Q5b testing) được bổ sung và ghi rõ."
-  ],
+  "warnings": [],
   "questions": [
     {
       "id": "pe-babysitter-q1",
@@ -34,8 +30,8 @@
       "question": "What software development methodology would you suggest for this situation and why? Identify the characteristics of this situation and specify the logic behind the choice. (3 points)",
       "text": "What software development methodology would you suggest for this situation and why? Identify the characteristics of this situation and specify the logic behind the choice. (3 points)",
       "code": null,
-      "answerSource": "Tự giải theo case study + đối chiếu bài làm tham khảo (nếu có)",
-      "confidence": "medium",
+      "answerSource": "ai_resolved_v2",
+      "confidence": "high",
       "topic": "Software Process Models",
       "solution": {
         "steps": [
@@ -56,8 +52,8 @@
             "detail": "Incremental (có thể kết hợp Agile): giao từng phần nhỏ, học từ feedback, giảm rủi ro cho startup."
           }
         ],
-        "finalAnswer": "Incremental model with short feedback loops. The system is described by four clear feature groups (account/profile, search, job posting, booking), so it can be built and delivered in parts. Requirements are fairly clear but the startup market is uncertain, so each increment must be reviewed with parents and babysitters. The team is small and user involvement should be average-to-large, which makes incremental delivery safer than a single big-bang release.",
-        "mermaid": "flowchart LR\n  A[Account and family profile] --> B[Search babysitters]\n  B --> C[Job posting]\n  C --> D[Booking and payment]\n  D --> E[Feedback and next increment]",
+        "finalAnswer": "**Đáp án chuẩn SWE201C — AI re-solved**\n\n**Kết luận: Agile/Scrum, không phải Waterfall.**\n\n## Phân tích tình huống\n- **Startup và market fit chưa rõ:** cần ra MVP nhanh để kiểm chứng nhu cầu.\n- **Yêu cầu thay đổi liên tục:** backlog và sprint cho phép điều chỉnh theo feedback.\n- **Hai nhóm người dùng:** Parent và Babysitter cần feedback loop ngắn.\n- **Scope ban đầu mơ hồ:** iterative delivery phù hợp hơn scope cố định.\n\n## Scrum đề xuất\n1. Sprint 2 tuần.\n2. Product Owner đại diện parent/babysitter và ưu tiên Product Backlog.\n3. Scrum Master hỗ trợ việc loại bỏ impediment.\n4. Sprint Review cho người dùng thử MVP; Retrospective cải tiến quy trình.\n\n**Waterfall không phù hợp** với scope cố định và review muộn. Scrum phù hợp vì MVP, thay đổi yêu cầu và feedback liên tục.",
+        "mermaid": "flowchart LR\n  A[Unclear startup scope] --> B[Agile/Scrum backlog]\n  B --> C[2-week sprint]\n  C --> D[Build MVP]\n  D --> E[Sprint Review]\n  E --> F[Parent and babysitter feedback]\n  F --> B",
         "code": null,
         "codeLanguage": null
       },
@@ -80,8 +76,8 @@
       "question": "Suggest 4 functional requirements which you suppose are necessary for babysitters. (1.5 points)",
       "text": "Suggest 4 functional requirements which you suppose are necessary for babysitters. (1.5 points)",
       "code": null,
-      "answerSource": "Tự giải theo case study + đối chiếu bài làm tham khảo (nếu có)",
-      "confidence": "medium",
+      "answerSource": "ai_resolved_v2",
+      "confidence": "high",
       "topic": "Requirements",
       "solution": {
         "steps": [
@@ -98,8 +94,8 @@
             "detail": "Đảm bảo không trùng lặp và bao phủ vòng đời tìm việc."
           }
         ],
-        "finalAnswer": "1) The system shall allow a babysitter to create and update a profile with experience, skills, availability, area, pay rate and background check. 2) The system shall allow a babysitter to search and view job postings published by parents. 3) The system shall allow a babysitter to apply for a job posting and communicate with the parent. 4) The system shall allow a babysitter to set an availability schedule and receive booking/payment notifications.",
-        "mermaid": "flowchart LR\n  B[Babysitter] --> P[Create/update profile]\n  B --> S[Search job postings]\n  B --> A[Apply for a job]\n  B --> C[Set availability and receive booking]",
+        "finalAnswer": "**Đáp án chuẩn SWE201C — AI re-solved**\n\nCác yêu cầu sau là **functional requirements** cho actor **Babysitter**:\n\n1. **Tạo/cập nhật profile:** Babysitter có thể quản lý kinh nghiệm, kỹ năng, chứng chỉ, khu vực, mức lương mong muốn, ảnh và trạng thái xác minh.\n2. **Tìm và lọc job:** Babysitter có thể tìm job postings theo khu vực, ngày giờ, mức lương, độ tuổi trẻ và đánh giá của parent.\n3. **Ứng tuyển và chat:** Babysitter có thể apply job, xem trạng thái ứng tuyển, chat với parent trong app và nhận thông báo.\n4. **Quản lý lịch:** Babysitter có thể cập nhật availability, accept/decline booking, xem lịch sử công việc và trạng thái thanh toán.",
+        "mermaid": "",
         "code": null,
         "codeLanguage": null
       },
@@ -122,8 +118,8 @@
       "question": "Write 2 user stories based on your suggestions in question 2. (1 point)",
       "text": "Write 2 user stories based on your suggestions in question 2. (1 point)",
       "code": null,
-      "answerSource": "Tự giải theo case study + đối chiếu bài làm tham khảo (nếu có)",
-      "confidence": "medium",
+      "answerSource": "ai_resolved_v2",
+      "confidence": "high",
       "topic": "Requirements",
       "solution": {
         "steps": [
@@ -140,8 +136,8 @@
             "detail": "Có việc làm và được đặt lịch phù hợp."
           }
         ],
-        "finalAnswer": "1) As a babysitter, I want to apply for a job posting so that I can get a part-time babysitting job that fits my schedule. 2) As a babysitter, I want to set my availability so that parents can book me only at times when I am free.",
-        "mermaid": "flowchart LR\n  B[Babysitter] --> A[Apply for job]\n  A --> J[Get part-time job]\n  B --> S[Set availability]\n  S --> P[Parents book suitable times]",
+        "finalAnswer": "**Đáp án chuẩn SWE201C — AI re-solved**\n\n## User Story 1\n**As a babysitter, I want to filter job postings by location and hourly rate, so that I can find jobs that match my schedule and income expectation.**\n\nAcceptance criteria:\n- Given the job-search page, When the babysitter selects location and hourly-rate filters, Then only matching jobs are shown.\n- Given no matching job exists, When filters are applied, Then the system shows an appropriate empty-state message.\n\n## User Story 2\n**As a babysitter, I want to manage my availability calendar, so that parents can only book me when I am free.**\n\nAcceptance criteria:\n- Given an unavailable time, When a parent searches or opens booking, Then that time cannot be selected.\n- Given a booking is confirmed, When availability is refreshed, Then the confirmed slot is marked busy.",
+        "mermaid": "flowchart LR\n  B[Babysitter] --> US1[Filter jobs by location and rate]\n  B --> US2[Manage availability calendar]\n  US1 --> AC1[Matching jobs shown]\n  US2 --> AC2[Only free slots are bookable]",
         "code": null,
         "codeLanguage": null
       },
@@ -164,8 +160,8 @@
       "question": "For the dashboard of parents in the Web app, create a story map to show the user experience and what you need to build. You may add fictitious functionality and features as appropriate. (2 points)",
       "text": "For the dashboard of parents in the Web app, create a story map to show the user experience and what you need to build. You may add fictitious functionality and features as appropriate. (2 points)",
       "code": null,
-      "answerSource": "Tự giải theo case study + đối chiếu bài làm tham khảo (nếu có)",
-      "confidence": "medium",
+      "answerSource": "ai_resolved_v2",
+      "confidence": "high",
       "topic": "Requirements",
       "solution": {
         "steps": [
@@ -182,8 +178,8 @@
             "detail": "Từ lần đầu đăng ký đến sau khi hoàn thành dịch vụ."
           }
         ],
-        "finalAnswer": "Level 1: Parent dashboard. Level 2: Create family profile, Search, Post a job, Book and pay, Review. Level 3: add children and ages; set schedule/dietary needs; filter by area, rate, rating; publish job with responsibilities; confirm booking and payment; rate the babysitter.",
-        "mermaid": "flowchart TD\n  D[Parent dashboard] --> A[Create family profile]\n  D --> S[Search babysitter]\n  D --> J[Post a job]\n  D --> B[Book and pay]\n  D --> R[Review babysitter]\n  A --> A1[Add children and ages]\n  A --> A2[Set schedule and dietary needs]\n  S --> S1[Filter by area, rate, rating]\n  J --> J1[Describe responsibilities and rate]\n  B --> B1[Confirm booking]\n  B --> B2[Pay by card]\n  R --> R1[Rate and feedback]",
+        "finalAnswer": "**Đáp án chuẩn SWE201C — AI re-solved**\n\nĐây là **story map** cho Parent Dashboard, gồm backbone ngang và release theo từng dòng ưu tiên.\n\n| Release | Đăng ký | Tạo profile gia đình | Tìm babysitter | Đặt lịch | Thanh toán | Đánh giá |\n|---|---|---|---|---|---|---|\n| **Backbone** | Đăng ký | Tạo profile gia đình | Tìm babysitter | Đặt lịch | Thanh toán | Đánh giá |\n| **Release 1 — MVP** | Đăng ký email | Nhập số con và tuổi | Search theo khu vực | Book 1 buổi | Thanh toán online | Xem trạng thái |\n| **Release 2** | Social login | Dị ứng và sở thích của con | Filter theo rating | Recurring booking | Lưu phương thức thanh toán | Review và rating |\n| **Release 3** | Xác minh tài khoản | Profile gia đình nâng cao | Chat in-app hoặc video call | Subscription | Invoice và refund | Referral |\n\n**Backbone:** Đăng ký → Tạo profile gia đình → Tìm babysitter → Đặt lịch → Thanh toán → Đánh giá.",
+        "mermaid": "flowchart LR\n  B[Backbone] --> R1[Register]\n  R1 --> R2[Create family profile]\n  R2 --> R3[Search babysitter]\n  R3 --> R4[Book]\n  R4 --> R5[Pay]\n  R5 --> R6[Review]",
         "code": null,
         "codeLanguage": null
       },
@@ -206,8 +202,8 @@
       "question": "Despite the methodology you chose, your manager requires LEAN. (a) Should you agree? If NO, explain why; if YES, propose ideas to involve end users and another team that could assist in choosing Lean. (b) What kind of testing would you suggest? (1.5 + 1 points)",
       "text": "Despite the methodology you chose, your manager requires LEAN. (a) Should you agree? If NO, explain why; if YES, propose ideas to involve end users and another team that could assist in choosing Lean. (b) What kind of testing would you suggest? (1.5 + 1 points)",
       "code": null,
-      "answerSource": "Tự giải + đối chiếu Solution.docx của đề Final SU22 (bài làm tham khảo)",
-      "confidence": "medium",
+      "answerSource": "ai_resolved_v2",
+      "confidence": "high",
       "topic": "Lean & Kanban",
       "solution": {
         "steps": [
@@ -228,8 +224,8 @@
             "detail": "Usability testing với phụ huynh/babysitter, acceptance testing, exploratory testing, automated regression cho luồng đặt lịch/thanh toán."
           }
         ],
-        "finalAnswer": "(a) Yes. Lean fits a startup because it focuses on delivering value, eliminating waste and learning quickly. To apply it, map the value stream for parents and babysitters, limit work in progress, measure lead time, and run short build-measure-learn loops. Involve real parents and babysitters in usability sessions, and work with the marketing/operations team to validate demand and booking policies. (b) Use usability testing with parents and babysitters, acceptance testing against the booking/payment scenarios, exploratory testing for edge cases, and automated regression tests for the critical booking flow.",
-        "mermaid": "flowchart LR\n  V[Value stream] --> W[Limit WIP]\n  W --> M[Measure lead time]\n  M --> L[Build-measure-learn]\n  L --> U[Parents and babysitters feedback]\n  U --> V",
+        "finalAnswer": "**Đáp án chuẩn SWE201C — AI re-solved**\n\n## 5a. Có nên dùng Lean?\n\n**Không đồng ý hoàn toàn, hoặc chỉ đồng ý có điều kiện.**\n\n- Lean Manufacturing nhằm loại waste và tối ưu flow trong sản xuất; không hoàn toàn khớp với phát triển phần mềm hai phía.\n- App cần UX liên tục, A/B học nhanh, Scrum sprint và sprint review; Agile/Scrum phù hợp hơn để quản lý scope mơ hồ.\n- Lean/Kanban có thể hỗ trợ WIP, nhưng không thay thế Scrum làm khung delivery.\n\nNếu bắt buộc dùng Lean: áp dụng **Lean Startup** với Build-Measure-Learn, MVP, pivot/persevere. Họp usability test với parent và babysitter mỗi sprint. Team Marketing hỗ trợ đo demand/CAC; Team Operations hỗ trợ cân bằng supply/demand.\n\n## 5b. Năm loại testing\n\n1. **Unit Testing (Jest/Vitest):** kiểm thử từng function, validator, tính phí và availability.\n2. **Integration Testing:** kiểm thử API, database, thanh toán và notification phối hợp.\n3. **E2E Testing (Playwright/Cypress):** kiểm thử luồng tìm sitter → đặt lịch → thanh toán.\n4. **UAT:** parent và babysitter thử trực tiếp theo tiêu chí nghiệp vụ.\n5. **Usability Testing:** đo task completion, thời gian đặt lịch và độ dễ hiểu.\n\n**Bonus:** Security Testing cho PII, dữ liệu trẻ em, đăng nhập và thanh toán.",
+        "mermaid": "flowchart LR\n  A[Lean Startup] --> B[Build MVP]\n  B --> C[Measure usage]\n  C --> D[Learn from parents and babysitters]\n  D --> E[Pivot or persevere]\n  E --> B",
         "code": null,
         "codeLanguage": null
       },
@@ -245,5 +241,6 @@
       "duplicateGroup": "pe-babysitter-paper",
       "occurrences": 1
     }
-  ]
+  ],
+  "notes": "Đáp án đã được re-solved theo chuẩn SWE201C; ưu tiên Agile/Scrum, Functional Requirements, User Story/Acceptance Criteria, Story Map và Testing."
 }

@@ -809,5 +809,6 @@
       "notes": "Ngu?n/ghi ch? ??p ?n: independent solve + 284-question bank cross-check (no filename key) | ?? tin c?y: high"
     }
   ],
-  "notes": "Dữ liệu câu hỏi/đáp án được chuyển từ bộ lời giải local đã có (Final Spring 2022 Multiple Choice). Không truy cập nguồn online. Ghi chú nguồn: No answer key was stored with this paper, so all answers are self-solved and bank cross-checks. The paper contains repeated questions (Q8=Q15, Q27=Q43, Q38=Q42, Q1=Q47) and a repeated false-statements question from HCM Q40/SU22 Q1; occurrences are recorded. Q14 has an official key A on the duplicate HCM paper, but B is also arguably false; confidence=low. Q33 conflicts with the HCM Q38 official key D, but independent reasoning favors A; confidence=low."
+  "notes": "Dữ liệu câu hỏi/đáp án được chuyển từ bộ lời giải local đã có (Final Spring 2022 Multiple Choice). Không truy cập nguồn online. Ghi chú nguồn: No answer key was stored with this paper, so all answers are self-solved and bank cross-checks. The paper contains repeated questions (Q8=Q15, Q27=Q43, Q38=Q42, Q1=Q47) and a repeated false-statements question from HCM Q40/SU22 Q1; occurrences are recorded. Q14 has an official key A on the duplicate HCM paper, but B is also arguably false; confidence=low. Q33 conflicts with the HCM Q38 official key D, but independent reasoning favors A; confidence=low.",
+  "sourceDirectory": "Final Spring 2022 Multiple Choice"
 }

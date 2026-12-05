@@ -240,6 +240,17 @@ test("exam source images are available in the web build", async ({ page }) => {
   await expect.poll(() => image.evaluate(element => element.naturalWidth)).toBeGreaterThan(0);
 });
 
+test("PE SU22 answers use Agile Scrum, user stories, story map, and full testing", async ({ page }) => {
+  await page.goto("/#solved");
+  await page.locator('[data-study-exam="cac-dang-de-pe-final-su22"]').click();
+  await expect(page.locator(".study-question").first()).toBeVisible();
+  await page.locator("#toggle-all-study-answers").click();
+  await expect(page.getByText(/Agile\/Scrum, không phải Waterfall/i).first()).toBeVisible();
+  await expect(page.getByText(/Không đồng ý hoàn toàn, hoặc chỉ đồng ý có điều kiện/i)).toBeVisible();
+  await expect(page.getByText(/Unit Testing \(Jest\/Vitest\)/i)).toBeVisible();
+  await expect(page.getByText(/Backbone.*Đăng ký/i).first()).toBeVisible();
+});
+
 test("core study pages need no external network and render Mermaid locally", async ({ page }) => {
   const externalRequests = [];
   await page.route("**/*", route => {

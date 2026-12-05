@@ -809,5 +809,6 @@
       "notes": "Ngu?n/ghi ch? ??p ?n: filename key (50B) + bank src-0004 | ?? tin c?y: high"
     }
   ],
-  "notes": "Dữ liệu câu hỏi/đáp án được chuyển từ bộ lời giải local đã có (FE SP22 HCM). Không truy cập nguồn online. Ghi chú nguồn: Q13 option D is truncated in the scan/OCR; only the readable part is kept and the question is marked confidence=low. Q20 OCR captured only options A and B; options C/D may exist but were not readable, so the question is marked confidence=low even though the answer key (B) is clear. Q38 question wording is garbled by OCR and the filename key (D) conflicts with independent reasoning (A); see confidence=low. Q40 says 'Select the false statements' but the filename key records a single answer A; B is also arguably false; see confidence=low."
+  "notes": "Dữ liệu câu hỏi/đáp án được chuyển từ bộ lời giải local đã có (FE SP22 HCM). Không truy cập nguồn online. Ghi chú nguồn: Q13 option D is truncated in the scan/OCR; only the readable part is kept and the question is marked confidence=low. Q20 OCR captured only options A and B; options C/D may exist but were not readable, so the question is marked confidence=low even though the answer key (B) is clear. Q38 question wording is garbled by OCR and the filename key (D) conflicts with independent reasoning (A); see confidence=low. Q40 says 'Select the false statements' but the filename key records a single answer A; B is also arguably false; see confidence=low.",
+  "sourceDirectory": "FE SP22 HCM"
 }
