@@ -81,7 +81,18 @@
     "exam_name": "PE Final SU22 - BabySitter Application",
     "exam_type": "PE",
     "file": "solved-exams/pe-babysitter.json",
-    "question_count": 5
+    "question_count": 5,
+    "examId": "cac-dang-de-pe-final-su22",
+    "examTitle": "Các dạng đề PE\\\\Final SU22",
+    "questionCount": 5,
+    "totalPoints": null,
+    "sourceType": "image",
+    "solvedAt": "2026-12-05T10:22:56.968+07:00",
+    "path": "data/exams/cac-dang-de-pe-final-su22.json",
+    "relatedFolders": [
+      "PE SU22 HL (trùng BabySitter exam)",
+      "HE151002_SWE201c (bài làm cho cùng BabySitter exam)"
+    ]
   },
   {
     "exam_id": "pe-mentcare",
