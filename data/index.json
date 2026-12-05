@@ -49,7 +49,14 @@
     "exam_name": "Final Spring 2022 Multiple Choice",
     "exam_type": "FE",
     "file": "solved-exams/fe-sp22-multiple-choice.json",
-    "question_count": 50
+    "question_count": 50,
+    "examId": "final-spring-2022-multiple-choice",
+    "examTitle": "Final Spring 2022 Multiple Choice",
+    "questionCount": 50,
+    "totalPoints": null,
+    "sourceType": "image",
+    "solvedAt": "2026-12-05T10:22:56.968+07:00",
+    "path": "data/exams/final-spring-2022-multiple-choice.json"
   },
   {
     "exam_id": "fe-su21-multiple-choice",

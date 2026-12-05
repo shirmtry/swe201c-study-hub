@@ -1,0 +1,813 @@
+{
+  "subject": "SWE201C",
+  "examId": "final-spring-2022-multiple-choice",
+  "examTitle": "Final Spring 2022 Multiple Choice",
+  "sourceType": "image",
+  "sourceFiles": [
+    "1.PNG",
+    "2.PNG",
+    "3.PNG",
+    "4.PNG",
+    "5.PNG",
+    "6.PNG",
+    "7.PNG",
+    "8.PNG",
+    "9.PNG",
+    "10.PNG",
+    "11.PNG",
+    "12.PNG",
+    "13.PNG",
+    "14.PNG",
+    "15.PNG",
+    "16.PNG",
+    "17.PNG",
+    "18.PNG",
+    "19.PNG",
+    "20.PNG",
+    "21.PNG",
+    "22.PNG",
+    "23.PNG",
+    "24.PNG",
+    "25.PNG",
+    "26.PNG",
+    "27.PNG",
+    "28.PNG",
+    "29.PNG",
+    "30.PNG",
+    "31.PNG",
+    "32.PNG",
+    "33.PNG",
+    "34.PNG",
+    "35.PNG",
+    "36.PNG",
+    "37.PNG",
+    "38.PNG",
+    "39.PNG",
+    "40.PNG",
+    "41.PNG",
+    "42.PNG",
+    "43.PNG",
+    "44.PNG",
+    "45.PNG",
+    "46.PNG",
+    "47.PNG",
+    "48.PNG",
+    "49.PNG",
+    "50.PNG"
+  ],
+  "scrapedAt": "2026-12-05T10:22:56.968+07:00",
+  "aiGenerated": true,
+  "questions": [
+    {
+      "id": "q1",
+      "number": 1,
+      "points": null,
+      "content": "Lean helps increase productivity by:\n\nA. Adding additional resources to help decrease the burden of the workload\nB. Increasing inputs to directly increase outputs.\nC. Reducing the amount of useless activity that our resources (the team members) are currently burdened with,\nD. Giving staff more work to help create more output,",
+      "type": "multiple_choice",
+      "answer": "**??p ?n:** C\n\nVì sao đúng: Lean tăng năng suất bằng cách loại bỏ hoạt động lãng phí (waste), giúp đội tập trung vào việc tạo giá trị.\n\nVì sao các lựa chọn khác sai: {\"A\":\"Thêm resource không phải cách Lean cốt lõi.\",\"B\":\"Tăng input không giải quyết waste.\",\"D\":\"Giao thêm việc không phải Lean.\"}\n\nKhái niệm chính: Lean = loại bỏ waste.\n\nMẹo nhớ: Bớt lãng phí = Lean.",
+      "answerSource": "from_exam",
+      "explanation": "Vì sao đúng: Lean tăng năng suất bằng cách loại bỏ hoạt động lãng phí (waste), giúp đội tập trung vào việc tạo giá trị.\n\nVì sao các lựa chọn khác sai: {\"A\":\"Thêm resource không phải cách Lean cốt lõi.\",\"B\":\"Tăng input không giải quyết waste.\",\"D\":\"Giao thêm việc không phải Lean.\"}\n\nKhái niệm chính: Lean = loại bỏ waste.\n\nMẹo nhớ: Bớt lãng phí = Lean.",
+      "images": [
+        "Final Spring 2022 Multiple Choice/1.PNG"
+      ],
+      "diagram": "",
+      "notes": "Ngu?n/ghi ch? ??p ?n: independent solve + 284-question bank cross-check (no filename key) | ?? tin c?y: high"
+    },
+    {
+      "id": "q2",
+      "number": 2,
+      "points": null,
+      "content": "What is a Sprint Burndown Chart?\n\nA. A sprint plan which is burned to celebrate successful completion of sprint.\nB. A chart showing the trend of work remaining across time in a sprint\nC. A chart showing the trend of work accomplished across time in a sprint\nD. A graph to measure human burnout effect due to fast pace of sprint,",
+      "type": "multiple_choice",
+      "answer": "**??p ?n:** B\n\nVì sao đúng: Sprint Burndown Chart thể hiện xu hướng công việc còn lại (work remaining) theo thời gian trong sprint.\n\nVì sao các lựa chọn khác sai: {\"A\":\"Không phải nghi lễ đốt kế hoạch.\",\"C\":\"Đây là burn-up/accomplished, không phải burndown.\",\"D\":\"Đây là cách hiểu sai về 'burnout'.\"}\n\nKhái niệm chính: Burndown = work remaining theo thời gian.\n\nMẹo nhớ: Đường còn lại giảm dần → burndown.",
+      "answerSource": "from_exam",
+      "explanation": "Vì sao đúng: Sprint Burndown Chart thể hiện xu hướng công việc còn lại (work remaining) theo thời gian trong sprint.\n\nVì sao các lựa chọn khác sai: {\"A\":\"Không phải nghi lễ đốt kế hoạch.\",\"C\":\"Đây là burn-up/accomplished, không phải burndown.\",\"D\":\"Đây là cách hiểu sai về 'burnout'.\"}\n\nKhái niệm chính: Burndown = work remaining theo thời gian.\n\nMẹo nhớ: Đường còn lại giảm dần → burndown.",
+      "images": [
+        "Final Spring 2022 Multiple Choice/2.PNG"
+      ],
+      "diagram": "",
+      "notes": "Ngu?n/ghi ch? ??p ?n: independent solve + 284-question bank cross-check (no filename key) | ?? tin c?y: high"
+    },
+    {
+      "id": "q3",
+      "number": 3,
+      "points": null,
+      "content": "Which of the following are necessary before proper testing?\n\nA. inputs which cause issues\nB. inputs, expected output, and an oracle\nC. inputs, expected output, an oracle, and the actual output\nD. inputs and expected output",
+      "type": "multiple_choice",
+      "answer": "**??p ?n:** B\n\nVì sao đúng: Trước khi test đúng cách cần input, expected output và oracle để quyết định kết quả đúng/sai.\n\nVì sao các lựa chọn khác sai: {\"A\":\"Chỉ input gây lỗi là chưa đủ.\",\"C\":\"Actual output sinh ra khi chạy test, không cần trước.\",\"D\":\"Thiếu oracle nên không xác định được đúng/sai.\"}\n\nKhái niệm chính: Test cần input + expected output + oracle.\n\nMẹo nhớ: Oracle là thứ phán xét đúng/sai.",
+      "answerSource": "from_exam",
+      "explanation": "Vì sao đúng: Trước khi test đúng cách cần input, expected output và oracle để quyết định kết quả đúng/sai.\n\nVì sao các lựa chọn khác sai: {\"A\":\"Chỉ input gây lỗi là chưa đủ.\",\"C\":\"Actual output sinh ra khi chạy test, không cần trước.\",\"D\":\"Thiếu oracle nên không xác định được đúng/sai.\"}\n\nKhái niệm chính: Test cần input + expected output + oracle.\n\nMẹo nhớ: Oracle là thứ phán xét đúng/sai.",
+      "images": [
+        "Final Spring 2022 Multiple Choice/3.PNG"
+      ],
+      "diagram": "",
+      "notes": "Ngu?n/ghi ch? ??p ?n: independent solve + 284-question bank cross-check (no filename key) | ?? tin c?y: high"
+    },
+    {
+      "id": "q4",
+      "number": 4,
+      "points": null,
+      "content": "If you need to have a cutover strategy where the replacement machine is running and ready for installation, then you would choose which of the following cutover strategies?\n\nA. Hot failover\nB. Warm standby\nC. Cold backup\nD. Warm failover",
+      "type": "multiple_choice",
+      "answer": "**??p ?n:** B\n\nVì sao đúng: Warm standby là hệ thống dự phòng đang chạy nhưng vẫn cần một số bước cài đặt/chuẩn bị trước khi tiếp quản.\n\nVì sao các lựa chọn khác sai: {\"A\":\"Hot failover đã sẵn sàng tiếp quản ngay.\",\"C\":\"Cold backup cần setup/install đầy đủ.\",\"D\":\"Warm failover không phải chiến lược cutover chuẩn.\"}\n\nKhái niệm chính: Warm standby = đang chạy, còn cần cài đặt.\n\nMẹo nhớ: Running + cần installation → warm standby.",
+      "answerSource": "from_exam",
+      "explanation": "Vì sao đúng: Warm standby là hệ thống dự phòng đang chạy nhưng vẫn cần một số bước cài đặt/chuẩn bị trước khi tiếp quản.\n\nVì sao các lựa chọn khác sai: {\"A\":\"Hot failover đã sẵn sàng tiếp quản ngay.\",\"C\":\"Cold backup cần setup/install đầy đủ.\",\"D\":\"Warm failover không phải chiến lược cutover chuẩn.\"}\n\nKhái niệm chính: Warm standby = đang chạy, còn cần cài đặt.\n\nMẹo nhớ: Running + cần installation → warm standby.",
+      "images": [
+        "Final Spring 2022 Multiple Choice/4.PNG"
+      ],
+      "diagram": "",
+      "notes": "Ngu?n/ghi ch? ??p ?n: independent solve + 284-question bank cross-check (no filename key) | ?? tin c?y: high"
+    },
+    {
+      "id": "q5",
+      "number": 5,
+      "points": null,
+      "content": "The two types of strong cohesion are:\n\nA. Coincidental, temporal\nB. Object, strong\nC. Object, functional\nD. Communicational, sequential",
+      "type": "multiple_choice",
+      "answer": "**??p ?n:** C\n\nVì sao đúng: Hai loại strong cohesion là Object và Functional.\n\nVì sao các lựa chọn khác sai: {\"A\":\"Coincidental/temporal là weak cohesion.\",\"B\":\"'Strong' không phải tên một loại cohesion.\",\"D\":\"Communicational/sequential là medium cohesion.\"}\n\nKhái niệm chính: Strong cohesion = Object + Functional.\n\nMẹo nhớ: Mạnh: Object – Functional.",
+      "answerSource": "from_exam",
+      "explanation": "Vì sao đúng: Hai loại strong cohesion là Object và Functional.\n\nVì sao các lựa chọn khác sai: {\"A\":\"Coincidental/temporal là weak cohesion.\",\"B\":\"'Strong' không phải tên một loại cohesion.\",\"D\":\"Communicational/sequential là medium cohesion.\"}\n\nKhái niệm chính: Strong cohesion = Object + Functional.\n\nMẹo nhớ: Mạnh: Object – Functional.",
+      "images": [
+        "Final Spring 2022 Multiple Choice/5.PNG"
+      ],
+      "diagram": "",
+      "notes": "Ngu?n/ghi ch? ??p ?n: independent solve + 284-question bank cross-check (no filename key) | ?? tin c?y: high"
+    },
+    {
+      "id": "q6",
+      "number": 6,
+      "points": null,
+      "content": "It's possible for errors to remain undiscovered as long as the erroneous ___ is never used\n\nA. component\nB. test data\nC. testcase\nD. output",
+      "type": "multiple_choice",
+      "answer": "**??p ?n:** A\n\nVì sao đúng: Lỗi nằm trong component có thể không bị phát hiện nếu component đó không bao giờ được dùng tới.\n\nVì sao các lựa chọn khác sai: {\"B\":\"Test data không phải nơi chứa lỗi code.\",\"C\":\"Test case là kịch bản kiểm thử.\",\"D\":\"Output là kết quả, không phải nơi lỗi tiềm ẩn.\"}\n\nKhái niệm chính: Lỗi tiềm ẩn chỉ lộ khi component được dùng.\n\nMẹo nhớ: Component không dùng → lỗi ẩn.",
+      "answerSource": "from_exam",
+      "explanation": "Vì sao đúng: Lỗi nằm trong component có thể không bị phát hiện nếu component đó không bao giờ được dùng tới.\n\nVì sao các lựa chọn khác sai: {\"B\":\"Test data không phải nơi chứa lỗi code.\",\"C\":\"Test case là kịch bản kiểm thử.\",\"D\":\"Output là kết quả, không phải nơi lỗi tiềm ẩn.\"}\n\nKhái niệm chính: Lỗi tiềm ẩn chỉ lộ khi component được dùng.\n\nMẹo nhớ: Component không dùng → lỗi ẩn.",
+      "images": [
+        "Final Spring 2022 Multiple Choice/6.PNG"
+      ],
+      "diagram": "",
+      "notes": "Ngu?n/ghi ch? ??p ?n: independent solve + 284-question bank cross-check (no filename key) | ?? tin c?y: high"
+    },
+    {
+      "id": "q7",
+      "number": 7,
+      "points": null,
+      "content": "Which of the following is a mistake in code which has not yet been activated?\n\nA. Fault\nB. Effective error\nC. Latent error\nD. Failure",
+      "type": "multiple_choice",
+      "answer": "**??p ?n:** C\n\nVì sao đúng: Latent error là lỗi/mistake trong code chưa được kích hoạt nên chưa gây failure.\n\nVì sao các lựa chọn khác sai: {\"A\":\"Fault là khiếm khuyết trong code nói chung.\",\"B\":\"Effective error là lỗi đã được kích hoạt.\",\"D\":\"Failure là hệ thống hành xử sai khi chạy.\"}\n\nKhái niệm chính: Latent error = lỗi chưa kích hoạt.\n\nMẹo nhớ: Chưa activate → latent.",
+      "answerSource": "from_exam",
+      "explanation": "Vì sao đúng: Latent error là lỗi/mistake trong code chưa được kích hoạt nên chưa gây failure.\n\nVì sao các lựa chọn khác sai: {\"A\":\"Fault là khiếm khuyết trong code nói chung.\",\"B\":\"Effective error là lỗi đã được kích hoạt.\",\"D\":\"Failure là hệ thống hành xử sai khi chạy.\"}\n\nKhái niệm chính: Latent error = lỗi chưa kích hoạt.\n\nMẹo nhớ: Chưa activate → latent.",
+      "images": [
+        "Final Spring 2022 Multiple Choice/7.PNG"
+      ],
+      "diagram": "",
+      "notes": "Ngu?n/ghi ch? ??p ?n: independent solve + 284-question bank cross-check (no filename key) | ?? tin c?y: high"
+    },
+    {
+      "id": "q8",
+      "number": 8,
+      "points": null,
+      "content": "An XP team is getting feedback more frequently than they can handle. What should they do?\n\nA. Slow down the frequency of feedback.\nB. Further increase the frequency and quantity of feedback\nC. Ignore the extra feedback.\nD. Work extra hours each day to address all of the feedback.",
+      "type": "multiple_choice",
+      "answer": "**??p ?n:** A\n\nVì sao đúng: Khi feedback quá dày khiến đội quá tải, cần giảm tần suất feedback để xử lý hiệu quả.\n\nVì sao các lựa chọn khác sai: {\"B\":\"Tăng thêm sẽ càng quá tải.\",\"C\":\"Bỏ qua feedback là sai tinh thần Agile.\",\"D\":\"Làm thêm giờ không giải quyết gốc rễ.\"}\n\nKhái niệm chính: Feedback quá tải → giảm tần suất.\n\nMẹo nhớ: Quá nhiều feedback = slow down.",
+      "answerSource": "from_exam",
+      "explanation": "Vì sao đúng: Khi feedback quá dày khiến đội quá tải, cần giảm tần suất feedback để xử lý hiệu quả.\n\nVì sao các lựa chọn khác sai: {\"B\":\"Tăng thêm sẽ càng quá tải.\",\"C\":\"Bỏ qua feedback là sai tinh thần Agile.\",\"D\":\"Làm thêm giờ không giải quyết gốc rễ.\"}\n\nKhái niệm chính: Feedback quá tải → giảm tần suất.\n\nMẹo nhớ: Quá nhiều feedback = slow down.",
+      "images": [
+        "Final Spring 2022 Multiple Choice/8.PNG"
+      ],
+      "diagram": "",
+      "notes": "Ngu?n/ghi ch? ??p ?n: independent solve + 284-question bank cross-check (no filename key) | ?? tin c?y: high"
+    },
+    {
+      "id": "q9",
+      "number": 9,
+      "points": null,
+      "content": "How do you deliver fast (i.e reduce cycle time) without compromising the quality?\n\nA. Finish the work and leave quality for later.\nB. Have people work on multiple things at the same time.\nC. Ask people to work overtime.\nD. Minimize the number of items in-process.",
+      "type": "multiple_choice",
+      "answer": "**??p ?n:** D\n\nVì sao đúng: Giảm số item in-process (WIP) giúp rút cycle time mà không hy sinh chất lượng.\n\nVì sao các lựa chọn khác sai: {\"A\":\"Bỏ quality lại sau là vi phạm yêu cầu.\",\"B\":\"Đa nhiệm làm tăng context switching.\",\"C\":\"Overtime dễ giảm chất lượng.\"}\n\nKhái niệm chính: Giảm WIP → giảm cycle time.\n\nMẹo nhớ: Ít việc dở dang = nhanh hơn.",
+      "answerSource": "from_exam",
+      "explanation": "Vì sao đúng: Giảm số item in-process (WIP) giúp rút cycle time mà không hy sinh chất lượng.\n\nVì sao các lựa chọn khác sai: {\"A\":\"Bỏ quality lại sau là vi phạm yêu cầu.\",\"B\":\"Đa nhiệm làm tăng context switching.\",\"C\":\"Overtime dễ giảm chất lượng.\"}\n\nKhái niệm chính: Giảm WIP → giảm cycle time.\n\nMẹo nhớ: Ít việc dở dang = nhanh hơn.",
+      "images": [
+        "Final Spring 2022 Multiple Choice/9.PNG"
+      ],
+      "diagram": "",
+      "notes": "Ngu?n/ghi ch? ??p ?n: independent solve + 284-question bank cross-check (no filename key) | ?? tin c?y: high"
+    },
+    {
+      "id": "q10",
+      "number": 10,
+      "points": null,
+      "content": "Select the true statement\n\nA. A test case is a set of inputs written to try and \"break the code\", i.e. find a defect.\nB. Test obligations come from Structural Analysis, that is, from the code itself.\nC. Tests which meet the code coverage criteria can still be poor tests.\nD. Requirements testing is difficult because the tests can't be created until the code is written, which is quite far into the development process.",
+      "type": "multiple_choice",
+      "answer": "**??p ?n:** C\n\nVì sao đúng: Đạt tiêu chí code coverage không đảm bảo test tốt; test vẫn có thể bỏ sót lỗi hoặc không kiểm tra đúng hành vi.\n\nVì sao các lựa chọn khác sai: {\"A\":\"Test case cần cả expected output/oracle, không chỉ input.\",\"B\":\"Test obligations đến từ nhiều nguồn, không chỉ code.\",\"D\":\"Test yêu cầu có thể viết trước khi code.\"}\n\nKhái niệm chính: Coverage cao ≠ test tốt.\n\nMẹo nhớ: Coverage chỉ nói code được chạy, không nói đúng.",
+      "answerSource": "from_exam",
+      "explanation": "Vì sao đúng: Đạt tiêu chí code coverage không đảm bảo test tốt; test vẫn có thể bỏ sót lỗi hoặc không kiểm tra đúng hành vi.\n\nVì sao các lựa chọn khác sai: {\"A\":\"Test case cần cả expected output/oracle, không chỉ input.\",\"B\":\"Test obligations đến từ nhiều nguồn, không chỉ code.\",\"D\":\"Test yêu cầu có thể viết trước khi code.\"}\n\nKhái niệm chính: Coverage cao ≠ test tốt.\n\nMẹo nhớ: Coverage chỉ nói code được chạy, không nói đúng.",
+      "images": [
+        "Final Spring 2022 Multiple Choice/10.PNG"
+      ],
+      "diagram": "",
+      "notes": "Ngu?n/ghi ch? ??p ?n: independent solve + 284-question bank cross-check (no filename key) | ?? tin c?y: high"
+    },
+    {
+      "id": "q11",
+      "number": 11,
+      "points": null,
+      "content": "The purpose of the WRSPM model is to ensure that\n\nA. specifications meet the requirements.\nB. requirements meet specification\nC. None of the others",
+      "type": "multiple_choice",
+      "answer": "**??p ?n:** A\n\nVì sao đúng: WRSPM giúp đảm bảo specification (đặc tả) đáp ứng requirements (yêu cầu).\n\nVì sao các lựa chọn khác sai: {\"B\":\"Đảo ngược: requirements là cái cần được specification đáp ứng.\",\"C\":\"Có đáp án đúng nên không chọn None.\"}\n\nKhái niệm chính: Specification phải meet requirements.\n\nMẹo nhớ: WRSPM: spec → requirements.",
+      "answerSource": "from_exam",
+      "explanation": "Vì sao đúng: WRSPM giúp đảm bảo specification (đặc tả) đáp ứng requirements (yêu cầu).\n\nVì sao các lựa chọn khác sai: {\"B\":\"Đảo ngược: requirements là cái cần được specification đáp ứng.\",\"C\":\"Có đáp án đúng nên không chọn None.\"}\n\nKhái niệm chính: Specification phải meet requirements.\n\nMẹo nhớ: WRSPM: spec → requirements.",
+      "images": [
+        "Final Spring 2022 Multiple Choice/11.PNG"
+      ],
+      "diagram": "",
+      "notes": "Ngu?n/ghi ch? ??p ?n: independent solve + 284-question bank cross-check (no filename key) | ?? tin c?y: high"
+    },
+    {
+      "id": "q12",
+      "number": 12,
+      "points": null,
+      "content": "Which of the following statements align with the value \"Working Software over comprehensive documentation\" of Agile manifesto?\n\nA. Don't do documentation on agile project\nB. Create documentation when it provides value\nC. Must write documentation to fulfill company policy",
+      "type": "multiple_choice",
+      "answer": "**??p ?n:** B\n\nVì sao đúng: Agile ưu tiên phần mềm chạy được nhưng vẫn tạo tài liệu khi thực sự mang lại giá trị.\n\nVì sao các lựa chọn khác sai: {\"A\":\"Agile không cấm tài liệu.\",\"C\":\"Viết chỉ để đối phó policy không phải tinh thần Agile.\"}\n\nKhái niệm chính: Working software > documentation, nhưng vẫn tạo tài liệu có giá trị.\n\nMẹo nhớ: Tài liệu khi có giá trị.",
+      "answerSource": "from_exam",
+      "explanation": "Vì sao đúng: Agile ưu tiên phần mềm chạy được nhưng vẫn tạo tài liệu khi thực sự mang lại giá trị.\n\nVì sao các lựa chọn khác sai: {\"A\":\"Agile không cấm tài liệu.\",\"C\":\"Viết chỉ để đối phó policy không phải tinh thần Agile.\"}\n\nKhái niệm chính: Working software > documentation, nhưng vẫn tạo tài liệu có giá trị.\n\nMẹo nhớ: Tài liệu khi có giá trị.",
+      "images": [
+        "Final Spring 2022 Multiple Choice/12.PNG"
+      ],
+      "diagram": "",
+      "notes": "Ngu?n/ghi ch? ??p ?n: independent solve + 284-question bank cross-check (no filename key) | ?? tin c?y: high"
+    },
+    {
+      "id": "q13",
+      "number": 13,
+      "points": null,
+      "content": "Which of the following is an example of validation?\n\nA. software is well-received by the user\nB. use of the software provides the correct results as documented\nC. software recognizes incorrect inputs\nD. ensuring the system locks out an account after three failed log-in attempts.",
+      "type": "multiple_choice",
+      "answer": "**??p ?n:** A\n\nVì sao đúng: Validation kiểm tra 'are we building the right product' — phần mềm có được người dùng chấp nhận/đáp ứng nhu cầu không.\n\nVì sao các lựa chọn khác sai: {\"B\":\"Cho kết quả đúng như tài liệu là verification.\",\"C\":\"Nhận diện input sai là verification/robustness.\",\"D\":\"Khóa tài khoản là yêu cầu chức năng/verification.\"}\n\nKhái niệm chính: Validation = đúng sản phẩm; verification = làm sản phẩm đúng.\n\nMẹo nhớ: Người dùng hài lòng → validation.",
+      "answerSource": "from_exam",
+      "explanation": "Vì sao đúng: Validation kiểm tra 'are we building the right product' — phần mềm có được người dùng chấp nhận/đáp ứng nhu cầu không.\n\nVì sao các lựa chọn khác sai: {\"B\":\"Cho kết quả đúng như tài liệu là verification.\",\"C\":\"Nhận diện input sai là verification/robustness.\",\"D\":\"Khóa tài khoản là yêu cầu chức năng/verification.\"}\n\nKhái niệm chính: Validation = đúng sản phẩm; verification = làm sản phẩm đúng.\n\nMẹo nhớ: Người dùng hài lòng → validation.",
+      "images": [
+        "Final Spring 2022 Multiple Choice/13.PNG"
+      ],
+      "diagram": "",
+      "notes": "Ngu?n/ghi ch? ??p ?n: independent solve + 284-question bank cross-check (no filename key) | ?? tin c?y: high"
+    },
+    {
+      "id": "q14",
+      "number": 14,
+      "points": null,
+      "content": "Select the false statements\n\nA. Software design is the process of transforming the stated problem into a ready-to-use implementation.\nB. Abstract solutions do not require extensive domain knowledge and effectively reduce the costs during the software design phase.\nC. It is often advised that abstract solutions do not provide optimization details regarding the implementation.\nD. When it comes to software design, it is always best to follow a solution that is widely popular in the industry.",
+      "type": "multiple_choice",
+      "answer": "**??p ?n:** A\n\nVì sao đúng: A sai vì software design tạo thiết kế giải pháp, không phải implementation sẵn dùng. Đây là câu trùng với HCM Q40 và SU22 Q1; answer key chính thức chọn A dù B cũng có thể sai.\n\nVì sao các lựa chọn khác sai: {\"B\":\"B cũng có thể sai trên thực tế, nên câu này có thể là dạng chọn nhiều đáp án.\",\"C\":\"C là phát biểu đúng: abstract solution thường không đi vào chi tiết tối ưu implementation.\",\"D\":\"D sai: không phải cứ giải pháp phổ biến là tốt nhất.\"}\n\nKhái niệm chính: Software design tạo thiết kế giải pháp, không phải implementation hoàn chỉnh.\n\nMẹo nhớ: Design ≠ ready-to-use implementation.",
+      "answerSource": "from_exam",
+      "explanation": "Vì sao đúng: A sai vì software design tạo thiết kế giải pháp, không phải implementation sẵn dùng. Đây là câu trùng với HCM Q40 và SU22 Q1; answer key chính thức chọn A dù B cũng có thể sai.\n\nVì sao các lựa chọn khác sai: {\"B\":\"B cũng có thể sai trên thực tế, nên câu này có thể là dạng chọn nhiều đáp án.\",\"C\":\"C là phát biểu đúng: abstract solution thường không đi vào chi tiết tối ưu implementation.\",\"D\":\"D sai: không phải cứ giải pháp phổ biến là tốt nhất.\"}\n\nKhái niệm chính: Software design tạo thiết kế giải pháp, không phải implementation hoàn chỉnh.\n\nMẹo nhớ: Design ≠ ready-to-use implementation.",
+      "images": [
+        "Final Spring 2022 Multiple Choice/14.PNG"
+      ],
+      "diagram": "",
+      "notes": "Ngu?n/ghi ch? ??p ?n: independent solve + 284-question bank cross-check (no filename key) | ?? tin c?y: low | Đề ghi 'Select the false statements' (số nhiều) nhưng chỉ chọn một đáp án; A lấy theo answer key của đề trùng HCM Q40. B cũng có thể sai."
+    },
+    {
+      "id": "q15",
+      "number": 15,
+      "points": null,
+      "content": "An XP team is getting feedback more frequently than they can handle. What should they do?\n\nA. Slow down the frequency of feedback.\nB. Further increase the frequency and quantity of feedback\nC. Ignore the extra feedback.\nD. Work extra hours each day to address all of the feedback.",
+      "type": "multiple_choice",
+      "answer": "**??p ?n:** A\n\nVì sao đúng: Khi feedback quá dày khiến đội quá tải, cần giảm tần suất feedback.\n\nVì sao các lựa chọn khác sai: {\"B\":\"Tăng thêm sẽ càng quá tải.\",\"C\":\"Bỏ qua feedback là sai.\",\"D\":\"Làm thêm giờ không giải quyết gốc rễ.\"}\n\nKhái niệm chính: Feedback quá tải → giảm tần suất.\n\nMẹo nhớ: Quá nhiều feedback = slow down.",
+      "answerSource": "from_exam",
+      "explanation": "Vì sao đúng: Khi feedback quá dày khiến đội quá tải, cần giảm tần suất feedback.\n\nVì sao các lựa chọn khác sai: {\"B\":\"Tăng thêm sẽ càng quá tải.\",\"C\":\"Bỏ qua feedback là sai.\",\"D\":\"Làm thêm giờ không giải quyết gốc rễ.\"}\n\nKhái niệm chính: Feedback quá tải → giảm tần suất.\n\nMẹo nhớ: Quá nhiều feedback = slow down.",
+      "images": [
+        "Final Spring 2022 Multiple Choice/15.PNG"
+      ],
+      "diagram": "",
+      "notes": "Ngu?n/ghi ch? ??p ?n: independent solve + 284-question bank cross-check (no filename key) | ?? tin c?y: high"
+    },
+    {
+      "id": "q16",
+      "number": 16,
+      "points": null,
+      "content": "Which of the following is LEAST desirable?\n\nA. including functionality which entirely encapsulates all the necessary function for a specific task\nB. including functionality which modifies an object's own attributes\nC. including functionality which occurs around the same time\nD. including functionality which relys on the same input",
+      "type": "multiple_choice",
+      "answer": "**??p ?n:** C\n\nVì sao đúng: Ít mong muốn nhất là temporal cohesion: gom chức năng chỉ vì xảy ra cùng thời điểm.\n\nVì sao các lựa chọn khác sai: {\"A\":\"Bao trọn chức năng cho một task là functional cohesion — mạnh nhất.\",\"B\":\"Sửa thuộc tính object là object cohesion — strong.\",\"D\":\"Cùng input là communicational cohesion — medium.\"}\n\nKhái niệm chính: Temporal cohesion là loại yếu, ít mong muốn.\n\nMẹo nhớ: Cùng thời điểm = temporal = ít tốt.",
+      "answerSource": "from_exam",
+      "explanation": "Vì sao đúng: Ít mong muốn nhất là temporal cohesion: gom chức năng chỉ vì xảy ra cùng thời điểm.\n\nVì sao các lựa chọn khác sai: {\"A\":\"Bao trọn chức năng cho một task là functional cohesion — mạnh nhất.\",\"B\":\"Sửa thuộc tính object là object cohesion — strong.\",\"D\":\"Cùng input là communicational cohesion — medium.\"}\n\nKhái niệm chính: Temporal cohesion là loại yếu, ít mong muốn.\n\nMẹo nhớ: Cùng thời điểm = temporal = ít tốt.",
+      "images": [
+        "Final Spring 2022 Multiple Choice/16.PNG"
+      ],
+      "diagram": "",
+      "notes": "Ngu?n/ghi ch? ??p ?n: independent solve + 284-question bank cross-check (no filename key) | ?? tin c?y: high"
+    },
+    {
+      "id": "q17",
+      "number": 17,
+      "points": null,
+      "content": "A team divided the application they were building into 4 parts and planning to build one part at a time. To build each part, they are planning to go through the steps of requirements, design, implementation, test, and deployment. Also, they are planning to complete each part fully with high fidelity. Based on this information, what type of model do you suggest they use for their software development process?\n\nA. Iterative and Incremental\nB. Incremental\nC. Iterative",
+      "type": "multiple_choice",
+      "answer": "**??p ?n:** B\n\nVì sao đúng: Xây từng phần và hoàn thiện từng phần với độ hoàn thiện cao rồi mới sang phần khác là incremental.\n\nVì sao các lựa chọn khác sai: {\"A\":\"Không có vòng lặp cải tiến toàn hệ thống nên không phải iterative and incremental.\",\"C\":\"Iterative sẽ lặp lại để tăng fidelity dần, không phải xong hẳn từng phần.\"}\n\nKhái niệm chính: Incremental = hoàn thiện và giao từng phần.\n\nMẹo nhớ: Từng phần xong hẳn → Incremental.",
+      "answerSource": "from_exam",
+      "explanation": "Vì sao đúng: Xây từng phần và hoàn thiện từng phần với độ hoàn thiện cao rồi mới sang phần khác là incremental.\n\nVì sao các lựa chọn khác sai: {\"A\":\"Không có vòng lặp cải tiến toàn hệ thống nên không phải iterative and incremental.\",\"C\":\"Iterative sẽ lặp lại để tăng fidelity dần, không phải xong hẳn từng phần.\"}\n\nKhái niệm chính: Incremental = hoàn thiện và giao từng phần.\n\nMẹo nhớ: Từng phần xong hẳn → Incremental.",
+      "images": [
+        "Final Spring 2022 Multiple Choice/17.PNG"
+      ],
+      "diagram": "",
+      "notes": "Ngu?n/ghi ch? ??p ?n: independent solve + 284-question bank cross-check (no filename key) | ?? tin c?y: high"
+    },
+    {
+      "id": "q18",
+      "number": 18,
+      "points": null,
+      "content": "Which of the following matches the term to the correct definition?\n\nA. Requirements - solution properties designed to solve problem; Specification - user needs in user language\nB. Requirements - user needs in user language; Specification - solution properties designed to solve problem",
+      "type": "multiple_choice",
+      "answer": "**??p ?n:** B\n\nVì sao đúng: Requirements diễn đạt nhu cầu người dùng bằng ngôn ngữ người dùng; specification diễn đạt thuộc tính giải pháp để thỏa mãn yêu cầu.\n\nVì sao các lựa chọn khác sai: {\"A\":\"Đảo ngược định nghĩa của requirements và specification.\"}\n\nKhái niệm chính: Requirements = user needs; Specification = solution properties.\n\nMẹo nhớ: Requirement nói 'cần gì'; spec nói 'giải pháp thế nào'.",
+      "answerSource": "from_exam",
+      "explanation": "Vì sao đúng: Requirements diễn đạt nhu cầu người dùng bằng ngôn ngữ người dùng; specification diễn đạt thuộc tính giải pháp để thỏa mãn yêu cầu.\n\nVì sao các lựa chọn khác sai: {\"A\":\"Đảo ngược định nghĩa của requirements và specification.\"}\n\nKhái niệm chính: Requirements = user needs; Specification = solution properties.\n\nMẹo nhớ: Requirement nói 'cần gì'; spec nói 'giải pháp thế nào'.",
+      "images": [
+        "Final Spring 2022 Multiple Choice/18.PNG"
+      ],
+      "diagram": "",
+      "notes": "Ngu?n/ghi ch? ??p ?n: independent solve + 284-question bank cross-check (no filename key) | ?? tin c?y: high"
+    },
+    {
+      "id": "q19",
+      "number": 19,
+      "points": null,
+      "content": "Which of the following are non-functional requirements:\n\nA. Some product requirements, like using a specific encryption protocol, are non-functional requirements\nB. Organization requirements imposed by the company, like a specific coding style, are non-functional requirements.\nC. External requirements imposed by external organization, like using a specific development style, are non-functional requirements.\nD. All of the answers",
+      "type": "multiple_choice",
+      "answer": "**??p ?n:** D\n\nVì sao đúng: Non-functional gồm thuộc tính sản phẩm, ràng buộc tổ chức và ràng buộc bên ngoài, nên cả A, B, C đúng.\n\nVì sao các lựa chọn khác sai: {\"A\":\"Đúng nhưng chỉ là một nhóm.\",\"B\":\"Đúng nhưng chỉ là một nhóm.\",\"C\":\"Đúng nhưng chỉ là một nhóm.\"}\n\nKhái niệm chính: Non-functional = product + organizational + external constraints.\n\nMẹo nhớ: Ba nhóm non-functional → All.",
+      "answerSource": "from_exam",
+      "explanation": "Vì sao đúng: Non-functional gồm thuộc tính sản phẩm, ràng buộc tổ chức và ràng buộc bên ngoài, nên cả A, B, C đúng.\n\nVì sao các lựa chọn khác sai: {\"A\":\"Đúng nhưng chỉ là một nhóm.\",\"B\":\"Đúng nhưng chỉ là một nhóm.\",\"C\":\"Đúng nhưng chỉ là một nhóm.\"}\n\nKhái niệm chính: Non-functional = product + organizational + external constraints.\n\nMẹo nhớ: Ba nhóm non-functional → All.",
+      "images": [
+        "Final Spring 2022 Multiple Choice/19.PNG"
+      ],
+      "diagram": "",
+      "notes": "Ngu?n/ghi ch? ??p ?n: independent solve + 284-question bank cross-check (no filename key) | ?? tin c?y: high"
+    },
+    {
+      "id": "q20",
+      "number": 20,
+      "points": null,
+      "content": "In which artifact is the customer requirements stored?\n\nA. In the Product Backlog\nB. In a database\nC. In a Scrum Product Requirement Specification\nD. Nowhere. The Scrum Product Owner knows them",
+      "type": "multiple_choice",
+      "answer": "**??p ?n:** A\n\nVì sao đúng: Product Backlog là artifact Scrum lưu yêu cầu khách hàng theo mức ưu tiên.\n\nVì sao các lựa chọn khác sai: {\"B\":\"Database là nơi lưu trữ kỹ thuật.\",\"C\":\"Scrum không có artifact tên này.\",\"D\":\"Yêu cầu phải được ghi lại, không chỉ nằm trong đầu Product Owner.\"}\n\nKhái niệm chính: Product Backlog chứa yêu cầu khách hàng.\n\nMẹo nhớ: Yêu cầu khách → Product Backlog.",
+      "answerSource": "from_exam",
+      "explanation": "Vì sao đúng: Product Backlog là artifact Scrum lưu yêu cầu khách hàng theo mức ưu tiên.\n\nVì sao các lựa chọn khác sai: {\"B\":\"Database là nơi lưu trữ kỹ thuật.\",\"C\":\"Scrum không có artifact tên này.\",\"D\":\"Yêu cầu phải được ghi lại, không chỉ nằm trong đầu Product Owner.\"}\n\nKhái niệm chính: Product Backlog chứa yêu cầu khách hàng.\n\nMẹo nhớ: Yêu cầu khách → Product Backlog.",
+      "images": [
+        "Final Spring 2022 Multiple Choice/20.PNG"
+      ],
+      "diagram": "",
+      "notes": "Ngu?n/ghi ch? ??p ?n: independent solve + 284-question bank cross-check (no filename key) | ?? tin c?y: high"
+    },
+    {
+      "id": "q21",
+      "number": 21,
+      "points": null,
+      "content": "Which of the four aspects of modularity can be described as: Abstracting away implementation details.\n\nA. Information Hiding\nB. Cohesion\nC. Data Encapsulation\nD. Coupling",
+      "type": "multiple_choice",
+      "answer": "**??p ?n:** A\n\nVì sao đúng: Information hiding là ẩn chi tiết implementation, chỉ lộ interface cần thiết.\n\nVì sao các lựa chọn khác sai: {\"B\":\"Cohesion là mức gắn kết bên trong module.\",\"C\":\"Data encapsulation thiên về gói dữ liệu.\",\"D\":\"Coupling là mức phụ thuộc giữa module.\"}\n\nKhái niệm chính: Abstracting away implementation details → Information Hiding.\n\nMẹo nhớ: Ẩn chi tiết code = information hiding.",
+      "answerSource": "from_exam",
+      "explanation": "Vì sao đúng: Information hiding là ẩn chi tiết implementation, chỉ lộ interface cần thiết.\n\nVì sao các lựa chọn khác sai: {\"B\":\"Cohesion là mức gắn kết bên trong module.\",\"C\":\"Data encapsulation thiên về gói dữ liệu.\",\"D\":\"Coupling là mức phụ thuộc giữa module.\"}\n\nKhái niệm chính: Abstracting away implementation details → Information Hiding.\n\nMẹo nhớ: Ẩn chi tiết code = information hiding.",
+      "images": [
+        "Final Spring 2022 Multiple Choice/21.PNG"
+      ],
+      "diagram": "",
+      "notes": "Ngu?n/ghi ch? ??p ?n: independent solve + 284-question bank cross-check (no filename key) | ?? tin c?y: high"
+    },
+    {
+      "id": "q22",
+      "number": 22,
+      "points": null,
+      "content": "Who prioritizes the work in Scrum?\n\nA. The Team\nB. Scrum Master\nC. Team Manager\nD. Product Owner",
+      "type": "multiple_choice",
+      "answer": "**??p ?n:** D\n\nVì sao đúng: Product Owner chịu trách nhiệm sắp xếp/ưu tiên Product Backlog.\n\nVì sao các lựa chọn khác sai: {\"A\":\"Team tự chọn việc trong sprint nhưng không sở hữu thứ tự ưu tiên backlog.\",\"B\":\"Scrum Master là facilitator, không ưu tiên công việc.\",\"C\":\"Team Manager không phải vai trò Scrum.\"}\n\nKhái niệm chính: Product Owner ưu tiên backlog.\n\nMẹo nhớ: Ưu tiên backlog = Product Owner.",
+      "answerSource": "from_exam",
+      "explanation": "Vì sao đúng: Product Owner chịu trách nhiệm sắp xếp/ưu tiên Product Backlog.\n\nVì sao các lựa chọn khác sai: {\"A\":\"Team tự chọn việc trong sprint nhưng không sở hữu thứ tự ưu tiên backlog.\",\"B\":\"Scrum Master là facilitator, không ưu tiên công việc.\",\"C\":\"Team Manager không phải vai trò Scrum.\"}\n\nKhái niệm chính: Product Owner ưu tiên backlog.\n\nMẹo nhớ: Ưu tiên backlog = Product Owner.",
+      "images": [
+        "Final Spring 2022 Multiple Choice/22.PNG"
+      ],
+      "diagram": "",
+      "notes": "Ngu?n/ghi ch? ??p ?n: independent solve + 284-question bank cross-check (no filename key) | ?? tin c?y: high"
+    },
+    {
+      "id": "q23",
+      "number": 23,
+      "points": null,
+      "content": "An online banking system is best modeled by:\n\nA. Pipe-and-Filter Model.\nB. Blackboard Model.\nC. Client-Server Model.\nD. Event-based Model",
+      "type": "multiple_choice",
+      "answer": "**??p ?n:** C\n\nVì sao đúng: Online banking cần client (web/app) giao tiếp với server trung tâm xử lý giao dịch → client-server.\n\nVì sao các lựa chọn khác sai: {\"A\":\"Pipe-and-filter phù hợp chuỗi xử lý dữ liệu.\",\"B\":\"Blackboard phù hợp chia sẻ dữ liệu chung.\",\"D\":\"Event-based không phải mô hình điển hình cho banking.\"}\n\nKhái niệm chính: Banking → client-server.\n\nMẹo nhớ: Client gọi server ngân hàng = Client-Server.",
+      "answerSource": "from_exam",
+      "explanation": "Vì sao đúng: Online banking cần client (web/app) giao tiếp với server trung tâm xử lý giao dịch → client-server.\n\nVì sao các lựa chọn khác sai: {\"A\":\"Pipe-and-filter phù hợp chuỗi xử lý dữ liệu.\",\"B\":\"Blackboard phù hợp chia sẻ dữ liệu chung.\",\"D\":\"Event-based không phải mô hình điển hình cho banking.\"}\n\nKhái niệm chính: Banking → client-server.\n\nMẹo nhớ: Client gọi server ngân hàng = Client-Server.",
+      "images": [
+        "Final Spring 2022 Multiple Choice/23.PNG"
+      ],
+      "diagram": "",
+      "notes": "Ngu?n/ghi ch? ??p ?n: independent solve + 284-question bank cross-check (no filename key) | ?? tin c?y: high"
+    },
+    {
+      "id": "q24",
+      "number": 24,
+      "points": null,
+      "content": "One piece of code runs after the other. This is an example of what type of cohesion?\n\nA. Coincidental cohesion\nB. Logical association cohesion\nC. Temporal cohesion\nD. Procedural cohesion",
+      "type": "multiple_choice",
+      "answer": "**??p ?n:** D\n\nVì sao đúng: Các phần code chạy nối tiếp theo thứ tự là procedural cohesion.\n\nVì sao các lựa chọn khác sai: {\"A\":\"Coincidental là không liên quan gì nhau.\",\"B\":\"Logical association là làm việc tương tự nhưng riêng biệt.\",\"C\":\"Temporal là cùng thời điểm.\"}\n\nKhái niệm chính: Chạy nối tiếp theo thứ tự → procedural cohesion.\n\nMẹo nhớ: Code này chạy sau code kia = procedural.",
+      "answerSource": "from_exam",
+      "explanation": "Vì sao đúng: Các phần code chạy nối tiếp theo thứ tự là procedural cohesion.\n\nVì sao các lựa chọn khác sai: {\"A\":\"Coincidental là không liên quan gì nhau.\",\"B\":\"Logical association là làm việc tương tự nhưng riêng biệt.\",\"C\":\"Temporal là cùng thời điểm.\"}\n\nKhái niệm chính: Chạy nối tiếp theo thứ tự → procedural cohesion.\n\nMẹo nhớ: Code này chạy sau code kia = procedural.",
+      "images": [
+        "Final Spring 2022 Multiple Choice/24.PNG"
+      ],
+      "diagram": "",
+      "notes": "Ngu?n/ghi ch? ??p ?n: independent solve + 284-question bank cross-check (no filename key) | ?? tin c?y: high"
+    },
+    {
+      "id": "q25",
+      "number": 25,
+      "points": null,
+      "content": "Which of the following align with this principle: \"Working software is the primary measure of progress.\"\n\nA. If a team has delivered 5 features out of 10 features (or stories), team has made progress (they are more than 0% done)\nB. If a team has written the requirements and done the design for 5 out of 10 stories, then the team has made some progress (they are more than 0% done)\nC. On a 10 month project, the team has been working for 5 months. Thus, the project is 50% complete.",
+      "type": "multiple_choice",
+      "answer": "**??p ?n:** A\n\nVì sao đúng: Tiến độ được đo bằng phần mềm chạy được/giao được, không phải tài liệu đã viết hay thời gian trôi qua.\n\nVì sao các lựa chọn khác sai: {\"B\":\"Viết requirements/design chưa phải là working software.\",\"C\":\"Thời gian trôi qua không đồng nghĩa hoàn thành 50%.\"}\n\nKhái niệm chính: Đo tiến độ bằng working software đã giao.\n\nMẹo nhớ: 5 tính năng chạy được > 5 tài liệu.",
+      "answerSource": "from_exam",
+      "explanation": "Vì sao đúng: Tiến độ được đo bằng phần mềm chạy được/giao được, không phải tài liệu đã viết hay thời gian trôi qua.\n\nVì sao các lựa chọn khác sai: {\"B\":\"Viết requirements/design chưa phải là working software.\",\"C\":\"Thời gian trôi qua không đồng nghĩa hoàn thành 50%.\"}\n\nKhái niệm chính: Đo tiến độ bằng working software đã giao.\n\nMẹo nhớ: 5 tính năng chạy được > 5 tài liệu.",
+      "images": [
+        "Final Spring 2022 Multiple Choice/25.PNG"
+      ],
+      "diagram": "",
+      "notes": "Ngu?n/ghi ch? ??p ?n: independent solve + 284-question bank cross-check (no filename key) | ?? tin c?y: high"
+    },
+    {
+      "id": "q26",
+      "number": 26,
+      "points": null,
+      "content": "In Lean software development, what does the principle of \"defer commitment\" mean?\n\nA. Decisions are made to delay the product delivery to a later date\nB. Decisions are made just before a deadline.\nC. Decisions are made after having enough information from considering the alternatives.\nD. Decisions are made to choose the modern alternative.",
+      "type": "multiple_choice",
+      "answer": "**??p ?n:** C\n\nVì sao đúng: Defer commitment nghĩa là trì hoãn quyết định đến khi có đủ thông tin sau khi cân nhắc các phương án.\n\nVì sao các lựa chọn khác sai: {\"A\":\"Không phải trì hoãn giao sản phẩm.\",\"B\":\"Không phải mọi quyết định đều sát deadline.\",\"D\":\"Không phải chọn phương án 'hiện đại'.\"}\n\nKhái niệm chính: Defer commitment = quyết định khi đủ thông tin.\n\nMẹo nhớ: Đủ thông tin rồi hãy chốt.",
+      "answerSource": "from_exam",
+      "explanation": "Vì sao đúng: Defer commitment nghĩa là trì hoãn quyết định đến khi có đủ thông tin sau khi cân nhắc các phương án.\n\nVì sao các lựa chọn khác sai: {\"A\":\"Không phải trì hoãn giao sản phẩm.\",\"B\":\"Không phải mọi quyết định đều sát deadline.\",\"D\":\"Không phải chọn phương án 'hiện đại'.\"}\n\nKhái niệm chính: Defer commitment = quyết định khi đủ thông tin.\n\nMẹo nhớ: Đủ thông tin rồi hãy chốt.",
+      "images": [
+        "Final Spring 2022 Multiple Choice/26.PNG"
+      ],
+      "diagram": "",
+      "notes": "Ngu?n/ghi ch? ??p ?n: independent solve + 284-question bank cross-check (no filename key) | ?? tin c?y: high"
+    },
+    {
+      "id": "q27",
+      "number": 27,
+      "points": null,
+      "content": "When all of the responsibilities of a module are easily classified as being strongly related, this is an example of high what?\n\nA. Cohesion\nB. Information hiding\nC. Coupling\nD. Modularity",
+      "type": "multiple_choice",
+      "answer": "**??p ?n:** A\n\nVì sao đúng: Các trách nhiệm trong module liên quan chặt với nhau thể hiện high cohesion.\n\nVì sao các lựa chọn khác sai: {\"B\":\"Information hiding là che giấu chi tiết.\",\"C\":\"Coupling là quan hệ giữa các module.\",\"D\":\"Modularity là khái niệm tổng quát.\"}\n\nKhái niệm chính: Trách nhiệm liên quan chặt trong module → cohesion cao.\n\nMẹo nhớ: Strongly related bên trong → cohesion.",
+      "answerSource": "from_exam",
+      "explanation": "Vì sao đúng: Các trách nhiệm trong module liên quan chặt với nhau thể hiện high cohesion.\n\nVì sao các lựa chọn khác sai: {\"B\":\"Information hiding là che giấu chi tiết.\",\"C\":\"Coupling là quan hệ giữa các module.\",\"D\":\"Modularity là khái niệm tổng quát.\"}\n\nKhái niệm chính: Trách nhiệm liên quan chặt trong module → cohesion cao.\n\nMẹo nhớ: Strongly related bên trong → cohesion.",
+      "images": [
+        "Final Spring 2022 Multiple Choice/27.PNG"
+      ],
+      "diagram": "",
+      "notes": "Ngu?n/ghi ch? ??p ?n: independent solve + 284-question bank cross-check (no filename key) | ?? tin c?y: high"
+    },
+    {
+      "id": "q28",
+      "number": 28,
+      "points": null,
+      "content": "WRSPM stands for\n\nA. Wide, Requirement, Software, Planning and Model\nB. World, Requirement, Specification, Program and Machine.\nC. None of the above",
+      "type": "multiple_choice",
+      "answer": "**??p ?n:** B\n\nVì sao đúng: WRSPM = World, Requirement, Specification, Program, Machine.\n\nVì sao các lựa chọn khác sai: {\"A\":\"Đây là cụm từ bịa, sai chữ cái.\",\"C\":\"Có đáp án đúng nên không chọn None.\"}\n\nKhái niệm chính: WRSPM = World – Requirement – Specification – Program – Machine.\n\nMẹo nhớ: Nhớ 5 chữ W-R-S-P-M.",
+      "answerSource": "from_exam",
+      "explanation": "Vì sao đúng: WRSPM = World, Requirement, Specification, Program, Machine.\n\nVì sao các lựa chọn khác sai: {\"A\":\"Đây là cụm từ bịa, sai chữ cái.\",\"C\":\"Có đáp án đúng nên không chọn None.\"}\n\nKhái niệm chính: WRSPM = World – Requirement – Specification – Program – Machine.\n\nMẹo nhớ: Nhớ 5 chữ W-R-S-P-M.",
+      "images": [
+        "Final Spring 2022 Multiple Choice/28.PNG"
+      ],
+      "diagram": "",
+      "notes": "Ngu?n/ghi ch? ??p ?n: independent solve + 284-question bank cross-check (no filename key) | ?? tin c?y: high"
+    },
+    {
+      "id": "q29",
+      "number": 29,
+      "points": null,
+      "content": "The two types of medium coupling are:\n\nA. Data; Message\nB. Message; None\nC. Control; Data Structure\nD. Content; Common",
+      "type": "multiple_choice",
+      "answer": "**??p ?n:** C\n\nVì sao đúng: Hai loại medium coupling là Control và Data Structure.\n\nVì sao các lựa chọn khác sai: {\"A\":\"Data/Message là loose coupling.\",\"B\":\"Message/None là loose coupling.\",\"D\":\"Content/Common là tight coupling.\"}\n\nKhái niệm chính: Medium coupling = Control + Data Structure.\n\nMẹo nhớ: Trung bình: Control – Data Structure.",
+      "answerSource": "from_exam",
+      "explanation": "Vì sao đúng: Hai loại medium coupling là Control và Data Structure.\n\nVì sao các lựa chọn khác sai: {\"A\":\"Data/Message là loose coupling.\",\"B\":\"Message/None là loose coupling.\",\"D\":\"Content/Common là tight coupling.\"}\n\nKhái niệm chính: Medium coupling = Control + Data Structure.\n\nMẹo nhớ: Trung bình: Control – Data Structure.",
+      "images": [
+        "Final Spring 2022 Multiple Choice/29.PNG"
+      ],
+      "diagram": "",
+      "notes": "Ngu?n/ghi ch? ??p ?n: independent solve + 284-question bank cross-check (no filename key) | ?? tin c?y: high"
+    },
+    {
+      "id": "q30",
+      "number": 30,
+      "points": null,
+      "content": "A vehicle identification and tracking system, where each moving vehicle is tracked and monitored through a shared program, is best modeled by:\n\nA. Blackboard Model\nB. Layered Model\nC. Pipe-and-Filter Model.\nD. Event-based Model\nE. Client-Server Model",
+      "type": "multiple_choice",
+      "answer": "**??p ?n:** A\n\nVì sao đúng: Blackboard phù hợp khi nhiều thành phần cùng đọc/ghi một kho dữ liệu chung (shared program) để theo dõi xe.\n\nVì sao các lựa chọn khác sai: {\"B\":\"Layered phân tầng bên trong ứng dụng.\",\"C\":\"Pipe-and-filter là chuỗi xử lý.\",\"D\":\"Event-based phản ứng sự kiện.\",\"E\":\"Client-server có server trung tâm.\"}\n\nKhái niệm chính: Dữ liệu chung chia sẻ → blackboard.\n\nMẹo nhớ: Shared workspace = blackboard.",
+      "answerSource": "from_exam",
+      "explanation": "Vì sao đúng: Blackboard phù hợp khi nhiều thành phần cùng đọc/ghi một kho dữ liệu chung (shared program) để theo dõi xe.\n\nVì sao các lựa chọn khác sai: {\"B\":\"Layered phân tầng bên trong ứng dụng.\",\"C\":\"Pipe-and-filter là chuỗi xử lý.\",\"D\":\"Event-based phản ứng sự kiện.\",\"E\":\"Client-server có server trung tâm.\"}\n\nKhái niệm chính: Dữ liệu chung chia sẻ → blackboard.\n\nMẹo nhớ: Shared workspace = blackboard.",
+      "images": [
+        "Final Spring 2022 Multiple Choice/30.PNG"
+      ],
+      "diagram": "",
+      "notes": "Ngu?n/ghi ch? ??p ?n: independent solve + 284-question bank cross-check (no filename key) | ?? tin c?y: high"
+    },
+    {
+      "id": "q31",
+      "number": 31,
+      "points": null,
+      "content": "Which of the four aspects of modularity is defined as: How well modules work together.\n\nA. Coupling\nB. Cohesion\nC. Data Encapsulation\nD. Information Hiding",
+      "type": "multiple_choice",
+      "answer": "**??p ?n:** A\n\nVì sao đúng: Coupling đo mức độ phụ thuộc/gắn kết giữa các module với nhau.\n\nVì sao các lựa chọn khác sai: {\"B\":\"Cohesion là bên trong module.\",\"C\":\"Data encapsulation là gói dữ liệu.\",\"D\":\"Information hiding là che giấu implementation.\"}\n\nKhái niệm chính: How well modules work together → coupling.\n\nMẹo nhớ: Giữa module = coupling; trong module = cohesion.",
+      "answerSource": "from_exam",
+      "explanation": "Vì sao đúng: Coupling đo mức độ phụ thuộc/gắn kết giữa các module với nhau.\n\nVì sao các lựa chọn khác sai: {\"B\":\"Cohesion là bên trong module.\",\"C\":\"Data encapsulation là gói dữ liệu.\",\"D\":\"Information hiding là che giấu implementation.\"}\n\nKhái niệm chính: How well modules work together → coupling.\n\nMẹo nhớ: Giữa module = coupling; trong module = cohesion.",
+      "images": [
+        "Final Spring 2022 Multiple Choice/31.PNG"
+      ],
+      "diagram": "",
+      "notes": "Ngu?n/ghi ch? ??p ?n: independent solve + 284-question bank cross-check (no filename key) | ?? tin c?y: high"
+    },
+    {
+      "id": "q32",
+      "number": 32,
+      "points": null,
+      "content": "In which of the following situations, would you NOT recommend using an agile process?\n\nA. For a project where change is not expected. requirements are well known, and the solution is both well known and repeatable,\nB. For a project where requirements are well known but the technology and solution are unknown (changes expected in the solution),\nC. For a project where the customer wants to build an e-commerce website but the development team has never done something like this before. Further, the company knows that they want to build an e-commerce website but are not sure about the functionality at this time.\nD. For a project where the customer has an idea of what they want to build but is not sure of his/her exact needs.",
+      "type": "multiple_choice",
+      "answer": "**??p ?n:** A\n\nVì sao đúng: Khi mọi thứ đã rõ và lặp lại, không cần Agile; mô hình tuyến tính truyền thống phù hợp hơn.\n\nVì sao các lựa chọn khác sai: {\"B\":\"Giải pháp chưa rõ → Agile hữu ích.\",\"C\":\"Yêu cầu chưa rõ, team thiếu kinh nghiệm → Agile phù hợp.\",\"D\":\"Nhu cầu chưa rõ → Agile phù hợp.\"}\n\nKhái niệm chính: Agile cần bất định; mọi thứ rõ → không cần Agile.\n\nMẹo nhớ: Rõ hết + lặp lại → không Agile.",
+      "answerSource": "from_exam",
+      "explanation": "Vì sao đúng: Khi mọi thứ đã rõ và lặp lại, không cần Agile; mô hình tuyến tính truyền thống phù hợp hơn.\n\nVì sao các lựa chọn khác sai: {\"B\":\"Giải pháp chưa rõ → Agile hữu ích.\",\"C\":\"Yêu cầu chưa rõ, team thiếu kinh nghiệm → Agile phù hợp.\",\"D\":\"Nhu cầu chưa rõ → Agile phù hợp.\"}\n\nKhái niệm chính: Agile cần bất định; mọi thứ rõ → không cần Agile.\n\nMẹo nhớ: Rõ hết + lặp lại → không Agile.",
+      "images": [
+        "Final Spring 2022 Multiple Choice/32.PNG"
+      ],
+      "diagram": "",
+      "notes": "Ngu?n/ghi ch? ??p ?n: independent solve + 284-question bank cross-check (no filename key) | ?? tin c?y: high"
+    },
+    {
+      "id": "q33",
+      "number": 33,
+      "points": null,
+      "content": "Which effective elements of the waterfall model than other ones?\n\nA. Documentation is produced in each phase\nB. The product meets the immediate needs of customers\nC. The waterfall model can deliver the software product with fast speed\nD. All of the others",
+      "type": "multiple_choice",
+      "answer": "**??p ?n:** A\n\nVì sao đúng: Waterfall mạnh ở tài liệu được tạo ở mỗi phase và milestone rõ ràng. Đây là câu trùng HCM Q38 (key D) nhưng tự lập luận chỉ A chắc chắn đúng.\n\nVì sao các lựa chọn khác sai: {\"B\":\"Waterfall không nổi bật ở việc đáp ứng nhu cầu tức thời.\",\"C\":\"Waterfall thường chậm, không phải mô hình giao nhanh.\",\"D\":\"Không phải mọi ý đều đúng vì B và C thường sai.\"}\n\nKhái niệm chính: Waterfall mạnh ở tài liệu và milestone từng phase.\n\nMẹo nhớ: Key D ở đề trùng, nhưng tự giải nghiêng A — cần xem đề gốc.",
+      "answerSource": "from_exam",
+      "explanation": "Vì sao đúng: Waterfall mạnh ở tài liệu được tạo ở mỗi phase và milestone rõ ràng. Đây là câu trùng HCM Q38 (key D) nhưng tự lập luận chỉ A chắc chắn đúng.\n\nVì sao các lựa chọn khác sai: {\"B\":\"Waterfall không nổi bật ở việc đáp ứng nhu cầu tức thời.\",\"C\":\"Waterfall thường chậm, không phải mô hình giao nhanh.\",\"D\":\"Không phải mọi ý đều đúng vì B và C thường sai.\"}\n\nKhái niệm chính: Waterfall mạnh ở tài liệu và milestone từng phase.\n\nMẹo nhớ: Key D ở đề trùng, nhưng tự giải nghiêng A — cần xem đề gốc.",
+      "images": [
+        "Final Spring 2022 Multiple Choice/33.PNG"
+      ],
+      "diagram": "",
+      "notes": "Ngu?n/ghi ch? ??p ?n: independent solve + 284-question bank cross-check (no filename key) | ?? tin c?y: low | Không có answer key trong tên file. Câu trùng HCM Q38 (key D) nhưng B và C thường không phải ưu điểm của Waterfall; giữ A với confidence low."
+    },
+    {
+      "id": "q34",
+      "number": 34,
+      "points": null,
+      "content": "Which of these is a user requirement?\n\nA. Use the MariaDB database for internal data persistance\nB. Retry posting the message up to 3 times every 5 minutes if the post is rejected by the server\nC. Allow an authorized user to post a message of no more than 136 characters to the Facebook POST API\nD. Allow the user to post a message to Facebook",
+      "type": "multiple_choice",
+      "answer": "**??p ?n:** D\n\nVì sao đúng: User requirement diễn đạt bằng ngôn ngữ người dùng: cho phép người dùng đăng message lên Facebook.\n\nVì sao các lựa chọn khác sai: {\"A\":\"Ràng buộc công nghệ database là system requirement.\",\"B\":\"Chi tiết retry là system requirement.\",\"C\":\"Chi tiết API và giới hạn ký tự là system requirement.\"}\n\nKhái niệm chính: User requirement = ngôn ngữ người dùng, không chi tiết kỹ thuật.\n\nMẹo nhớ: Người dùng làm được gì → user requirement.",
+      "answerSource": "from_exam",
+      "explanation": "Vì sao đúng: User requirement diễn đạt bằng ngôn ngữ người dùng: cho phép người dùng đăng message lên Facebook.\n\nVì sao các lựa chọn khác sai: {\"A\":\"Ràng buộc công nghệ database là system requirement.\",\"B\":\"Chi tiết retry là system requirement.\",\"C\":\"Chi tiết API và giới hạn ký tự là system requirement.\"}\n\nKhái niệm chính: User requirement = ngôn ngữ người dùng, không chi tiết kỹ thuật.\n\nMẹo nhớ: Người dùng làm được gì → user requirement.",
+      "images": [
+        "Final Spring 2022 Multiple Choice/34.PNG"
+      ],
+      "diagram": "",
+      "notes": "Ngu?n/ghi ch? ??p ?n: independent solve + 284-question bank cross-check (no filename key) | ?? tin c?y: high"
+    },
+    {
+      "id": "q35",
+      "number": 35,
+      "points": null,
+      "content": "Module A relies directly on local data of module B. This is an example of what type of coupling?\n\nA. Tight common coupling\nB. Tight content coupling\nC. Tight external coupling",
+      "type": "multiple_choice",
+      "answer": "**??p ?n:** B\n\nVì sao đúng: Module A truy cập trực tiếp dữ liệu bên trong module B là tight content coupling.\n\nVì sao các lựa chọn khác sai: {\"A\":\"Common coupling là dùng chung global data.\",\"C\":\"External coupling là phụ thuộc format/protocol bên ngoài.\"}\n\nKhái niệm chính: Truy cập trực tiếp dữ liệu module khác → content coupling.\n\nMẹo nhớ: Đụng vào ruột module khác = content.",
+      "answerSource": "from_exam",
+      "explanation": "Vì sao đúng: Module A truy cập trực tiếp dữ liệu bên trong module B là tight content coupling.\n\nVì sao các lựa chọn khác sai: {\"A\":\"Common coupling là dùng chung global data.\",\"C\":\"External coupling là phụ thuộc format/protocol bên ngoài.\"}\n\nKhái niệm chính: Truy cập trực tiếp dữ liệu module khác → content coupling.\n\nMẹo nhớ: Đụng vào ruột module khác = content.",
+      "images": [
+        "Final Spring 2022 Multiple Choice/35.PNG"
+      ],
+      "diagram": "",
+      "notes": "Ngu?n/ghi ch? ??p ?n: independent solve + 284-question bank cross-check (no filename key) | ?? tin c?y: high"
+    },
+    {
+      "id": "q36",
+      "number": 36,
+      "points": null,
+      "content": "All of the following are stages in an object-oriented development process EXCEPT?\n\nA. Object-oriented analysis\nB. Object-oriented design\nC. Object-oriented programming\nD. Object-oriented evolution",
+      "type": "multiple_choice",
+      "answer": "**??p ?n:** D\n\nVì sao đúng: Các stage chuẩn là OOA, OOD, OOP; 'object-oriented evolution' không phải stage chuẩn.\n\nVì sao các lựa chọn khác sai: {\"A\":\"OOA là stage phân tích.\",\"B\":\"OOD là stage thiết kế.\",\"C\":\"OOP là stage lập trình.\"}\n\nKhái niệm chính: OO stages: analysis – design – programming.\n\nMẹo nhớ: Không có 'OO evolution'.",
+      "answerSource": "from_exam",
+      "explanation": "Vì sao đúng: Các stage chuẩn là OOA, OOD, OOP; 'object-oriented evolution' không phải stage chuẩn.\n\nVì sao các lựa chọn khác sai: {\"A\":\"OOA là stage phân tích.\",\"B\":\"OOD là stage thiết kế.\",\"C\":\"OOP là stage lập trình.\"}\n\nKhái niệm chính: OO stages: analysis – design – programming.\n\nMẹo nhớ: Không có 'OO evolution'.",
+      "images": [
+        "Final Spring 2022 Multiple Choice/36.PNG"
+      ],
+      "diagram": "",
+      "notes": "Ngu?n/ghi ch? ??p ?n: independent solve + 284-question bank cross-check (no filename key) | ?? tin c?y: high"
+    },
+    {
+      "id": "q37",
+      "number": 37,
+      "points": null,
+      "content": "Which of the following models is best suited for a system that includes several subsets of functionality that are used in more than one area of the system?\n\nA. blackboard\nB. client-server\nC. pipe-and-filter\nD. layered\nE. event-based",
+      "type": "multiple_choice",
+      "answer": "**??p ?n:** C\n\nVì sao đúng: Pipe-and-filter phù hợp khi các tập chức năng được dùng lại ở nhiều nơi và ghép nối qua luồng dữ liệu.\n\nVì sao các lựa chọn khác sai: {\"A\":\"Blackboard dùng kho dữ liệu chung.\",\"B\":\"Client-server cần server trung tâm.\",\"D\":\"Layered phân tầng.\",\"E\":\"Event-based phản ứng sự kiện.\"}\n\nKhái niệm chính: Chức năng dùng lại nhiều nơi → pipe-and-filter.\n\nMẹo nhớ: Subsets dùng lại = pipe-and-filter.",
+      "answerSource": "from_exam",
+      "explanation": "Vì sao đúng: Pipe-and-filter phù hợp khi các tập chức năng được dùng lại ở nhiều nơi và ghép nối qua luồng dữ liệu.\n\nVì sao các lựa chọn khác sai: {\"A\":\"Blackboard dùng kho dữ liệu chung.\",\"B\":\"Client-server cần server trung tâm.\",\"D\":\"Layered phân tầng.\",\"E\":\"Event-based phản ứng sự kiện.\"}\n\nKhái niệm chính: Chức năng dùng lại nhiều nơi → pipe-and-filter.\n\nMẹo nhớ: Subsets dùng lại = pipe-and-filter.",
+      "images": [
+        "Final Spring 2022 Multiple Choice/37.PNG"
+      ],
+      "diagram": "",
+      "notes": "Ngu?n/ghi ch? ??p ?n: independent solve + 284-question bank cross-check (no filename key) | ?? tin c?y: high"
+    },
+    {
+      "id": "q38",
+      "number": 38,
+      "points": null,
+      "content": "is concerned with developing an object-oriented system model to implement requirements\n\nA. Object-oriented Paradigm\nB. Object-oriented Analysis\nC. Object-oriented Design\nD. None of the other choices",
+      "type": "multiple_choice",
+      "answer": "**??p ?n:** C\n\nVì sao đúng: Object-oriented design xây dựng mô hình hệ thống OO để hiện thực requirements.\n\nVì sao các lựa chọn khác sai: {\"A\":\"Paradigm là cách tiếp cận tổng quát.\",\"B\":\"OOA tập trung phân tích vấn đề.\",\"D\":\"Có đáp án đúng nên không chọn None.\"}\n\nKhái niệm chính: OOD = mô hình thiết kế để implement requirements.\n\nMẹo nhớ: Design → implement requirements.",
+      "answerSource": "from_exam",
+      "explanation": "Vì sao đúng: Object-oriented design xây dựng mô hình hệ thống OO để hiện thực requirements.\n\nVì sao các lựa chọn khác sai: {\"A\":\"Paradigm là cách tiếp cận tổng quát.\",\"B\":\"OOA tập trung phân tích vấn đề.\",\"D\":\"Có đáp án đúng nên không chọn None.\"}\n\nKhái niệm chính: OOD = mô hình thiết kế để implement requirements.\n\nMẹo nhớ: Design → implement requirements.",
+      "images": [
+        "Final Spring 2022 Multiple Choice/38.PNG"
+      ],
+      "diagram": "",
+      "notes": "Ngu?n/ghi ch? ??p ?n: independent solve + 284-question bank cross-check (no filename key) | ?? tin c?y: high"
+    },
+    {
+      "id": "q39",
+      "number": 39,
+      "points": null,
+      "content": "In customer's requirement about building the library software, he/she requires the new software must be run on their PC with CPU Pentium II, RAM 512MB. Choose the correct statement\n\nA. Above statement describes the non-functional requirement of the library software\nB. Above statement describes the functional requirement of the library software\nC. Above statement describes the domain requirement of the library software\nD. All of the others",
+      "type": "multiple_choice",
+      "answer": "**??p ?n:** A\n\nVì sao đúng: Ràng buộc về CPU/RAM là yêu cầu phi chức năng (non-functional) về môi trường chạy.\n\nVì sao các lựa chọn khác sai: {\"B\":\"Functional requirement mô tả chức năng hệ thống làm gì.\",\"C\":\"Domain requirement đến từ lĩnh vực ứng dụng.\",\"D\":\"Không phải mọi ý đều đúng.\"}\n\nKhái niệm chính: CPU/RAM constraint → non-functional.\n\nMẹo nhớ: Ràng buộc phần cứng = non-functional.",
+      "answerSource": "from_exam",
+      "explanation": "Vì sao đúng: Ràng buộc về CPU/RAM là yêu cầu phi chức năng (non-functional) về môi trường chạy.\n\nVì sao các lựa chọn khác sai: {\"B\":\"Functional requirement mô tả chức năng hệ thống làm gì.\",\"C\":\"Domain requirement đến từ lĩnh vực ứng dụng.\",\"D\":\"Không phải mọi ý đều đúng.\"}\n\nKhái niệm chính: CPU/RAM constraint → non-functional.\n\nMẹo nhớ: Ràng buộc phần cứng = non-functional.",
+      "images": [
+        "Final Spring 2022 Multiple Choice/39.PNG"
+      ],
+      "diagram": "",
+      "notes": "Ngu?n/ghi ch? ??p ?n: independent solve + 284-question bank cross-check (no filename key) | ?? tin c?y: high"
+    },
+    {
+      "id": "q40",
+      "number": 40,
+      "points": null,
+      "content": "The two types of medium cohesion are\n\nA. There is no such thing as medium cohesion\nB. Sequential, logical association\nC. Communicational, sequential\nD. Coincidental, temporal",
+      "type": "multiple_choice",
+      "answer": "**??p ?n:** C\n\nVì sao đúng: Hai loại medium cohesion là Communicational và Sequential.\n\nVì sao các lựa chọn khác sai: {\"A\":\"Medium cohesion có tồn tại.\",\"B\":\"Logical association là weak cohesion.\",\"D\":\"Coincidental/temporal là weak cohesion.\"}\n\nKhái niệm chính: Medium cohesion = Communicational + Sequential.\n\nMẹo nhớ: Trung bình: Communicational – Sequential.",
+      "answerSource": "from_exam",
+      "explanation": "Vì sao đúng: Hai loại medium cohesion là Communicational và Sequential.\n\nVì sao các lựa chọn khác sai: {\"A\":\"Medium cohesion có tồn tại.\",\"B\":\"Logical association là weak cohesion.\",\"D\":\"Coincidental/temporal là weak cohesion.\"}\n\nKhái niệm chính: Medium cohesion = Communicational + Sequential.\n\nMẹo nhớ: Trung bình: Communicational – Sequential.",
+      "images": [
+        "Final Spring 2022 Multiple Choice/40.PNG"
+      ],
+      "diagram": "",
+      "notes": "Ngu?n/ghi ch? ??p ?n: independent solve + 284-question bank cross-check (no filename key) | ?? tin c?y: high"
+    },
+    {
+      "id": "q41",
+      "number": 41,
+      "points": null,
+      "content": "Which XP practice prescribes that \"the code [always be] written by two programmers at one machine?\n\nA. Pair Programming\nB. Twin Programming\nC. Peer Programming\nD. Buddy Programming",
+      "type": "multiple_choice",
+      "answer": "**??p ?n:** A\n\nVì sao đúng: Pair Programming là practice XP: hai lập trình viên cùng làm việc trên một máy.\n\nVì sao các lựa chọn khác sai: {\"B\":\"Twin Programming không phải tên practice XP.\",\"C\":\"Peer Programming không phải tên practice XP.\",\"D\":\"Buddy Programming không phải tên practice XP.\"}\n\nKhái niệm chính: Hai người một máy = Pair Programming.\n\nMẹo nhớ: Cặp đôi lập trình = Pair Programming.",
+      "answerSource": "from_exam",
+      "explanation": "Vì sao đúng: Pair Programming là practice XP: hai lập trình viên cùng làm việc trên một máy.\n\nVì sao các lựa chọn khác sai: {\"B\":\"Twin Programming không phải tên practice XP.\",\"C\":\"Peer Programming không phải tên practice XP.\",\"D\":\"Buddy Programming không phải tên practice XP.\"}\n\nKhái niệm chính: Hai người một máy = Pair Programming.\n\nMẹo nhớ: Cặp đôi lập trình = Pair Programming.",
+      "images": [
+        "Final Spring 2022 Multiple Choice/41.PNG"
+      ],
+      "diagram": "",
+      "notes": "Ngu?n/ghi ch? ??p ?n: independent solve + 284-question bank cross-check (no filename key) | ?? tin c?y: high"
+    },
+    {
+      "id": "q42",
+      "number": 42,
+      "points": null,
+      "content": "is concerned with developing an object-oriented system model to implement requirements\n\nA. Object-oriented Paradigm\nB. Object-oriented Analysis\nC. Object-oriented Design\nD. None of the other choices",
+      "type": "multiple_choice",
+      "answer": "**??p ?n:** C\n\nVì sao đúng: Object-oriented design xây dựng mô hình hệ thống OO để hiện thực requirements.\n\nVì sao các lựa chọn khác sai: {\"A\":\"Paradigm là cách tiếp cận tổng quát.\",\"B\":\"OOA tập trung phân tích vấn đề.\",\"D\":\"Có đáp án đúng nên không chọn None.\"}\n\nKhái niệm chính: OOD = mô hình thiết kế để implement requirements.\n\nMẹo nhớ: Design → implement requirements.",
+      "answerSource": "from_exam",
+      "explanation": "Vì sao đúng: Object-oriented design xây dựng mô hình hệ thống OO để hiện thực requirements.\n\nVì sao các lựa chọn khác sai: {\"A\":\"Paradigm là cách tiếp cận tổng quát.\",\"B\":\"OOA tập trung phân tích vấn đề.\",\"D\":\"Có đáp án đúng nên không chọn None.\"}\n\nKhái niệm chính: OOD = mô hình thiết kế để implement requirements.\n\nMẹo nhớ: Design → implement requirements.",
+      "images": [
+        "Final Spring 2022 Multiple Choice/42.PNG"
+      ],
+      "diagram": "",
+      "notes": "Ngu?n/ghi ch? ??p ?n: independent solve + 284-question bank cross-check (no filename key) | ?? tin c?y: high"
+    },
+    {
+      "id": "q43",
+      "number": 43,
+      "points": null,
+      "content": "When all of the responsibilities of a module are easily classified as being strongly related, this is an example of high what?\n\nA. Cohesion\nB. Information hiding\nC. Coupling\nD. Modularity",
+      "type": "multiple_choice",
+      "answer": "**??p ?n:** A\n\nVì sao đúng: Các trách nhiệm trong module liên quan chặt với nhau thể hiện high cohesion.\n\nVì sao các lựa chọn khác sai: {\"B\":\"Information hiding là che giấu chi tiết.\",\"C\":\"Coupling là quan hệ giữa các module.\",\"D\":\"Modularity là khái niệm tổng quát.\"}\n\nKhái niệm chính: Trách nhiệm liên quan chặt trong module → cohesion cao.\n\nMẹo nhớ: Strongly related bên trong → cohesion.",
+      "answerSource": "from_exam",
+      "explanation": "Vì sao đúng: Các trách nhiệm trong module liên quan chặt với nhau thể hiện high cohesion.\n\nVì sao các lựa chọn khác sai: {\"B\":\"Information hiding là che giấu chi tiết.\",\"C\":\"Coupling là quan hệ giữa các module.\",\"D\":\"Modularity là khái niệm tổng quát.\"}\n\nKhái niệm chính: Trách nhiệm liên quan chặt trong module → cohesion cao.\n\nMẹo nhớ: Strongly related bên trong → cohesion.",
+      "images": [
+        "Final Spring 2022 Multiple Choice/43.PNG"
+      ],
+      "diagram": "",
+      "notes": "Ngu?n/ghi ch? ??p ?n: independent solve + 284-question bank cross-check (no filename key) | ?? tin c?y: high"
+    },
+    {
+      "id": "q44",
+      "number": 44,
+      "points": null,
+      "content": "In the acceptance test, which technique is applied to test the completed system?\n\nA. Black Box\nB. White Box\nC. Clear Box\nD. Glass Box\nE. All of the others",
+      "type": "multiple_choice",
+      "answer": "**??p ?n:** A\n\nVì sao đúng: Acceptance test kiểm tra hệ thống hoàn chỉnh từ góc nhìn người dùng nên dùng black-box testing.\n\nVì sao các lựa chọn khác sai: {\"B\":\"White box cần biết cấu trúc code bên trong.\",\"C\":\"Clear box là cách gọi khác của white box.\",\"D\":\"Glass box là cách gọi khác của white box.\",\"E\":\"Không phải mọi kỹ thuật đều áp dụng cho acceptance test.\"}\n\nKhái niệm chính: Acceptance test → black-box.\n\nMẹo nhớ: Test hệ thống từ ngoài → black box.",
+      "answerSource": "from_exam",
+      "explanation": "Vì sao đúng: Acceptance test kiểm tra hệ thống hoàn chỉnh từ góc nhìn người dùng nên dùng black-box testing.\n\nVì sao các lựa chọn khác sai: {\"B\":\"White box cần biết cấu trúc code bên trong.\",\"C\":\"Clear box là cách gọi khác của white box.\",\"D\":\"Glass box là cách gọi khác của white box.\",\"E\":\"Không phải mọi kỹ thuật đều áp dụng cho acceptance test.\"}\n\nKhái niệm chính: Acceptance test → black-box.\n\nMẹo nhớ: Test hệ thống từ ngoài → black box.",
+      "images": [
+        "Final Spring 2022 Multiple Choice/44.PNG"
+      ],
+      "diagram": "",
+      "notes": "Ngu?n/ghi ch? ??p ?n: independent solve + 284-question bank cross-check (no filename key) | ?? tin c?y: high"
+    },
+    {
+      "id": "q45",
+      "number": 45,
+      "points": null,
+      "content": "Which elements are described in design pattern?\n\nA. Problem description\nB. Solution description\nC. Consequences\nD. All of the others",
+      "type": "multiple_choice",
+      "answer": "**??p ?n:** D\n\nVì sao đúng: Design pattern mô tả problem, solution và consequences, nên cả A, B, C đúng.\n\nVì sao các lựa chọn khác sai: {\"A\":\"Chỉ là một thành phần.\",\"B\":\"Chỉ là một thành phần.\",\"C\":\"Chỉ là một thành phần.\"}\n\nKhái niệm chính: Design pattern = Problem + Solution + Consequences.\n\nMẹo nhớ: Bộ ba Problem–Solution–Consequences.",
+      "answerSource": "from_exam",
+      "explanation": "Vì sao đúng: Design pattern mô tả problem, solution và consequences, nên cả A, B, C đúng.\n\nVì sao các lựa chọn khác sai: {\"A\":\"Chỉ là một thành phần.\",\"B\":\"Chỉ là một thành phần.\",\"C\":\"Chỉ là một thành phần.\"}\n\nKhái niệm chính: Design pattern = Problem + Solution + Consequences.\n\nMẹo nhớ: Bộ ba Problem–Solution–Consequences.",
+      "images": [
+        "Final Spring 2022 Multiple Choice/45.PNG"
+      ],
+      "diagram": "",
+      "notes": "Ngu?n/ghi ch? ??p ?n: independent solve + 284-question bank cross-check (no filename key) | ?? tin c?y: high"
+    },
+    {
+      "id": "q46",
+      "number": 46,
+      "points": null,
+      "content": "What do we mean by Velocity in agile terms?\n\nA. It is calculated at the team level and represents how much work a team can get done in an iteration.\nB. It is calculated at the team level and represents the estimated duration of current iteration\nC. It represents actual work done in the first iteration of project\nD. It is a velocity of the individual team members, not the team",
+      "type": "multiple_choice",
+      "answer": "**??p ?n:** A\n\nVì sao đúng: Velocity đo khối lượng công việc đội hoàn thành trong một iteration, ở cấp độ team.\n\nVì sao các lựa chọn khác sai: {\"B\":\"Velocity không phải thời lượng iteration.\",\"C\":\"Không chỉ iteration đầu tiên.\",\"D\":\"Velocity là chỉ số team, không phải từng cá nhân.\"}\n\nKhái niệm chính: Velocity = work done per iteration ở cấp team.\n\nMẹo nhớ: Team làm được bao nhiêu mỗi vòng.",
+      "answerSource": "from_exam",
+      "explanation": "Vì sao đúng: Velocity đo khối lượng công việc đội hoàn thành trong một iteration, ở cấp độ team.\n\nVì sao các lựa chọn khác sai: {\"B\":\"Velocity không phải thời lượng iteration.\",\"C\":\"Không chỉ iteration đầu tiên.\",\"D\":\"Velocity là chỉ số team, không phải từng cá nhân.\"}\n\nKhái niệm chính: Velocity = work done per iteration ở cấp team.\n\nMẹo nhớ: Team làm được bao nhiêu mỗi vòng.",
+      "images": [
+        "Final Spring 2022 Multiple Choice/46.PNG"
+      ],
+      "diagram": "",
+      "notes": "Ngu?n/ghi ch? ??p ?n: independent solve + 284-question bank cross-check (no filename key) | ?? tin c?y: high"
+    },
+    {
+      "id": "q47",
+      "number": 47,
+      "points": null,
+      "content": "Lean helps increase productivity by:\n\nA. Adding additional resources to help decrease the burden of the workload\nB. Increasing inputs to directly increase outputs.\nC. Reducing the amount of useless activity that our resources (the team members) are currently burdened with,\nD. Giving staff more work to help create more output,",
+      "type": "multiple_choice",
+      "answer": "**??p ?n:** C\n\nVì sao đúng: Lean tăng năng suất bằng cách loại bỏ hoạt động lãng phí.\n\nVì sao các lựa chọn khác sai: {\"A\":\"Thêm resource không phải cách Lean cốt lõi.\",\"B\":\"Tăng input không giải quyết waste.\",\"D\":\"Giao thêm việc không phải Lean.\"}\n\nKhái niệm chính: Lean = loại bỏ waste.\n\nMẹo nhớ: Bớt lãng phí = Lean.",
+      "answerSource": "from_exam",
+      "explanation": "Vì sao đúng: Lean tăng năng suất bằng cách loại bỏ hoạt động lãng phí.\n\nVì sao các lựa chọn khác sai: {\"A\":\"Thêm resource không phải cách Lean cốt lõi.\",\"B\":\"Tăng input không giải quyết waste.\",\"D\":\"Giao thêm việc không phải Lean.\"}\n\nKhái niệm chính: Lean = loại bỏ waste.\n\nMẹo nhớ: Bớt lãng phí = Lean.",
+      "images": [
+        "Final Spring 2022 Multiple Choice/47.PNG"
+      ],
+      "diagram": "",
+      "notes": "Ngu?n/ghi ch? ??p ?n: independent solve + 284-question bank cross-check (no filename key) | ?? tin c?y: high"
+    },
+    {
+      "id": "q48",
+      "number": 48,
+      "points": null,
+      "content": "Which is statement false?\n\nA. In the Observer pattern, one difficulty is that the Subject cannot pass an instance of itself to the Observer being updated, due to circular dependencies.\nB. Observer is an implementation of the Dependency Inversion principle.\nC. Strategy Pattern helps maintain the Open/Closed Principle.",
+      "type": "multiple_choice",
+      "answer": "**??p ?n:** A\n\nVì sao đúng: Phát biểu A sai; Subject vẫn có thể truyền tham chiếu tới Observer qua interface/callback, không bị chặn bởi circular dependency.\n\nVì sao các lựa chọn khác sai: {\"B\":\"Observer là một cách hiện thực Dependency Inversion.\",\"C\":\"Strategy giúp mở rộng thuật toán mà không sửa client (OCP).\"}\n\nKhái niệm chính: Observer không bị chặn bởi circular dependency như phát biểu A.\n\nMẹo nhớ: Subject→Observer vẫn làm được → A sai.",
+      "answerSource": "from_exam",
+      "explanation": "Vì sao đúng: Phát biểu A sai; Subject vẫn có thể truyền tham chiếu tới Observer qua interface/callback, không bị chặn bởi circular dependency.\n\nVì sao các lựa chọn khác sai: {\"B\":\"Observer là một cách hiện thực Dependency Inversion.\",\"C\":\"Strategy giúp mở rộng thuật toán mà không sửa client (OCP).\"}\n\nKhái niệm chính: Observer không bị chặn bởi circular dependency như phát biểu A.\n\nMẹo nhớ: Subject→Observer vẫn làm được → A sai.",
+      "images": [
+        "Final Spring 2022 Multiple Choice/48.PNG"
+      ],
+      "diagram": "",
+      "notes": "Ngu?n/ghi ch? ??p ?n: independent solve + 284-question bank cross-check (no filename key) | ?? tin c?y: high"
+    },
+    {
+      "id": "q49",
+      "number": 49,
+      "points": null,
+      "content": "You have a sort function that provides no details on which sorting algorithm is used. This is an example of which aspect of modularity?\n\nA. Information Hiding\nB. Cohesion\nC. Data Encapsulation\nD. Coupling",
+      "type": "multiple_choice",
+      "answer": "**??p ?n:** A\n\nVì sao đúng: Giấu chi tiết thuật toán bên trong sau interface là information hiding.\n\nVì sao các lựa chọn khác sai: {\"B\":\"Cohesion là mức gắn kết bên trong module.\",\"C\":\"Data encapsulation thiên về gói dữ liệu.\",\"D\":\"Coupling là mức phụ thuộc giữa module.\"}\n\nKhái niệm chính: Không lộ chi tiết implementation → information hiding.\n\nMẹo nhớ: Sort không nói thuật toán = information hiding.",
+      "answerSource": "from_exam",
+      "explanation": "Vì sao đúng: Giấu chi tiết thuật toán bên trong sau interface là information hiding.\n\nVì sao các lựa chọn khác sai: {\"B\":\"Cohesion là mức gắn kết bên trong module.\",\"C\":\"Data encapsulation thiên về gói dữ liệu.\",\"D\":\"Coupling là mức phụ thuộc giữa module.\"}\n\nKhái niệm chính: Không lộ chi tiết implementation → information hiding.\n\nMẹo nhớ: Sort không nói thuật toán = information hiding.",
+      "images": [
+        "Final Spring 2022 Multiple Choice/49.PNG"
+      ],
+      "diagram": "",
+      "notes": "Ngu?n/ghi ch? ??p ?n: independent solve + 284-question bank cross-check (no filename key) | ?? tin c?y: high"
+    },
+    {
+      "id": "q50",
+      "number": 50,
+      "points": null,
+      "content": "Which of the following is an example of black-box testing?\n\nA. Developing test cases to exercise error-prone constructs,\nB. Developing additional tests when every if statement does not evaluate both true and false once given the current test suite\nC. Developing additional test cases to force a division by zero\nD. Developing test cases based on typical user behavior",
+      "type": "multiple_choice",
+      "answer": "**??p ?n:** D\n\nVì sao đúng: Black-box test dựa trên hành vi người dùng mà không cần biết cấu trúc code.\n\nVì sao các lựa chọn khác sai: {\"A\":\"Exercise error-prone constructs là white-box.\",\"B\":\"Kiểm tra nhánh if là white-box.\",\"C\":\"Force division by zero là white-box/robustness.\"}\n\nKhái niệm chính: Black-box = dựa trên hành vi người dùng.\n\nMẹo nhớ: Typical user behavior → black box.",
+      "answerSource": "from_exam",
+      "explanation": "Vì sao đúng: Black-box test dựa trên hành vi người dùng mà không cần biết cấu trúc code.\n\nVì sao các lựa chọn khác sai: {\"A\":\"Exercise error-prone constructs là white-box.\",\"B\":\"Kiểm tra nhánh if là white-box.\",\"C\":\"Force division by zero là white-box/robustness.\"}\n\nKhái niệm chính: Black-box = dựa trên hành vi người dùng.\n\nMẹo nhớ: Typical user behavior → black box.",
+      "images": [
+        "Final Spring 2022 Multiple Choice/50.PNG"
+      ],
+      "diagram": "",
+      "notes": "Ngu?n/ghi ch? ??p ?n: independent solve + 284-question bank cross-check (no filename key) | ?? tin c?y: high"
+    }
+  ],
+  "notes": "Dữ liệu câu hỏi/đáp án được chuyển từ bộ lời giải local đã có (Final Spring 2022 Multiple Choice). Không truy cập nguồn online. Ghi chú nguồn: No answer key was stored with this paper, so all answers are self-solved and bank cross-checks. The paper contains repeated questions (Q8=Q15, Q27=Q43, Q38=Q42, Q1=Q47) and a repeated false-statements question from HCM Q40/SU22 Q1; occurrences are recorded. Q14 has an official key A on the duplicate HCM paper, but B is also arguably false; confidence=low. Q33 conflicts with the HCM Q38 official key D, but independent reasoning favors A; confidence=low."
+}
