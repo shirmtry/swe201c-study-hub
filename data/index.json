@@ -32,7 +32,17 @@
     "exam_name": "FE SU22",
     "exam_type": "FE",
     "file": "solved-exams/fe-su22.json",
-    "question_count": 44
+    "question_count": 44,
+    "examId": "fe-su22",
+    "examTitle": "FE SU22",
+    "questionCount": 44,
+    "totalPoints": null,
+    "sourceType": "image",
+    "solvedAt": "2026-12-05T10:22:56.968+07:00",
+    "path": "data/exams/fe-su22.json",
+    "relatedFolders": [
+      "Final SU22 HL (byte-identical duplicate of these 44 images)"
+    ]
   },
   {
     "exam_id": "fe-sp22-multiple-choice",
