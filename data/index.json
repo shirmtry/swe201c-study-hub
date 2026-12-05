@@ -99,7 +99,14 @@
     "exam_name": "PE Final Summer 2021 - Mentcare System",
     "exam_type": "PE",
     "file": "solved-exams/pe-mentcare.json",
-    "question_count": 4
+    "question_count": 4,
+    "examId": "cac-dang-de-pe-final-summer-2021",
+    "examTitle": "Các dạng đề PE\\\\Final Summer 2021",
+    "questionCount": 4,
+    "totalPoints": 10,
+    "sourceType": "image",
+    "solvedAt": "2026-12-05T10:22:56.968+07:00",
+    "path": "data/exams/cac-dang-de-pe-final-summer-2021.json"
   },
   {
     "exam_id": "pe-online-booking",
