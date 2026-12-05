@@ -39,7 +39,14 @@
     "exam_name": "PE Final - Course Registration (Wylie College)",
     "exam_type": "PE",
     "file": "solved-exams/pe-course-registration.json",
-    "question_count": 4
+    "question_count": 4,
+    "examId": "cac-dang-de-pe-final",
+    "examTitle": "Các dạng đề PE\\Final",
+    "questionCount": 4,
+    "totalPoints": 7,
+    "sourceType": "image",
+    "solvedAt": "2026-12-05T10:22:56.968+07:00",
+    "path": "data/exams/cac-dang-de-pe-final.json"
   },
   {
     "exam_id": "pe-campus-automation",
