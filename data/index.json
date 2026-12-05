@@ -67,7 +67,14 @@
     "exam_name": "PE Final Fall Retake 2021 - Ronald University Campus Automation (bản OCR thiếu)",
     "exam_type": "PE",
     "file": "solved-exams/pe-campus-retake-automation.json",
-    "question_count": 3
+    "question_count": 3,
+    "examId": "final-fall-retake-2021",
+    "examTitle": "Các dạng đề PE\\Final Fall Retake 2021",
+    "questionCount": 5,
+    "totalPoints": 10,
+    "sourceType": "image",
+    "solvedAt": "2026-12-05T10:22:56.968+07:00",
+    "path": "data/exams/final-fall-retake-2021.json"
   },
   {
     "exam_id": "pe-babysitter",
