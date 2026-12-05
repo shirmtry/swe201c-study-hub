@@ -4,7 +4,14 @@
     "exam_name": "FE SP22 HCM",
     "exam_type": "FE",
     "file": "solved-exams/fe-sp22-hcm.json",
-    "question_count": 50
+    "question_count": 50,
+    "examId": "fe-sp22-hcm",
+    "examTitle": "FE SP22 HCM",
+    "questionCount": 50,
+    "totalPoints": null,
+    "sourceType": "image",
+    "solvedAt": "2026-12-05T10:22:56.968+07:00",
+    "path": "data/exams/fe-sp22-hcm.json"
   },
   {
     "exam_id": "fe-sp22-hoalac",
