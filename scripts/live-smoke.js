@@ -11,6 +11,7 @@ await page.goto("https://swe201c.vercel.app/#solved", { waitUntil: "networkidle"
 await page.waitForSelector("[data-study-exam]", { timeout: 15000 });
 await page.locator("[data-study-exam=cac-dang-de-pe-final-su22]").click();
 await page.waitForSelector(".study-question", { timeout: 15000 });
+await page.screenshot({ path: "test-results/swe201c-pe-su22-live.png", fullPage: true });
 await page.locator("#toggle-all-study-answers").click();
 const text = await page.locator(".answer-panel").innerText();
 
