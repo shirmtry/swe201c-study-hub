@@ -56,7 +56,14 @@
     "exam_name": "Final Multiple Choice Summer 2021",
     "exam_type": "FE",
     "file": "solved-exams/fe-su21-multiple-choice.json",
-    "question_count": 28
+    "question_count": 28,
+    "examId": "final-multiple-choice-summer-2021",
+    "examTitle": "Final Multiple Choice Summer 2021",
+    "questionCount": 28,
+    "totalPoints": null,
+    "sourceType": "image",
+    "solvedAt": "2026-12-05T10:22:56.968+07:00",
+    "path": "data/exams/final-multiple-choice-summer-2021.json"
   },
   {
     "exam_id": "pe-course-registration",
