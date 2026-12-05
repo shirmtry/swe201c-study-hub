@@ -144,7 +144,14 @@
     "exam_name": "PE Final Retake Summer 2021 - Online Booking Tool",
     "exam_type": "PE",
     "file": "solved-exams/pe-online-booking.json",
-    "question_count": 4
+    "question_count": 4,
+    "examId": "final-retake-summer-2021",
+    "examTitle": "Final Retake Summer 2021",
+    "questionCount": 4,
+    "totalPoints": 9,
+    "sourceType": "image",
+    "solvedAt": "2026-12-05T10:22:56.968+07:00",
+    "path": "data/exams/final-retake-summer-2021.json"
   },
   {
     "exam_id": "pe-mamaspa-theory",
