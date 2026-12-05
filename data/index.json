@@ -18,7 +18,14 @@
     "exam_name": "FE SP22 HoaLac",
     "exam_type": "FE",
     "file": "solved-exams/fe-sp22-hoalac.json",
-    "question_count": 50
+    "question_count": 50,
+    "examId": "fe-sp22-hoalac",
+    "examTitle": "FE SP22 HoaLac",
+    "questionCount": 50,
+    "totalPoints": null,
+    "sourceType": "image",
+    "solvedAt": "2026-12-05T10:22:56.968+07:00",
+    "path": "data/exams/fe-sp22-hoalac.json"
   },
   {
     "exam_id": "fe-su22",
