@@ -18,11 +18,11 @@ after(async () => {
   if (server) await new Promise((resolve, reject) => server.close(error => error ? reject(error) : resolve()));
 });
 
-test("image listing only returns webp names and enables CORS", async () => {
+test("image listing only returns webp names without cross-origin access", async () => {
   const response = await fetch(`${baseUrl}/api/images`);
   const filenames = await response.json();
   assert.equal(response.status, 200);
-  assert.equal(response.headers.get("access-control-allow-origin"), "*");
+  assert.equal(response.headers.get("access-control-allow-origin"), null);
   assert.ok(Array.isArray(filenames));
   assert.ok(filenames.every(filename => typeof filename === "string" && /\.webp$/i.test(filename)));
 });
@@ -67,6 +67,14 @@ test("image endpoint serves listed exam images", async () => {
   const response = await fetch(`${baseUrl}/images/${encodeURIComponent(filenames[0])}`);
   assert.equal(response.status, 200);
   assert.match(response.headers.get("content-type"), /image\/webp/);
+});
+
+test("exam source endpoint serves only images declared by that exam", async () => {
+  const response = await fetch(`${baseUrl}/exam-sources/fe-su22/1.jpg`);
+  assert.equal(response.status, 200);
+  assert.match(response.headers.get("content-type"), /image\/jpeg/);
+  const missing = await fetch(`${baseUrl}/exam-sources/fe-su22/not-an-exam-image.jpg`);
+  assert.equal(missing.status, 404);
 });
 
 test("solve endpoint rejects remote image URLs before calling the AI service", async () => {

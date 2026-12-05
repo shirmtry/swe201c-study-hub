@@ -4,12 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#09263d">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.tailwindcss.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
   <title>SWE201c Study Hub</title>
   <link rel="stylesheet" href="./styles.css">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/viewerjs/1.11.7/viewer.min.css">
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/viewerjs/1.11.7/viewer.min.js"></script>
+  <link rel="stylesheet" href="./vendor/viewer.min.css">
+  <script src="./vendor/viewer.min.js" defer></script>
 </head>
 <body>
   <header class="topbar">
@@ -23,6 +22,10 @@
       <a href="#exam">Thi thử</a><a href="#dashboard">Tiến độ</a>
       <a href="#vision" data-desktop-only hidden>Phân tích ảnh</a><a href="#about">Giới thiệu</a>
     </nav>
+    <label class="header-search" aria-label="Tìm đề"><input id="global-exam-search" type="search" placeholder="Tìm đề..."></label>
+    <button id="header-reset-progress" class="btn btn-secondary" type="button">Reset</button>
+    <button id="sidebar-mobile-toggle" class="nav-toggle" type="button" aria-expanded="false" aria-controls="study-sidebar">Menu đề</button>
+    <button id="theme-toggle" class="btn btn-secondary theme-toggle" type="button" aria-pressed="false">Tối</button>
     <button id="overlay-toggle" class="btn btn-secondary" type="button" aria-pressed="true" data-desktop-only hidden>Overlay: Bật</button>
     <div id="desktop-controls" class="desktop-controls hidden">
       <button id="window-minimize" type="button" aria-label="Thu nhỏ">–</button>
@@ -31,11 +34,13 @@
   </header>
   <main id="app" tabindex="-1"></main>
   <footer><span>SWE201c Study Hub</span><span>Xây dựng từ kho tài liệu SWE201c công khai</span></footer>
-  <div id="answer-overlay" class="fixed bottom-4 left-4 z-50 bg-gray-900/90 border-2 border-green-500 text-white p-4 rounded-xl shadow-2xl backdrop-blur-md hidden" role="status" aria-live="polite">
+  <div id="answer-overlay" class="answer-overlay hidden" role="status" aria-live="polite">
     <button id="overlay-close" class="overlay-close" type="button" aria-label="Đóng đáp án">X</button>
     <div id="answer-overlay-content"></div>
   </div>
   <div id="toast" class="toast hidden" role="alert" aria-live="assertive"></div>
+  <script src="./vendor/purify.min.js" defer></script>
+  <script src="./vendor/marked.umd.js" defer></script>
   <script type="module" src="./app.js"></script>
 </body>
 </html>

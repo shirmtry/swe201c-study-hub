@@ -8,13 +8,40 @@ const storage = {
   get(key, fallback) { try { return JSON.parse(localStorage.getItem(key)) ?? fallback } catch { return fallback } },
   set(key, value) { localStorage.setItem(key, JSON.stringify(value)); }
 };
+const STUDY_PROGRESS_KEY = "swe201c-progress";
+const STUDY_THEME_KEY = "swe201c-theme";
 const progress = () => storage.get("swe-progress", {answered:{},bookmarks:[],examResults:[],incorrect:[]});
 const explanationsVisible = () => storage.get("swe-explanations-visible", false) === true;
 const isDesktop = Boolean(window.sweDesktop);
 document.querySelectorAll("[data-desktop-only]").forEach(element => { element.hidden = !isDesktop; });
 
+function studyProgress() {
+  const value = storage.get(STUDY_PROGRESS_KEY, {});
+  return {
+    viewedQuestions: Array.isArray(value.viewedQuestions) ? value.viewedQuestions : [],
+    hardQuestions: Array.isArray(value.hardQuestions) ? value.hardQuestions : []
+  };
+}
+
+function applyTheme(theme = storage.get(STUDY_THEME_KEY, "light")) {
+  const dark = theme === "dark";
+  document.documentElement.dataset.theme = dark ? "dark" : "light";
+  const button = document.querySelector("#theme-toggle");
+  if (button) {
+    button.textContent = dark ? "Sáng" : "Tối";
+    button.setAttribute("aria-pressed", String(dark));
+  }
+}
+
+applyTheme();
+document.querySelector("#theme-toggle").addEventListener("click", () => {
+  const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+  storage.set(STUDY_THEME_KEY, next);
+  applyTheme(next);
+});
+
 navToggle.addEventListener("click", () => {
-  const open = nav.classToggle?.("open") ?? nav.classList.toggle("open");
+  const open = nav.classList.toggle("open");
   navToggle.setAttribute("aria-expanded", String(open));
 });
 
@@ -68,6 +95,12 @@ function home() {
         <article class="card feature-card alt"><h3>Ngân hàng câu hỏi tương tác</h3><p>Luyện câu hỏi một đáp án và nhiều đáp án với giải thích ngay sau khi trả lời.</p><a class="btn btn-outline" href="#questions">Luyện ngay</a></article>
         <article class="card feature-card blue"><h3>Phòng thi thử</h3><p>Cấu hình bài thi có tính giờ, ngẫu nhiên và xem lại kết quả theo chủ đề.</p><a class="btn btn-outline" href="#exam">Cấu hình bài thi</a></article>
       </div>
+    </section>
+    <section class="container exam-catalog-home">
+      <div class="section-heading"><div><div class="eyebrow">Ôn tập theo đề</div><h2>Thư viện đề PE/FE</h2><p>Tìm đề, xem số câu và tổng điểm đã biết. Đáp án không có mẫu được gắn nhãn AI đề xuất.</p></div><button class="btn btn-outline" id="reset-study-progress" type="button">Reset tiến độ</button></div>
+      <div class="toolbar"><input id="home-exam-search" type="search" placeholder="Tìm theo tên đề"><select id="home-exam-type" aria-label="Lọc loại nguồn"><option value="all">Mọi loại nguồn</option><option value="image">Ảnh</option><option value="pdf">PDF</option><option value="docx">DOCX</option><option value="text">TXT/HTML</option></select></div>
+      <p id="home-exam-status" aria-live="polite">Đang tải danh sách đề...</p>
+      <div id="home-exam-list" class="solved-exam-grid"></div>
     </section>`;
 }
 
@@ -80,7 +113,7 @@ function materials() {
     <div class="material-layout"><aside class="topic-list">${topics}</aside><article class="lesson">
       <h2>${escapeHtml(selected)}</h2><p>${escapeHtml(getLessonSummary(selected))}</p>
       <div class="lesson-grid"><div class="lesson-box"><h3>Mục tiêu học tập</h3><ul>${points.map(x=>`<li>${escapeHtml(x)}</li>`).join("")}</ul></div>
-      <div class="lesson-box"><h3>Luyện tập</h3><p>${questions.filter(q=>q.topic===selected).length} câu hỏi từ nguồn</p><a class="btn btn-primary" href="#questions">Luyện chủ đề này</a></div></div>
+      <div class="lesson-box"><h3>Luyện tập</h3><p>${questions.filter(q=>q.topic===selected).length} câu hỏi từ nguồn</p><a class="btn btn-primary" href="#questions" data-practice-topic="${escapeHtml(selected)}">Luyện chủ đề này</a></div></div>
       <p style="margin-top:18px"><b>Nguồn:</b> <a href="https://github.com/minhmchn/SWE201c" target="_blank" rel="noreferrer">minhmchn/SWE201c</a> — ${escapeHtml(selected)}.</p>
     </article></div></section>`;
 }
@@ -100,18 +133,40 @@ function getLessonSummary(topic) {
 
 let quizIndex = 0;
 let quizSet = null;
+let questionFilters = { topic: "", difficulty: "", verification: "", search: "" };
+function filterQuestions() {
+  const term = questionFilters.search.trim().toLowerCase();
+  return questions.filter(q =>
+    (!questionFilters.topic || q.topic === questionFilters.topic) &&
+    (!questionFilters.difficulty || q.difficulty === questionFilters.difficulty) &&
+    (!questionFilters.verification || q.verificationStatus === questionFilters.verification) &&
+    (!term || q.question.toLowerCase().includes(term) || q.topic.toLowerCase().includes(term))
+  );
+}
+function questionToolbar() {
+  const option = (value, label, selected) => `<option value="${escapeHtml(value)}" ${selected ? "selected" : ""}>${escapeHtml(label)}</option>`;
+  return `<div class="toolbar">
+    <input id="question-search" type="search" placeholder="Tìm câu hỏi" value="${escapeHtml(questionFilters.search)}">
+    <select id="topic-filter">${option("", "Tất cả chủ đề", !questionFilters.topic)}${topicNames.map(t => option(t, t, questionFilters.topic === t)).join("")}</select>
+    <select id="difficulty-filter">${option("", "Mọi độ khó", !questionFilters.difficulty)}${["easy", "medium", "hard"].map(d => option(d, d, questionFilters.difficulty === d)).join("")}</select>
+    <select id="verification-filter">${option("", "Mọi trạng thái xác minh", !questionFilters.verification)}${option("verified", "Đã xác minh", questionFilters.verification === "verified")}${option("uncertain", "Chưa chắc chắn", questionFilters.verification === "uncertain")}</select>
+    <button class="btn btn-outline" id="random-question">Ngẫu nhiên</button>
+  </div>`;
+}
 function questionsPage() {
   const p = progress();
-  quizSet ||= questions;
+  quizSet ||= filterQuestions();
   const q = quizSet[Math.max(0,Math.min(quizIndex,quizSet.length-1))];
-  if (!q) return `<section class="container"><div class="empty">Không có câu hỏi phù hợp với bộ lọc.</div></section>`;
+  const toolbar = questionToolbar();
+  if (!q) return `<section class="container"><div class="section-heading"><div><div class="eyebrow">Ngân hàng câu hỏi</div><h2>Luyện tập câu hỏi</h2></div></div>${toolbar}<div class="empty"><h3>Không có câu hỏi phù hợp</h3><p>Thử từ khóa khác hoặc xóa bộ lọc hiện tại.</p><button class="btn btn-outline" id="clear-filters">Xóa bộ lọc</button></div></section>`;
   const checked = p.answered[q.id];
   const canRetry = location.hash === "#review";
   return `<section class="container"><div class="section-heading"><div><div class="eyebrow">Ngân hàng câu hỏi</div><h2>Luyện tập câu hỏi</h2></div></div>
-    <div class="toolbar"><input id="question-search" type="search" placeholder="Tìm câu hỏi"><select id="topic-filter"><option value="">Tất cả chủ đề</option>${topicNames.map(t=>`<option>${escapeHtml(t)}</option>`).join("")}</select><select id="difficulty-filter"><option value="">Mọi độ khó</option><option>easy</option><option>medium</option><option>hard</option></select><select id="verification-filter"><option value="">Mọi trạng thái xác minh</option><option value="verified">Đã xác minh</option><option value="uncertain">Chưa chắc chắn</option></select><button class="btn btn-outline" id="random-question">Ngẫu nhiên</button></div>
+    ${toolbar}
+
     <div class="quiz-layout"><article class="question-card"><div class="question-meta"><span>${escapeHtml(q.topic)} · ${q.type==="multiple"?"Chọn nhiều đáp án":"Chọn một đáp án"} · ${escapeHtml(q.difficulty||"chung")}</span><span>${quizIndex+1} / ${quizSet.length}</span></div>
       <h2>${escapeHtml(q.question)}</h2><form id="answer-form"><div class="options">${q.options.map(o=>`<label class="option ${answerClass(q,o.id,checked)}"><input type="${q.type==="multiple"?"checkbox":"radio"}" name="answer" value="${o.id}" ${checked?.selected?.includes(o.id)?"checked":""}><span><b>${o.id.toUpperCase()}.</b> ${escapeHtml(o.text)}</span></label>`).join("")}</div>
-      ${q.verificationStatus==="uncertain"?`<div class="feedback bad"><b>Đáp án chưa chắc chắn</b><br>Câu hỏi này có đáp án nguồn chưa đầy đủ hoặc chưa kiểm chứng được. Câu hỏi không được tính điểm tự động.</div>`:checked?`<div class="feedback ${checked.correct?"good":"bad"}"><b>${checked.correct?"Đúng":"Sai"}</b>${q.explanation?`<p data-explanation-text class="${explanationsVisible()?"":"hidden"}">${escapeHtml(q.explanation)}</p><button class="btn btn-outline" type="button" data-toggle-explanation>${explanationsVisible()?"Ẩn giải thích":"Hiện giải thích"}</button>`:""}</div>`:""}
+      ${q.verificationStatus==="uncertain"?`<div class="feedback bad"><b>Đáp án chưa chắc chắn</b><br>${escapeHtml(q.reviewReason||"Câu hỏi này có đáp án nguồn chưa đầy đủ hoặc chưa kiểm chứng được.")} Câu hỏi không được tính điểm tự động.</div>`:checked?`<div class="feedback ${checked.correct?"good":"bad"}"><b>${checked.correct?"Đúng":"Sai"}</b>${q.explanation?`<p data-explanation-text class="${explanationsVisible()?"":"hidden"}">${escapeHtml(q.explanation)}</p><button class="btn btn-outline" type="button" data-toggle-explanation>${explanationsVisible()?"Ẩn giải thích":"Hiện giải thích"}</button>`:""}</div>`:""}
       ${q.verificationStatus!=="uncertain"&&(!checked||canRetry)?`<button class="btn btn-primary" type="submit" style="margin-top:16px">${checked?"Kiểm tra lại":"Kiểm tra đáp án"}</button>`:""}
       </form><div class="quiz-actions"><button class="btn btn-outline" id="prev-question" ${quizIndex===0?"disabled":""}>Câu trước</button><button class="btn btn-primary" id="next-question">${quizIndex===quizSet.length-1?"Về câu đầu":"Câu tiếp"}</button></div>
     </article><aside class="side-card"><button class="bookmark ${p.bookmarks.includes(q.id)?"on":""}" id="bookmark">${p.bookmarks.includes(q.id)?"★ Đã đánh dấu":"☆ Đánh dấu"}</button><div class="question-dots">${quizSet.map((item,i)=>`<button class="${i===quizIndex?"current":""} ${p.answered[item.id]?"done":""}" data-q-index="${i}" title="${escapeHtml(item.topic)}">${i+1}</button>`).join("")}</div></aside></div></section>`;
@@ -364,6 +419,11 @@ let visionRequestId = 0;
 let overlayEnabled = true;
 let toastTimer;
 let solvedRequestId = 0;
+let examCatalogPromise = null;
+let customExamEntries = [];
+let currentStudyExam = null;
+let activeStudyIndex = 0;
+let pendingStudyExamId = "";
 
 function visionUnavailable(){
   return `<section class="container"><div class="section-heading"><div><div class="eyebrow">Tính năng đã tắt</div><h2>Phân tích ảnh không khả dụng trên bản web</h2></div></div><div class="empty"><h3>Chế độ học tĩnh</h3><p>Bản web chỉ phục vụ dữ liệu JSON tĩnh và không phụ thuộc API key. Tính năng phân tích ảnh bằng AgentRouter chỉ có trong bản desktop cục bộ.</p><a class="btn btn-primary" href="#solved">Mở thư viện đề</a></div></section>`;
@@ -389,13 +449,28 @@ function visionPage(){
 }
 
 function solvedExamsPage(){
-  return `<section class="container">
-    <div class="section-heading"><div><div class="eyebrow">Thư viện đề · học tham khảo</div><h2>Thư viện đề thi</h2><p>Chọn một bộ đề FE hoặc PE để xem câu hỏi, đáp án và hướng dẫn giải. Các bộ PE chỉ để học, không có đồng hồ hay nộp bài.</p></div></div>
-    <p id="solved-exam-status" aria-live="polite">Đang tải thư viện đề...</p>
-    <div class="solved-layout">
-      <div id="solved-exam-list" class="solved-exam-grid"></div>
-      <article id="solved-exam-detail" class="card solved-exam-detail hidden" aria-live="polite"></article>
-    </div>
+  return `<section class="study-shell">
+    <aside id="study-sidebar" class="study-sidebar" aria-label="Danh sách đề">
+      <div class="sidebar-brand"><span>SWE201C</span><h1>Thư viện đề thi</h1><strong>Study Library</strong></div>
+      <p class="study-only-note">Các bộ PE chỉ để học, không có đồng hồ hay nộp bài.</p>
+      <div class="sidebar-search"><input id="solved-exam-search" type="search" placeholder="Tìm đề trong danh mục"><select id="solved-exam-type" aria-label="Lọc loại đề"><option value="all">Tất cả</option><option value="theory">Lý thuyết</option><option value="pe">PE</option><option value="quiz">Quiz</option></select></div>
+      <p id="solved-exam-status" aria-live="polite">Đang tải danh mục...</p>
+      <nav id="solved-exam-list" class="sidebar-list"></nav>
+    </aside>
+    <main class="study-main">
+      <div class="mobile-study-tabs" role="tablist" aria-label="Chế độ xem">
+        <button type="button" data-mobile-tab="source" class="active" role="tab">Đề</button>
+        <button type="button" data-mobile-tab="answer" role="tab">Giải</button>
+      </div>
+      <article id="solved-exam-detail" class="study-detail hidden" aria-live="polite">
+        <div class="study-empty">Chọn một đề ở sidebar để bắt đầu.</div>
+      </article>
+      <footer class="study-footer">
+        <button class="btn btn-outline" id="study-footer-prev" type="button" disabled>← Đề trước</button>
+        <div class="study-footer-progress"><span id="study-footer-progress-text">Chưa chọn đề</span><div class="study-progress-track"><span id="study-footer-progress-bar"></span></div></div>
+        <button class="btn btn-primary" id="study-footer-next" type="button" disabled>Đề tiếp →</button>
+      </footer>
+    </main>
   </section>`;
 }
 
@@ -405,37 +480,135 @@ function isSolvedExamEntry(entry){
     typeof entry.file==="string" && /^solved-exams\/[a-zA-Z0-9._-]+\.json$/.test(entry.file);
 }
 
+function isCustomExamEntry(entry){
+  return entry && typeof entry.examId==="string" &&
+    typeof entry.examTitle==="string" &&
+    /^data\/exams\/[a-zA-Z0-9._-]+\.json$/.test(entry.path||"");
+}
+
+async function getExamCatalog(){
+  if(!examCatalogPromise){
+    examCatalogPromise=fetch("/data/index.json").then(response=>{
+      if(!response.ok)throw new Error(`Không tải được danh sách đề (${response.status}).`);
+      return response.json();
+    }).then(entries=>{
+      if(!Array.isArray(entries))throw new Error("Danh sách đề phải là một mảng.");
+      return entries.filter(isCustomExamEntry);
+    }).catch(error=>{
+      examCatalogPromise=null;
+      throw error;
+    });
+  }
+  return examCatalogPromise;
+}
+
+function examSourceLabel(sourceType){
+  return ({image:"Ảnh",pdf:"PDF",docx:"DOCX",txt:"TXT",html:"HTML"})[sourceType]||"Không rõ nguồn";
+}
+
+function renderExamCatalogCards(entries,term="",sourceType="all"){
+  const normalized=term.trim().toLocaleLowerCase();
+  const filtered=entries.filter(entry=>
+    (!normalized||entry.examTitle.toLocaleLowerCase().includes(normalized)) &&
+    (sourceType==="all"||entry.sourceType===sourceType||(sourceType==="text"&&["txt","html"].includes(entry.sourceType)))
+  );
+  if(!filtered.length)return '<p class="empty">Không tìm thấy đề phù hợp.</p>';
+  return filtered.map(entry=>{
+    const answerLabel=entry.hasAnswerKey
+      ? (entry.hasAiSuggestedAnswers?"Có đáp án nguồn · một số AI đề xuất":"Có đáp án nguồn")
+      : "AI đề xuất";
+    const pointLabel=Number.isFinite(entry.totalPoints)?`${entry.totalPoints} điểm`:"Chưa nêu điểm";
+    const statusLabel=entry.status==="incomplete"?"Nguồn chưa đầy đủ":entry.status==="partial"?"Chỉ trích xuất được một phần":"";
+    const incomplete=statusLabel?`<span class="badge warning-badge">${statusLabel}</span>`:"";
+    return `<button class="card solved-exam-card" type="button" data-study-exam="${escapeHtml(entry.examId)}">
+      <span class="eyebrow">${escapeHtml(examSourceLabel(entry.sourceType))} · ${Number(entry.questionCount)||0} câu</span>
+      <strong>${escapeHtml(entry.examTitle)}</strong>
+      <span>${pointLabel} · ${escapeHtml(answerLabel)}</span>${incomplete}
+    </button>`;
+  }).join("");
+}
+
+async function loadHomeExamCatalog(){
+  const list=app.querySelector("#home-exam-list");
+  const status=app.querySelector("#home-exam-status");
+  if(!list||!status)return;
+  try{
+    const entries=await getExamCatalog();
+    if((location.hash!==""&&location.hash!=="#home")||!app.querySelector("#home-exam-list"))return;
+    list.innerHTML=renderExamCatalogCards(entries);
+    status.textContent=`Đã nạp ${entries.length} đề.`;
+    const render=()=>{list.innerHTML=renderExamCatalogCards(entries,app.querySelector("#home-exam-search").value,app.querySelector("#home-exam-type").value);};
+    app.querySelector("#home-exam-search").addEventListener("input",render);
+    app.querySelector("#home-exam-type").addEventListener("change",render);
+  }catch(error){
+    if((location.hash!==""&&location.hash!=="#home")||!app.querySelector("#home-exam-status"))return;
+    status.textContent="Không tải được thư viện đề.";
+    showToast(error.message||"Không tải được thư viện đề.");
+  }
+}
+
 async function loadSolvedExams(){
   try{
-    const response=await fetch("/data/index.json");
-    if(response.status===404){
-      app.querySelector("#solved-exam-status").textContent="Chưa có bộ đề nào.";
-      return;
-    }
-    if(!response.ok)throw new Error(`Không tải được danh sách đề (${response.status}).`);
-    const entries=await response.json();
-    if(!Array.isArray(entries))throw new Error("Danh sách đề phải là một mảng.");
+    const entries=await getExamCatalog();
+    const fullIndex=await fetch("/data/index.json").then(response=>{
+      if(!response.ok)throw new Error(`Không tải được danh sách đề (${response.status}).`);
+      return response.json();
+    });
+    const validEntries=fullIndex.filter(isSolvedExamEntry).filter(entry=>
+      !entries.some(custom=>custom.examTitle.trim().toLocaleLowerCase()===entry.exam_name.trim().toLocaleLowerCase())
+    );
     if(location.hash!=="#solved"||!app.querySelector("#solved-exam-list"))return;
-    const validEntries=entries.filter(isSolvedExamEntry);
+    customExamEntries=entries;
     const list=app.querySelector("#solved-exam-list");
     const status=app.querySelector("#solved-exam-status");
-    if(!validEntries.length){
+    if(!validEntries.length&&!entries.length){
       status.textContent="Chưa có bộ đề nào.";
       return;
     }
-    status.textContent=`Đã nạp ${validEntries.length} bộ đề.`;
-    list.innerHTML=validEntries.map(entry=>`<button class="card solved-exam-card" type="button" data-solved-file="${escapeHtml(entry.file)}">
-      <span class="eyebrow">${entry.exam_type==="PE"?"Đề PE · chỉ để học":"Đề FE · có đáp án"}</span><strong>${escapeHtml(entry.exam_name)}</strong>
-      <span>${Number.isInteger(entry.question_count)?entry.question_count:0} câu</span>
-    </button>`).join("");
-    list.querySelectorAll("[data-solved-file]").forEach(button=>{
-      button.addEventListener("click",()=>loadSolvedExam(button.dataset.solvedFile));
-    });
+    status.textContent=`Đã nạp ${entries.length+validEntries.length} bộ đề.`;
+    const isPe=entry=>/\\bpe\\b|pe\\s|babysitter|fall 2021|retake|summer 2021/i.test(`${entry.examTitle||""} ${entry.exam_name||""}`);
+    const render=()=>{
+      const term=(app.querySelector("#solved-exam-search")?.value||"").trim().toLocaleLowerCase();
+      const sourceType=app.querySelector("#solved-exam-type")?.value||"all";
+      const filteredCustom=entries.filter(entry=>(
+        (!term||entry.examTitle.toLocaleLowerCase().includes(term)) &&
+        (sourceType==="all"||(sourceType==="pe"&&isPe(entry))||(sourceType==="theory"&&!isPe(entry))||(sourceType==="quiz"&&false))
+      ));
+      const legacy=validEntries.filter(entry=>(
+        (!term||entry.exam_name.toLocaleLowerCase().includes(term)) &&
+        (sourceType==="all"||(sourceType==="pe"&&isPe(entry))||(sourceType==="theory"&&!isPe(entry)))
+      ));
+      const legacyPe=legacy.filter(isPe).map(entry=>`<button type="button" class="sidebar-item" data-solved-file="${escapeHtml(entry.file)}"><span class="sidebar-icon">📝</span><span><strong>${escapeHtml(entry.exam_name)}</strong><small>${Number(entry.question_count)||0} câu</small></span></button>`).join("");
+      const legacyTheory=legacy.filter(entry=>!isPe(entry)).map(entry=>`<button type="button" class="sidebar-item" data-solved-file="${escapeHtml(entry.file)}"><span class="sidebar-icon">📚</span><span><strong>${escapeHtml(entry.exam_name)}</strong><small>${Number(entry.question_count)||0} câu</small></span></button>`).join("");
+      const peItems=filteredCustom.filter(isPe).map(entry=>`<button type="button" class="sidebar-item" data-study-exam="${escapeHtml(entry.examId)}"><span class="sidebar-icon">📝</span><span><strong>${escapeHtml(entry.examTitle.replace(/^Các dạng đề PE[\\\\]/,""))}</strong><small>${Number(entry.questionCount)||0} câu</small></span></button>`).join("");
+      const theoryItems=filteredCustom.filter(entry=>!isPe(entry)).map(entry=>`<button type="button" class="sidebar-item" data-study-exam="${escapeHtml(entry.examId)}"><span class="sidebar-icon">📚</span><span><strong>${escapeHtml(entry.examTitle)}</strong><small>${Number(entry.questionCount)||0} câu</small></span></button>`).join("");
+      list.innerHTML=`<details open class="sidebar-group"><summary>📝 PE</summary>${peItems}${legacyPe||(!peItems?'<p class="sidebar-empty">Không có đề PE.</p>':"")}</details>
+        <details open class="sidebar-group"><summary>📚 Lý thuyết / FE</summary>${theoryItems}${legacyTheory||(!theoryItems?'<p class="sidebar-empty">Không có đề lý thuyết.</p>':"")}</details>
+        <details class="sidebar-group"><summary>🎯 Quiz</summary><a class="sidebar-item" href="#questions"><span class="sidebar-icon">🎯</span><span><strong>Ngân hàng câu hỏi</strong><small>284 câu</small></span></a></details>`;
+      bindLegacyExamCards(list);
+      list.querySelectorAll("[data-study-exam]").forEach(button=>{
+        button.addEventListener("click",()=>loadStudyExam(button.dataset.studyExam));
+      });
+    };
+    render();
+    app.querySelector("#solved-exam-search").addEventListener("input",render);
+    app.querySelector("#solved-exam-type").addEventListener("change",render);
+    if(pendingStudyExamId){
+      const examId=pendingStudyExamId;
+      pendingStudyExamId="";
+      await loadStudyExam(examId);
+    }
   }catch(error){
     if(location.hash!=="#solved"||!app.querySelector("#solved-exam-status"))return;
     app.querySelector("#solved-exam-status").textContent="Không tải được thư viện đề.";
     showToast(error.message||"Không tải được thư viện đề.");
   }
+}
+
+function bindLegacyExamCards(list){
+  list.querySelectorAll("[data-solved-file]").forEach(button=>{
+    button.addEventListener("click",()=>loadSolvedExam(button.dataset.solvedFile));
+  });
 }
 
 function answerLetters(answer){
@@ -515,6 +688,7 @@ function renderPeSolvedExam(exam){
 
 function renderSolvedExam(exam){
   const detail=app.querySelector("#solved-exam-detail");
+  detail.classList.remove("study-exam-detail");
   const type=exam.exam_type||(exam.questions.some(question=>question.type==="essay")?"PE":"FE");
   const body=type==="PE"?renderPeSolvedExam(exam):renderFeSolvedExam(exam);
   detail.innerHTML=`${solvedExamHeader(exam,type)}${body||'<p class="empty">Không có câu hỏi nào được trích xuất.</p>'}`;
@@ -542,6 +716,184 @@ async function loadSolvedExam(file){
   }
 }
 
+function markdownHtml(markdown){
+  if(!window.marked||!window.DOMPurify)throw new Error("Không tải được thư viện Markdown.");
+  return window.DOMPurify.sanitize(window.marked.parse(String(markdown||"")));
+}
+
+function studyQuestionKey(exam,question){
+  return `${exam.examId}:q${question.number}`;
+}
+
+function updateStudyProgress(exam){
+  const progress=studyProgress();
+  const prefix=`${exam.examId}:q`;
+  const viewed=progress.viewedQuestions.filter(key=>key.startsWith(prefix)).length;
+  const count=exam.questions.length;
+  const counter=app.querySelector("#study-view-progress");
+  if(counter)counter.textContent=`Đã xem ${Math.min(viewed,count)} / ${count} câu`;
+  const bar=app.querySelector("#study-progress-bar");
+  if(bar)bar.style.width=`${count?Math.min(viewed,count)/count*100:0}%`;
+  const footerText=document.querySelector("#study-footer-progress-text");
+  const footerBar=document.querySelector("#study-footer-progress-bar");
+  if(footerText)footerText.textContent=`Đã xem ${Math.min(viewed,count)} / ${count} câu · ${count?Math.round(Math.min(viewed,count)/count*100):0}%`;
+  if(footerBar)footerBar.style.width=`${count?Math.min(viewed,count)/count*100:0}%`;
+  app.querySelectorAll("[data-study-question]").forEach((section,index)=>{
+    const question=exam.questions[index];
+    if(!question)return;
+    const key=studyQuestionKey(exam,question);
+    section.classList.toggle("viewed",progress.viewedQuestions.includes(key));
+    const button=section.querySelector("[data-mark-study-hard]");
+    if(button){
+      const hard=progress.hardQuestions.includes(key);
+      button.classList.toggle("on",hard);
+      button.setAttribute("aria-pressed",String(hard));
+      button.textContent=hard?"Đã đánh dấu khó":"Đánh dấu khó";
+    }
+  });
+}
+
+function markStudyQuestionViewed(index){
+  if(!currentStudyExam)return;
+  const question=currentStudyExam.questions[index];
+  if(!question)return;
+  const progress=studyProgress();
+  const key=studyQuestionKey(currentStudyExam,question);
+  if(!progress.viewedQuestions.includes(key)){
+    progress.viewedQuestions.push(key);
+    storage.set(STUDY_PROGRESS_KEY,progress);
+  }
+  updateStudyProgress(currentStudyExam);
+}
+
+function sourceImageMarkup(exam,filenames){
+  const allowed=new Set(Array.isArray(exam.sourceFiles)?exam.sourceFiles.map(String):[]);
+  const safeFiles=[...new Set(filenames.map(filename=>String(filename).split(/[\\/]/).pop()))].filter(name=>
+    allowed.has(name)&&/\.(png|jpe?g|webp)$/i.test(name)
+  );
+  if(!safeFiles.length)return "";
+  return `<div class="source-image-grid">${safeFiles.map(filename=>`<a href="/exam-sources/${encodeURIComponent(exam.examId)}/${encodeURIComponent(filename)}" target="_blank" rel="noreferrer"><img loading="lazy" src="/exam-sources/${encodeURIComponent(exam.examId)}/${encodeURIComponent(filename)}" alt="Ảnh đề ${escapeHtml(exam.examTitle)}: ${escapeHtml(filename)}"><span>${escapeHtml(filename)}</span></a>`).join("")}</div>`;
+}
+
+function renderStudyExam(exam){
+  const detail=app.querySelector("#solved-exam-detail");
+  currentStudyExam=exam;
+  activeStudyIndex=0;
+  const entry=customExamEntries.find(item=>item.examId===exam.examId);
+  const totalPoints=Number.isFinite(entry?.totalPoints)?entry.totalPoints:
+    (exam.questions.every(question=>Number.isFinite(question.points))?exam.questions.reduce((sum,question)=>sum+question.points,0):null);
+  const savedAt=entry?.solvedAt||exam.scrapedAt;
+  const sources=Array.isArray(exam.sourceFiles)?exam.sourceFiles.filter(name=>/\.(png|jpe?g|webp)$/i.test(String(name))):[];
+  const sourceImages=sources.length?`<details class="study-section source-images"><summary>Ảnh gốc của đề (${sources.length})</summary>${sourceImageMarkup(exam,sources)}</details>`:"";
+  const statusWarning=entry?.statusReason?`<p class="parse-warning">${escapeHtml(entry.statusReason)}</p>`:"";
+  const questions=exam.questions.map((question,index)=>{
+    const number=Number.isInteger(question.number)?question.number:index+1;
+    const answerSource=question.answerSource==="from_exam"?"Có trong đề/đáp án nguồn":question.answerSource==="skipped"?"Đã bỏ qua":"Đáp án do AI đề xuất";
+    const points=Number.isFinite(question.points)?`${question.points} điểm`:"Chưa nêu điểm";
+    const questionImages=Array.isArray(question.images)?sourceImageMarkup(exam,question.images):"";
+    const diagram=typeof question.diagram==="string"&&question.diagram.trim()?`<details class="study-section"><summary>Sơ đồ Mermaid</summary><pre class="mermaid">${escapeHtml(question.diagram)}</pre></details>`:"";
+    return `<section class="study-question" data-study-question="${index}" id="study-question-${index}">
+      <header class="study-question-header"><div><span class="badge">Câu ${number}</span><span class="badge subtle">${escapeHtml(points)}</span><span class="badge subtle">${escapeHtml(question.type||"")}</span></div><button class="btn btn-outline" type="button" data-mark-study-hard>Đánh dấu khó</button></header>
+      <h3>${escapeHtml(question.content||"")}</h3>
+      ${questionImages}
+      ${question.explanation?`<details class="study-section" open><summary>Ghi chú</summary>${markdownHtml(question.explanation)}</details>`:""}
+      <div class="study-answer hidden" data-study-answer>${markdownHtml(question.answer||"")}</div>
+      ${diagram}
+      <p class="answer-source"><small>${escapeHtml(answerSource)}</small></p>
+      ${question.notes?`<p class="exam-note">${escapeHtml(question.notes)}</p>`:""}
+      <button class="btn btn-outline" type="button" data-toggle-study-answer aria-expanded="false">Hiện đáp án</button>
+    </section>`;
+  }).join("");
+  detail.classList.add("study-exam-detail","study-split-view");
+  detail.innerHTML=`<div class="split-panel source-panel" data-mobile-panel="source">
+      <header class="panel-header"><div><span class="eyebrow">Đề gốc</span><h2>${escapeHtml(exam.examTitle)}</h2></div><button class="btn btn-outline" type="button" id="source-fullscreen">Xem full ảnh</button></header>
+      ${statusWarning}<div class="source-score-list">${exam.questions.map((question,index)=>`<div><span>Câu ${index+1}</span><b>${Number.isFinite(question.points)?`${question.points}đ`:"?"}</b></div>`).join("")}</div>
+      ${sourceImages}<div class="source-original-content">${exam.questions.map((question,index)=>`<article><h3>Câu ${index+1} (${Number.isFinite(question.points)?`${question.points} điểm`:"chưa nêu điểm"})</h3><p>${escapeHtml(question.content||"")}</p></article>`).join("")}</div>
+    </div>
+    <div class="split-resizer" id="split-resizer" role="separator" aria-orientation="vertical" tabindex="0"></div>
+    <div class="split-panel answer-panel" data-mobile-panel="answer">
+      <header class="panel-header"><div><span class="eyebrow">${escapeHtml(examSourceLabel(exam.sourceType))} · ${exam.questions.length} câu · ${Number.isFinite(totalPoints)?`${totalPoints} điểm`:"chưa nêu tổng điểm"}</span><h2>Giải chi tiết</h2></div><div class="study-panel-actions"><button class="btn btn-outline" type="button" id="study-previous" disabled>Câu trước</button><button class="btn btn-outline" type="button" id="study-next" ${exam.questions.length<2?"disabled":""}>Câu tiếp</button><button class="btn btn-outline" type="button" id="toggle-all-study-answers">Hiện tất cả đáp án</button><button class="btn btn-outline" type="button" id="reset-study-progress">Reset tiến độ</button></div></header>
+      <div class="study-progress"><div class="study-progress-label"><span id="study-view-progress"></span></div><div class="study-progress-track"><span id="study-progress-bar"></span></div></div>
+      <div class="study-question-list">${questions||'<p class="empty">Không có câu hỏi nào.</p>'}</div>
+    </div>`;
+  detail.classList.remove("hidden");
+  updateStudyProgress(exam);
+  detail.querySelectorAll("[data-study-question]").forEach(section=>{
+    section.addEventListener("mouseenter",()=>markStudyQuestionViewed(Number(section.dataset.studyQuestion)),{once:true});
+  });
+  if("IntersectionObserver" in window){
+    const observer=new IntersectionObserver(items=>{
+      items.forEach(item=>{if(item.isIntersecting)markStudyQuestionViewed(Number(item.target.dataset.studyQuestion));});
+    },{threshold:0.25});
+    detail.querySelectorAll("[data-study-question]").forEach(section=>observer.observe(section));
+  }
+  renderMermaidDiagrams(detail);
+  setupStudySplitInteractions(detail,exam);
+}
+
+function setupStudySplitInteractions(detail,exam){
+  const resizer=detail.querySelector("#split-resizer");
+  if(resizer){
+    let dragging=false;
+    resizer.addEventListener("pointerdown",event=>{
+      dragging=true;
+      resizer.setPointerCapture(event.pointerId);
+    });
+    resizer.addEventListener("pointermove",event=>{
+      if(!dragging)return;
+      const rect=detail.getBoundingContentRect?.()||detail.getBoundingClientRect();
+      const leftPct=Math.max(28,Math.min(62,(event.clientX-rect.left)/rect.width*100));
+      detail.style.gridTemplateColumns=`${leftPct}% 8px minmax(0,1fr)`;
+    });
+    resizer.addEventListener("pointerup",()=>{dragging=false});
+  }
+  const fullscreen=detail.querySelector("#source-fullscreen");
+  fullscreen?.addEventListener("click",()=>{
+    const image=detail.querySelector(".source-image-grid img");
+    if(image)window.open(image.src,"_blank","noopener,noreferrer");
+  });
+  document.querySelectorAll("[data-mobile-tab]").forEach(button=>{
+    button.onclick=()=>{
+      document.querySelectorAll("[data-mobile-tab]").forEach(tab=>tab.classList.toggle("active",tab===button));
+      detail.dataset.mobileView=button.dataset.mobileTab;
+    };
+  });
+  const prev=document.querySelector("#study-footer-prev");
+  const next=document.querySelector("#study-footer-next");
+  if(prev&&next){
+    prev.disabled=true;
+    next.disabled=exam.questions.length<2;
+  }
+  const catalogIndex=customExamEntries.findIndex(entry=>entry.examId===exam.examId);
+  const footerPrev=document.querySelector("#study-footer-prev");
+  const footerNext=document.querySelector("#study-footer-next");
+  if(footerPrev)footerPrev.disabled=catalogIndex<=0;
+  if(footerNext)footerNext.disabled=catalogIndex<0||catalogIndex>=customExamEntries.length-1;
+}
+
+async function loadStudyExam(examId){
+  const entry=customExamEntries.find(item=>item.examId===examId);
+  if(!entry)return;
+  const requestId=++solvedRequestId;
+  const detail=app.querySelector("#solved-exam-detail");
+  detail.classList.remove("hidden");
+  detail.classList.remove("study-exam-detail");
+  detail.innerHTML="<p>Đang tải đề...</p>";
+  try{
+    const response=await fetch(`/${entry.path}`);
+    if(!response.ok)throw new Error(`Không tải được đề (${response.status}).`);
+    const exam=await response.json();
+    if(exam.examId!==entry.examId||!Array.isArray(exam.questions)||exam.questions.some(question=>!question||typeof question!=="object")){
+      throw new Error("Dữ liệu đề không hợp lệ.");
+    }
+    if(location.hash==="#solved"&&requestId===solvedRequestId)renderStudyExam(exam);
+  }catch(error){
+    if(location.hash!=="#solved"||requestId!==solvedRequestId)return;
+    detail.innerHTML="<p>Không tải được đề này.</p>";
+    showToast(error.message||"Không tải được đề này.");
+  }
+}
+
 function showToast(message){
   const toast=document.querySelector("#toast");
   toast.textContent=message;
@@ -556,30 +908,33 @@ function ensureMermaid(){
   if(mermaidLoadingPromise)return mermaidLoadingPromise;
   mermaidLoadingPromise=new Promise((resolve,reject)=>{
     const script=document.createElement("script");
-    script.src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js";
+    script.src="/vendor/mermaid.min.js";
     script.onload=()=>{
       window.mermaid.initialize({startOnLoad:false,securityLevel:"strict",theme:"neutral"});
       resolve(window.mermaid);
     };
-    script.onerror=()=>reject(new Error("Không tải được Mermaid."));
+    script.onerror=()=>reject(new Error("Không tải được thư viện sơ đồ Mermaid."));
     document.head.appendChild(script);
   }).catch(error=>{mermaidLoadingPromise=null;throw error;});
   return mermaidLoadingPromise;
 }
 
+let mermaidErrorShown=false;
 async function renderMermaidDiagrams(scope=app){
   const nodes=[...scope.querySelectorAll(".mermaid")].filter(node=>!node.dataset.processed&&node.offsetParent!==null);
   if(!nodes.length)return;
   try{
     const mermaid=await ensureMermaid();
     await mermaid.run({nodes});
-  }catch{}
+  }catch{
+    if(!mermaidErrorShown){mermaidErrorShown=true;showToast("Không tải được thư viện sơ đồ. Nội dung Mermaid vẫn hiển thị dạng văn bản.");}
+  }
 }
 
 function updateAnswerOverlay(){
   const overlay=document.querySelector("#answer-overlay");
   const content=document.querySelector("#answer-overlay-content");
-  content.innerHTML=(visionAnswers||[]).map((answer,index)=>`<div class="text-2xl font-bold text-green-400">Câu ${index+1}: ${escapeHtml(answer)}</div>`).join("");
+  content.innerHTML=(visionAnswers||[]).map((answer,index)=>`<div class="answer-overlay-line">Câu ${index+1}: ${escapeHtml(answer)}</div>`).join("");
   overlay.classList.toggle("hidden",!overlayEnabled||!visionAnswers?.length);
 }
 
@@ -697,9 +1052,31 @@ document.querySelector("#overlay-close").addEventListener("click",()=>{
   updateAnswerOverlay();
 });
 
+document.querySelector("#header-reset-progress").addEventListener("click",resetStudyProgress);
+document.querySelector("#global-exam-search").addEventListener("input",event=>{
+  const term=event.target.value.trim().toLocaleLowerCase();
+  if(location.hash!=="#solved"){
+    location.hash="#solved";
+  }
+  setTimeout(()=>{
+    const search=app.querySelector("#solved-exam-search");
+    if(search){search.value=term;search.dispatchEvent(new Event("input"));}
+  },50);
+});
+document.querySelector("#sidebar-mobile-toggle").addEventListener("click",event=>{
+  const sidebar=document.querySelector("#study-sidebar");
+  if(!sidebar)return;
+  const open=sidebar.classList.toggle("open");
+  event.currentTarget.setAttribute("aria-expanded",String(open));
+});
+
 function bindRoute(){
+  if(location.hash===""||location.hash==="#home"){
+    loadHomeExamCatalog();
+  }
   if(location.hash==="#materials"){
     app.querySelectorAll("[data-topic]").forEach(b=>b.addEventListener("click",()=>{sessionStorage.setItem("material-topic",b.dataset.topic);render()}));
+    app.querySelector("[data-practice-topic]")?.addEventListener("click",event=>{questionFilters={topic:event.currentTarget.dataset.practiceTopic,difficulty:"",verification:"",search:""};quizSet=null;quizIndex=0;});
     app.querySelector("#material-search")?.addEventListener("input",e=>{
       const term=e.target.value.toLowerCase();app.querySelectorAll("[data-topic]").forEach(b=>b.hidden=!b.textContent.toLowerCase().includes(term));
     });
@@ -713,11 +1090,12 @@ function bindRoute(){
     app.querySelector("#prev-question")?.addEventListener("click",()=>{quizIndex=Math.max(0,quizIndex-1);render()});
     app.querySelector("#next-question")?.addEventListener("click",()=>{quizIndex=(quizIndex+1)%quizSet.length;render()});
     app.querySelectorAll("[data-q-index]").forEach(b=>b.addEventListener("click",()=>{quizIndex=Number(b.dataset.qIndex);render()}));
+    app.querySelector("#clear-filters")?.addEventListener("click",()=>{questionFilters={topic:"",difficulty:"",verification:"",search:""};quizSet=null;quizIndex=0;render()});
     app.querySelector("#bookmark")?.addEventListener("click",()=>{toggleBookmark(quizSet[quizIndex].id);render()});
     app.querySelector("#topic-filter")?.addEventListener("change",e=>applyFilters());
     app.querySelector("#difficulty-filter")?.addEventListener("change",e=>applyFilters());
     app.querySelector("#verification-filter")?.addEventListener("change",e=>applyFilters());
-    app.querySelector("#question-search")?.addEventListener("input",()=>applyFilters());
+    app.querySelector("#question-search")?.addEventListener("input",()=>applyFilters({focusSearch:true}));
     app.querySelector("#random-question")?.addEventListener("click",()=>{quizSet=[...quizSet].sort(()=>Math.random()-0.5);quizIndex=0;render()});
   }
   if(location.hash==="#exam"){
@@ -746,10 +1124,78 @@ function bindRoute(){
     app.querySelector("#vision-solve")?.addEventListener("click",solveCurrentImage);
     loadVisionImages();
   }
-  if(location.hash==="#solved")loadSolvedExams();
+  if(location.hash==="#solved"){
+    loadSolvedExams();
+  }
 }
 
 app.addEventListener("click",event=>{
+  const studyCard=event.target.closest("[data-study-exam]");
+  if(studyCard){
+    const examId=studyCard.dataset.studyExam;
+    if(location.hash!=="#solved"){
+      pendingStudyExamId=examId;
+      location.hash="#solved";
+    }else loadStudyExam(examId);
+    return;
+  }
+  const answerButton=event.target.closest("[data-toggle-study-answer]");
+  if(answerButton){
+    const answer=answerButton.closest("[data-study-question]").querySelector("[data-study-answer]");
+    const hidden=answer.classList.toggle("hidden");
+    answerButton.textContent=hidden?"Hiện đáp án":"Ẩn đáp án";
+    answerButton.setAttribute("aria-expanded",String(!hidden));
+    const allVisible=[...app.querySelectorAll("[data-study-answer]")].every(item=>!item.classList.contains("hidden"));
+    app.querySelector("#toggle-all-study-answers").textContent=allVisible?"Ẩn tất cả đáp án":"Hiện tất cả đáp án";
+    return;
+  }
+  if(event.target.closest("#toggle-all-study-answers")){
+    const answers=[...app.querySelectorAll("[data-study-answer]")];
+    const show=answers.some(answer=>answer.classList.contains("hidden"));
+    answers.forEach(answer=>answer.classList.toggle("hidden",!show));
+    app.querySelectorAll("[data-toggle-study-answer]").forEach(button=>{
+      button.textContent=show?"Ẩn đáp án":"Hiện đáp án";
+      button.setAttribute("aria-expanded",String(show));
+    });
+    event.target.closest("#toggle-all-study-answers").textContent=show?"Ẩn tất cả đáp án":"Hiện tất cả đáp án";
+    return;
+  }
+  const hardButton=event.target.closest("[data-mark-study-hard]");
+  if(hardButton&&currentStudyExam){
+    const index=Number(hardButton.closest("[data-study-question]").dataset.studyQuestion);
+    const question=currentStudyExam.questions[index];
+    const progress=studyProgress();
+    const key=studyQuestionKey(currentStudyExam,question);
+    progress.hardQuestions=progress.hardQuestions.includes(key)
+      ? progress.hardQuestions.filter(item=>item!==key)
+      : [...progress.hardQuestions,key];
+    storage.set(STUDY_PROGRESS_KEY,progress);
+    updateStudyProgress(currentStudyExam);
+    return;
+  }
+  if(event.target.closest("#study-previous")||event.target.closest("#study-next")){
+    const delta=event.target.closest("#study-next")?1:-1;
+    activeStudyIndex=Math.max(0,Math.min(currentStudyExam.questions.length-1,activeStudyIndex+delta));
+    const section=app.querySelector(`#study-question-${activeStudyIndex}`);
+    section?.scrollIntoView({behavior:"smooth",block:"start"});
+    markStudyQuestionViewed(activeStudyIndex);
+    app.querySelector("#study-previous").disabled=activeStudyIndex===0;
+    app.querySelector("#study-next").disabled=activeStudyIndex===currentStudyExam.questions.length-1;
+    return;
+  }
+  if(event.target.closest("#study-footer-prev")||event.target.closest("#study-footer-next")){
+    if(!currentStudyExam)return;
+    const catalog=customExamEntries;
+    const index=catalog.findIndex(entry=>entry.examId===currentStudyExam.examId);
+    const delta=event.target.closest("#study-footer-next")?1:-1;
+    const target=catalog[index+delta];
+    if(target)loadStudyExam(target.examId);
+    return;
+  }
+  if(event.target.closest("#reset-study-progress")){
+    resetStudyProgress();
+    return;
+  }
   if(!event.target.closest("[data-toggle-explanation]"))return;
   const visible=!explanationsVisible();
   storage.set("swe-explanations-visible",visible);
@@ -759,16 +1205,34 @@ app.addEventListener("click",event=>{
   });
 });
 
+function resetStudyProgress(){
+  if(!confirm("Reset tiến độ xem và các câu đã đánh dấu khó?"))return;
+  localStorage.removeItem(STUDY_PROGRESS_KEY);
+  if(currentStudyExam)updateStudyProgress(currentStudyExam);
+  showToast("Đã reset tiến độ ôn tập.");
+}
+
 app.addEventListener("toggle",event=>{
   if(event.target instanceof HTMLDetailsElement&&event.target.open){
     renderMermaidDiagrams(event.target);
   }
 },true);
 
-function applyFilters(){
-  const topic=app.querySelector("#topic-filter")?.value||"",difficulty=app.querySelector("#difficulty-filter")?.value||"",verification=app.querySelector("#verification-filter")?.value||"",term=(app.querySelector("#question-search")?.value||"").toLowerCase();
-  quizSet=questions.filter(q=>(!topic||q.topic===topic)&&(!difficulty||q.difficulty===difficulty)&&(!verification||q.verificationStatus===verification)&&(!term||q.question.toLowerCase().includes(term)||q.topic.toLowerCase().includes(term)));
-  quizIndex=0;render();
+function readQuestionFilters(){
+  questionFilters.topic=app.querySelector("#topic-filter")?.value||"";
+  questionFilters.difficulty=app.querySelector("#difficulty-filter")?.value||"";
+  questionFilters.verification=app.querySelector("#verification-filter")?.value||"";
+  questionFilters.search=app.querySelector("#question-search")?.value||"";
+}
+function applyFilters({focusSearch=false}={}){
+  readQuestionFilters();
+  quizSet=filterQuestions();
+  quizIndex=0;
+  render();
+  if(focusSearch){
+    const search=app.querySelector("#question-search");
+    if(search){search.focus();const end=search.value.length;search.setSelectionRange(end,end);}
+  }
 }
 
 function render(){
@@ -797,5 +1261,5 @@ function examResult(){
   return `<section class="container"><div class="section-heading"><div><div class="eyebrow">Hoàn thành bài thi</div><h2>Kết quả của bạn</h2></div></div><div class="result-grid"><div class="card"><span class="metric">${r.percentage}%</span><p>Tỷ lệ đúng</p></div><div class="card"><span class="metric">${r.score}</span><p>Đúng</p></div><div class="card"><span class="metric">${r.total-r.score}</span><p>Sai</p></div><div class="card"><span class="metric">${r.total}</span><p>Số câu</p></div></div><div class="card" style="margin-top:18px"><h3>Kết quả theo chủ đề</h3>${Object.entries(r.byTopic).map(([t,v])=>`<p><b>${escapeHtml(t)}:</b> ${v.correct}/${v.total} (${Math.round(v.correct/v.total*100)}%)</p>`).join("")}</div><div class="quiz-actions"><button class="btn btn-outline" id="exam-retake">Thi lại</button><a class="btn btn-primary" href="#review">Ôn lại phần yếu</a></div></section>`;
 }
 
-window.addEventListener("hashchange",()=>{if(location.hash!=="#exam"&&!exam?.finished){};quizSet=null;quizIndex=0;render()});
+window.addEventListener("hashchange",()=>{quizSet=null;quizIndex=0;render()});
 render();

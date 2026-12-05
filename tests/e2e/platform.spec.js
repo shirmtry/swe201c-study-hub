@@ -185,3 +185,93 @@ test("solved exam library lists FE and PE sets and keeps PE sections collapsed",
   await page.getByRole("button", { name: "Hiện giải thích" }).click();
   await expect(explanation).toBeVisible();
 });
+
+test("study exam catalog searches, renders answers, and persists study progress and theme", async ({ page }) => {
+  const consoleErrors = [];
+  page.on("console", message => {
+    if (message.type() === "error") consoleErrors.push(message.text());
+  });
+  await page.goto("/");
+  await expect(page.locator("#home-exam-list [data-study-exam]")).toHaveCount(12);
+  await page.locator("#home-exam-search").fill("Final Fall 2021");
+  await expect(page.locator("#home-exam-list [data-study-exam]")).toHaveCount(1);
+  await page.getByRole("button", { name: /Final Fall 2021/ }).click();
+  await expect(page.locator(".study-question").first()).toBeVisible();
+  const question = page.locator(".study-question").first();
+  const answer = question.locator("[data-study-answer]");
+  await page.locator("#toggle-all-study-answers").click();
+  await expect(page.locator("[data-study-answer]").first()).toBeVisible();
+  await page.locator("#toggle-all-study-answers").click();
+  await expect(page.locator("[data-study-answer]").first()).toBeHidden();
+  await expect(answer).toBeHidden();
+  await question.getByRole("button", { name: "Hiện đáp án" }).click();
+  await expect(answer).toBeVisible();
+  await page.locator("#study-next").click();
+  await expect(page.locator("#study-previous")).toBeEnabled();
+  await page.locator("#study-previous").click();
+  await question.hover();
+  await expect(page.locator("#study-view-progress")).toContainText("/ 6");
+  await question.getByRole("button", { name: "Đánh dấu khó" }).click();
+  await expect(question.getByRole("button", { name: "Đã đánh dấu khó" })).toBeVisible();
+  await expect.poll(() => page.evaluate(() => JSON.parse(localStorage.getItem("swe201c-progress"))))
+    .toMatchObject({ viewedQuestions: expect.arrayContaining(["final-fall-2021:q1"]), hardQuestions: ["final-fall-2021:q1"] });
+
+  await page.locator("#theme-toggle").click();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  await page.reload();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  await page.locator('[data-study-exam="final-fall-2021"]').click();
+  await expect.poll(() => page.evaluate(() => JSON.parse(localStorage.getItem("swe201c-progress"))))
+    .toMatchObject({ viewedQuestions: expect.arrayContaining(["final-fall-2021:q1"]) });
+  page.once("dialog", dialog => dialog.accept());
+  await page.locator("#reset-study-progress").click();
+  await expect.poll(() => page.evaluate(() => localStorage.getItem("swe201c-progress"))).toBeNull();
+  await expect(page.locator("#study-view-progress")).toContainText("0 / 6");
+  expect(consoleErrors).toEqual([]);
+});
+
+test("exam source images are available in the web build", async ({ page }) => {
+  await page.goto("/#solved");
+  await page.getByRole("button", { name: /FE SU22/ }).click();
+  const sourceImages = page.locator(".source-images");
+  await sourceImages.locator("summary").click();
+  const image = sourceImages.locator("img").first();
+  await expect(image).toBeVisible();
+  await expect.poll(() => image.evaluate(element => element.naturalWidth)).toBeGreaterThan(0);
+});
+
+test("core study pages need no external network and render Mermaid locally", async ({ page }) => {
+  const externalRequests = [];
+  await page.route("**/*", route => {
+    const url = route.request().url();
+    if (url.startsWith("http://127.0.0.1:3000")) return route.continue();
+    externalRequests.push(url);
+    return route.abort();
+  });
+
+  await page.goto("/#solved");
+  await expect(page.getByRole("heading", { name: "Thư viện đề thi" })).toBeVisible();
+  await page.locator('[data-solved-file="solved-exams/pe-babysitter.json"]').click();
+  await expect(page.locator(".pe-question").first()).toBeVisible();
+  const mermaidSection = page.locator(".pe-question details", { has: page.locator(".mermaid") }).first();
+  await mermaidSection.locator("summary").click();
+  await expect(page.locator(".mermaid svg").first()).toBeVisible();
+  expect(externalRequests).toEqual([]);
+});
+
+test("question search and filters keep their state and can be cleared", async ({ page }) => {
+  await page.goto("/#questions");
+  await page.locator("#question-search").pressSequentially("agile", { delay: 40 });
+  await expect(page.locator("#question-search")).toHaveValue("agile");
+  await expect(page.locator("#question-search")).toBeFocused();
+
+  await page.selectOption("#topic-filter", "Testing");
+  await expect(page.locator("#topic-filter")).toHaveValue("Testing");
+  await expect(page.locator("#question-search")).toHaveValue("agile");
+  await expect(page.locator(".empty h3")).toHaveText("Không có câu hỏi phù hợp");
+
+  await page.getByRole("button", { name: "Xóa bộ lọc" }).click();
+  await expect(page.locator("#question-search")).toHaveValue("");
+  await expect(page.locator("#topic-filter")).toHaveValue("");
+  await expect(page.locator(".question-meta span").last()).toHaveText("1 / 284");
+});

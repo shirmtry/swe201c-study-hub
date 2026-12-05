@@ -5,12 +5,13 @@ A responsive, local-first study and examination platform based on the public [SW
 ## Features
 - Interactive single-answer and multiple-answer question bank
 - Immediate explanations and source references
-- Topic and difficulty filtering plus search
+- Topic and difficulty filtering plus search, with persistent filter state
 - Bookmarks and incorrect-answer review
 - Configurable timed exams with randomized questions
 - Automatic scoring and performance by topic
 - LocalStorage progress persistence
 - Responsive desktop and mobile interface
+- Fully offline UI assets vendored under `vendor/` (no CDN for core)
 - Automated question validation
 - Vietnamese UI with FE and PE solved-exam library
 - PE study mode with collapsed solution steps, final answers, and Mermaid diagrams
@@ -24,6 +25,7 @@ A responsive, local-first study and examination platform based on the public [SW
 - Node.js local server and static build scripts
 - Node.js test runner
 - Vercel static deployment
+- Local Mermaid and ViewerJS assets for offline use
 
 ## Local development — Windows PowerShell
 ```powershell
@@ -64,6 +66,15 @@ npm run test:e2e
 
 The production files are written to `dist/`.
 
+To preview the production build locally after building:
+
+```powershell
+npm run build:web
+npm run preview
+```
+
+Open http://127.0.0.1:4173.
+
 ## Environment
 The local study features work without credentials. The optional desktop AI
 Vision page uses `CODEX_GATEWAY_API_KEY`; the web production build does not use
@@ -79,8 +90,8 @@ npx vercel --prod --yes
 ```
 
 ## Content status
-The question bank contains 284 records: 255 verified source-derived questions
-and 29 uncertain items excluded from automatic scoring. The solved-exam library
+The question bank contains 284 records: 243 verified source-derived questions
+and 41 uncertain items excluded from automatic scoring. The solved-exam library
 contains 5 FE papers (222 questions) and 7 PE study sets (33 questions). Source
 papers with missing pages or fragmented OCR are stored as short sets with
 `parseWarning`; they are never padded.

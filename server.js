@@ -1,4 +1,3 @@
-import cors from "cors";
 import dotenv from "dotenv";
 import express from "express";
 import OpenAI from "openai";
@@ -118,7 +117,6 @@ export async function solveImage(imageUrl, imageBase64, request) {
 
 export function createApp() {
   const app = express();
-  app.use(cors());
   app.use(express.json({ limit: "15mb" }));
 
   app.get("/", (_request, response) => response.sendFile(path.join(root, "index.html")));
@@ -126,7 +124,37 @@ export function createApp() {
   app.get("/styles.css", (_request, response) => response.sendFile(path.join(root, "styles.css")));
   app.get("/app.js", (_request, response) => response.sendFile(path.join(root, "app.js")));
   app.use("/data", express.static(path.join(root, "data"), { dotfiles: "deny", index: false }));
+  app.use("/vendor", express.static(path.join(root, "vendor"), { dotfiles: "deny", index: false }));
   app.get("/api/health", (_request, response) => response.json({ status: "ok" }));
+
+  app.get("/exam-sources/:examId/:filename", async (request, response, next) => {
+    try {
+      const { examId, filename } = request.params;
+      if (!/^[a-zA-Z0-9._-]+$/.test(examId) || path.basename(filename) !== filename ||
+          !/\.(png|jpe?g|webp)$/i.test(filename)) {
+        return response.status(400).json({ error: "Đường dẫn ảnh đề không hợp lệ." });
+      }
+      const dataRoot = process.env.VERCEL ? path.join(root, "dist", "data") : path.join(root, "data");
+      const exam = JSON.parse(await readFile(path.join(dataRoot, "exams", `${examId}.json`), "utf8"));
+      if (exam.examId !== examId || !Array.isArray(exam.sourceFiles) || !exam.sourceFiles.includes(filename)) {
+        return response.sendStatus(404);
+      }
+      const imageRoot = process.env.VERCEL
+        ? path.join(root, "dist", "exam-sources", examId)
+        : path.resolve(root, String(exam.sourceDirectory || ""));
+      const relativeRoot = path.relative(root, imageRoot);
+      if (relativeRoot.startsWith("..") || path.isAbsolute(relativeRoot)) {
+        return response.status(400).json({ error: "Thư mục ảnh đề không hợp lệ." });
+      }
+      const imagePath = path.join(imageRoot, filename);
+      const imageInfo = await stat(imagePath);
+      if (!imageInfo.isFile()) return response.sendStatus(404);
+      return response.sendFile(imagePath);
+    } catch (error) {
+      if (error.code === "ENOENT") return response.sendStatus(404);
+      return next(error);
+    }
+  });
 
   app.get("/images/:filename", async (request, response, next) => {
     try {
