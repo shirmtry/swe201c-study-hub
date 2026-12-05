@@ -1,0 +1,113 @@
+{
+  "subject": "SWE201C",
+  "examId": "final-fall-retake-2021",
+  "examTitle": "Các dạng đề PE\\Final Fall Retake 2021",
+  "sourceType": "image",
+  "sourceFiles": [
+    "1.jpg",
+    "2.jpg",
+    "3.jpg",
+    "4.jpg",
+    "5.jpg"
+  ],
+  "scrapedAt": "2026-12-05T10:22:56.968+07:00",
+  "aiGenerated": true,
+  "questions": [
+    {
+      "id": "q1",
+      "number": 1,
+      "points": 2,
+      "content": "Your manager requires you to choose Agile Software Development to apply this project. (a) Identify the reason for choosing Agile and explain why it is appropriate. (b) Are there project constraints in the case study that need to be changed/managed since using Agile regarding planning, estimation, and tracking?",
+      "type": "essay",
+      "answer": "**Đáp án do AI đề xuất**\n\n### a) Vì sao áp dụng Agile\n- Stakeholders đang hoàn thiện yêu cầu chi tiết và dự kiến bàn giao sau 2 tuần; Agile cho phép refine requirements liên tục và xác nhận hiểu đúng bằng demo/review.\n- Dự án có bốn mảng nhưng phase đầu chỉ triển khai **Accounting and Finance management**; Agile giúp ưu tiên một increment có giá trị trong phạm vi hiện tại.\n- Mục tiêu chất lượng cao và tránh lỗi sau triển khai phù hợp với review, kiểm thử và phản hồi liên tục, thay vì chỉ kiểm thử ở cuối.\n- Nhóm nhỏ (4 developers, 2 testers) có thể làm theo sprint; tuy nhiên lần đầu áp dụng Agile và thiếu web/UX/performance/automation/CI experience nên cần hỗ trợ, không nên giả định quy trình đã thành thạo.\n\n### b) Ràng buộc cần quản lý khi lập kế hoạch, ước lượng, theo dõi\n- **Phạm vi:** giữ phase 1 trong Accounting and Finance; ưu tiên backlog gồm student accounts, employee salary/leave/tax, và import/export. Không để ba mảng còn lại lấn scope nếu chưa được phê duyệt.\n- **Thời gian/ngân sách:** vẫn phải giao đúng hạn và trong ngân sách; Agile không bỏ các giới hạn này. Giữ nhịp sprint/release, ưu tiên scope theo giá trị/rủi ro và trao đổi minh bạch nếu yêu cầu mới ảnh hưởng kế hoạch.\n- **Ước lượng:** chi tiết chưa bàn giao, nên dùng estimate sơ bộ trước; sau khi nhận requirements, chia epic thành stories nhỏ, ước lượng tương đối và cập nhật dự báo theo velocity thực tế, không cam kết cứng trên phạm vi chưa rõ.\n- **Theo dõi:** dùng backlog/board, daily sync, burn-down/burn-up và demo increment; theo dõi acceptance criteria, defects và chất lượng, không chỉ số lượng task hoàn tất. Vì nhóm ở nhiều tầng và stakeholders ở tòa nhà khác, cần lịch refinement/review và kênh hỏi đáp thường xuyên.\n- **Năng lực/chất lượng:** bổ sung mentoring hoặc training cho web, UX, performance testing, automated testing và CI. Definition of Done cần có kiểm thử phù hợp, bảo vệ dữ liệu lương/thuế, và kiểm tra tính đúng đắn của import/export Excel/CSV/XML.\n\nAgile thay cách lập kế hoạch/ước lượng/theo dõi để thích ứng với phản hồi; nó không làm mất hạn chế ngân sách, thời gian, năng lực nhóm hay yêu cầu chất lượng.",
+      "answerSource": "ai_suggested",
+      "explanation": "Agile phù hợp với yêu cầu đang hoàn thiện và triển khai theo từng phần, nhưng cần quản lý minh bạch các giới hạn về phase, ngân sách, thời gian, kỹ năng và chất lượng.",
+      "images": [
+        "Các dạng đề PE/Final Fall Retake 2021/1.jpg",
+        "Các dạng đề PE/Final Fall Retake 2021/2.jpg",
+        "Các dạng đề PE/Final Fall Retake 2021/3.jpg",
+        "Các dạng đề PE/Final Fall Retake 2021/4.jpg",
+        "Các dạng đề PE/Final Fall Retake 2021/5.jpg"
+      ],
+      "diagram": "",
+      "notes": "Giai đoạn đầu tập trung Accounting and Finance management."
+    },
+    {
+      "id": "q2",
+      "number": 2,
+      "points": 2,
+      "content": "List out 6 functional requirements and 2 non-functional requirements.",
+      "type": "essay",
+      "answer": "**Đáp án do AI đề xuất**\n\n### Functional requirements (FR)\n1. **Quản lý tài khoản sinh viên:** Admin quản lý học phí, teaching assistantship, scholarships, fines và các khoản phí khác.\n2. **Tra cứu tài khoản sinh viên:** Sinh viên xem tài khoản của mình và gửi báo cáo khi phát hiện chênh lệch.\n3. **Quản lý lương nhân viên:** Admin ghi nhận lương hàng tháng theo từng thành phần, các khoản khấu trừ thuế thu nhập và ngày đã thanh toán.\n4. **Tra cứu lương:** Nhân viên xem chi tiết lương và báo cáo khi có sai lệch.\n5. **Quản lý nghỉ phép:** Nhân viên gửi yêu cầu nghỉ và xem trạng thái (approved/rejected/cần bổ sung giấy tờ); hỗ trợ các loại nghỉ được nêu. Casual/Duty Leave do Head of Department duyệt; các loại khác do Registrar duyệt.\n6. **Quản lý thuế nhân viên:** Admin lưu khoản đầu tư và mức giảm trừ/ưu đãi thuế của từng nhân viên, duy trì khoản khấu trừ; nhân viên xem chi tiết và báo cáo sai lệch.\n\n### Non-functional requirements (NFR)\n1. **Interoperability / định dạng dữ liệu:** Hệ thống phải đọc và ghi Microsoft Excel, đồng thời hỗ trợ import/export định dạng CSV hoặc XML. Đây là yêu cầu được nêu trực tiếp trong case.\n2. **Reliability / chất lượng dịch vụ:** Hệ thống cần cung cấp dịch vụ chất lượng cao và tránh lỗi kỹ thuật/người dùng sau triển khai; đặc biệt dữ liệu tài chính và báo cáo cần nhất quán. Đây là NFR định tính suy ra từ mục tiêu chất lượng, cần được stakeholders cụ thể hóa thành tiêu chí kiểm thử.",
+      "answerSource": "ai_suggested",
+      "explanation": "Các FR bám vào Student Account, Employee Accounts, Leave và Income Tax Management. Excel/CSV/XML support là ràng buộc tích hợp được nêu trực tiếp; reliability được suy ra từ mục tiêu high-quality service.",
+      "images": [
+        "Các dạng đề PE/Final Fall Retake 2021/1.jpg",
+        "Các dạng đề PE/Final Fall Retake 2021/2.jpg",
+        "Các dạng đề PE/Final Fall Retake 2021/3.jpg",
+        "Các dạng đề PE/Final Fall Retake 2021/4.jpg",
+        "Các dạng đề PE/Final Fall Retake 2021/5.jpg"
+      ],
+      "diagram": "",
+      "notes": "Đề yêu cầu đúng 6 FR và 2 NFR."
+    },
+    {
+      "id": "q3",
+      "number": 3,
+      "points": 2,
+      "content": "Write 4 user stories for employee actor.",
+      "type": "short_answer",
+      "answer": "**Đáp án do AI đề xuất**\n\n1. *As an employee, I want to view my monthly salary breakdown and payment date, so that I can verify how my salary was calculated and paid.*\n2. *As an employee, I want to report a discrepancy in my salary account, so that the administration can investigate and correct it.*\n3. *As an employee, I want to submit a leave request with its leave type and supporting documents when required, so that it can be reviewed by the appropriate approver.*\n4. *As an employee, I want to view my investment records, tax reliefs, and income-tax deductions, and report discrepancies, so that I can verify my tax account.*",
+      "answerSource": "ai_suggested",
+      "explanation": "Bốn stories mô tả nhu cầu Employee về salary, discrepancy reporting, leave và tax account.",
+      "images": [
+        "Các dạng đề PE/Final Fall Retake 2021/1.jpg",
+        "Các dạng đề PE/Final Fall Retake 2021/2.jpg",
+        "Các dạng đề PE/Final Fall Retake 2021/3.jpg",
+        "Các dạng đề PE/Final Fall Retake 2021/4.jpg",
+        "Các dạng đề PE/Final Fall Retake 2021/5.jpg"
+      ],
+      "diagram": "",
+      "notes": "Stories dùng mẫu role, goal và benefit."
+    },
+    {
+      "id": "q4",
+      "number": 4,
+      "points": 2,
+      "content": "Draw a story map (at least 3 levels) for the Employee Accounts Management feature.",
+      "type": "design",
+      "answer": "**Đáp án do AI đề xuất** — Mức 1 = Activity, mức 2 = Task, mức 3 = User story.\n\n| Mức 1 — Activity | Mức 2 — Task | Mức 3 — User story |\n|---|---|---|\n| **1. Review employee salary** | Admin cập nhật lương tháng, thành phần lương, khấu trừ và ngày trả | *As an admin, I want to maintain each employee’s monthly salary breakdown and payment details, so that payroll records are current.* |\n| | Nhân viên xem chi tiết lương | *As an employee, I want to view my salary breakdown, so that I can verify my pay.* |\n| | Nhân viên báo cáo chênh lệch | *As an employee, I want to report a salary discrepancy, so that it can be investigated.* |\n| **2. Manage leave** | Nhân viên gửi yêu cầu, chọn loại nghỉ và đính kèm giấy tờ khi cần | *As an employee, I want to submit a leave request with required details, so that it can be reviewed.* |\n| | Người có thẩm quyền duyệt hoặc từ chối yêu cầu | *As a department head or Registrar, I want to review requests assigned to me, so that leave follows the stated approval rules.* |\n| | Nhân viên theo dõi trạng thái | *As an employee, I want to check whether my request is approved, rejected, or needs documents, so that I know what action to take.* |\n| **3. Review employee tax account** | Admin cập nhật đầu tư và mức giảm trừ/ưu đãi thuế | *As an admin, I want to maintain employee investment and tax-relief details, so that tax records reflect the employee’s information.* |\n| | Admin ghi nhận khấu trừ thuế; nhân viên xem chi tiết | *As an employee, I want to review my tax deductions and reliefs, so that I can understand my tax account.* |\n| | Nhân viên báo cáo sai lệch | *As an employee, I want to report a discrepancy in my tax account, so that it can be reviewed.*",
+      "answerSource": "ai_suggested",
+      "explanation": "Story map có ba mức: hoạt động chính, tác vụ trong hoạt động và user story cụ thể; bao gồm salary, leave và tax.",
+      "images": [
+        "Các dạng đề PE/Final Fall Retake 2021/1.jpg",
+        "Các dạng đề PE/Final Fall Retake 2021/2.jpg",
+        "Các dạng đề PE/Final Fall Retake 2021/3.jpg",
+        "Các dạng đề PE/Final Fall Retake 2021/4.jpg",
+        "Các dạng đề PE/Final Fall Retake 2021/5.jpg"
+      ],
+      "diagram": "flowchart TD\n  A[Employee Accounts Management] --> B[Review employee salary]\n  A --> C[Manage leave]\n  A --> D[Review employee tax account]\n  B --> B1[Admin maintains monthly salary details]\n  B --> B2[Employee reviews salary breakdown]\n  B --> B3[Employee reports discrepancy]\n  C --> C1[Employee submits leave request]\n  C --> C2[Approver reviews request]\n  C --> C3[Employee checks status]\n  D --> D1[Admin maintains investment and tax relief]\n  D --> D2[Employee reviews tax details]\n  D --> D3[Employee reports discrepancy]",
+      "notes": "Story map tập trung feature Employee Accounts Management."
+    },
+    {
+      "id": "q5",
+      "number": 5,
+      "points": 2,
+      "content": "Select two quality attributes likely to be important when deciding a website architecture for http://lms-undergrad.fpt.edu.vn/. Explain their importance and write a scenario for each.",
+      "type": "design",
+      "answer": "**Đáp án do AI đề xuất: Security và Usability.**\n\n**Giới hạn nguồn:** URL không được truy cập. Phân tích dựa trên loại website thể hiện trong đề là LMS undergraduate; không khẳng định chức năng hay kiến trúc thực tế của trang.\n\n### 1. Security\n**Tầm quan trọng:** LMS thường có tài khoản và nội dung học thuật cần giới hạn theo người dùng/role; phân quyền sai có thể làm lộ dữ liệu hoặc nội dung khóa học.\n\n**Scenario:**\n- **Source:** Sinh viên chưa đăng nhập hoặc đã đăng nhập nhưng không thuộc lớp.\n- **Stimulus:** Yêu cầu mở nội dung khóa học/hồ sơ học thuật không được cấp quyền.\n- **Environment:** Website đang hoạt động bình thường.\n- **Response:** Hệ thống xác thực danh tính và quyền truy cập, từ chối yêu cầu không hợp lệ, không trả dữ liệu được bảo vệ và ghi nhận sự kiện cần thiết.\n- **Response measure:** 0 truy cập trái phép thành công trong bộ kiểm thử quyền truy cập; không có dữ liệu bảo vệ bị lộ trong response.\n\n### 2. Usability\n**Tầm quan trọng:** Sinh viên cần tìm và sử dụng các chức năng học tập mà không bị nhầm lẫn; trải nghiệm khó hiểu có thể gây lỗi thao tác và tăng yêu cầu hỗ trợ.\n\n**Scenario:**\n- **Source:** Sinh viên lần đầu sử dụng một LMS.\n- **Stimulus:** Tìm một khóa học mình được ghi danh và mở nội dung/nhiệm vụ của khóa học.\n- **Environment:** Sử dụng website trong một phiên học bình thường.\n- **Response:** Giao diện đưa ra điều hướng và trạng thái rõ ràng để sinh viên hoàn thành tác vụ; lỗi được giải thích và có hướng xử lý.\n- **Response measure:** Đo tỷ lệ hoàn tất tác vụ và thời gian hoàn tất trong usability test; ngưỡng chấp nhận cần được xác nhận với stakeholders trước kiểm thử (đề không cung cấp con số).",
+      "answerSource": "ai_suggested",
+      "explanation": "Security và usability là các thuộc tính phù hợp với một LMS, nhưng scenario chỉ là đề xuất khái quát do URL không được truy cập.",
+      "images": [
+        "Các dạng đề PE/Final Fall Retake 2021/1.jpg",
+        "Các dạng đề PE/Final Fall Retake 2021/2.jpg",
+        "Các dạng đề PE/Final Fall Retake 2021/3.jpg",
+        "Các dạng đề PE/Final Fall Retake 2021/4.jpg",
+        "Các dạng đề PE/Final Fall Retake 2021/5.jpg"
+      ],
+      "diagram": "",
+      "notes": "Không truy cập website ngoài; không xác minh chi tiết thực tế của LMS."
+    }
+  ],
+  "sourceDirectory": "Các dạng đề PE/Final Fall Retake 2021"
+}

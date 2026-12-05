@@ -1,0 +1,118 @@
+{
+  "subject": "SWE201C",
+  "examId": "final-fall-2021",
+  "examTitle": "Các dạng đề PE\\Final Fall 2021",
+  "sourceType": "image",
+  "sourceFiles": [
+    "1.jpg",
+    "2.jpg",
+    "3.jpg"
+  ],
+  "scrapedAt": "2026-12-05T10:22:56.968+07:00",
+  "aiGenerated": true,
+  "questions": [
+    {
+      "id": "q1",
+      "number": 1,
+      "points": 2,
+      "content": "What software development methodology would you suggest for this situation and why? Explain by requirements characteristics (reliability, types and number of requirements, how often requirements can change, whether they can be defined early), development team (team size and understanding of user requirements), and user involvement.",
+      "type": "essay",
+      "answer": "**Đáp án do AI đề xuất: Incremental Development Model (mô hình phát triển tăng trưởng).**\n\n| Tiêu chí | Phân tích theo case | Đánh giá |\n|---|---|---|\n| Reliability | Trường ưu tiên dịch vụ chất lượng cao và tránh lỗi kỹ thuật/người dùng sau triển khai. Hệ thống có đăng ký học, điểm và báo cáo. | Cao; mỗi increment cần được kiểm thử và nghiệm thu trước khi đưa vào sử dụng. |\n| Loại và số lượng yêu cầu | Hệ thống tổng thể có 4 mảng; giai đoạn đầu chỉ làm Academic activities. NFR ban đầu cũng đã được nêu một phần. | Phạm vi tổng thể lớn, nhưng có thể cô lập phần Academic thành increment đầu tiên. |\n| Tần suất thay đổi | Stakeholders đang hoàn thiện yêu cầu chi tiết và sẽ bàn giao sau 2 tuần; nhiều chi tiết hiện chưa chốt. | Có khả năng thay đổi/làm rõ trong giai đoạn đầu; mô hình tăng trưởng giảm chi phí thay đổi so với đóng băng toàn bộ yêu cầu. |\n| Xác định yêu cầu sớm | Hiện chỉ có vision và một tập chức năng/NFR tối thiểu; yêu cầu chi tiết chưa sẵn có. | Chưa thể xác định đầy đủ ngay từ đầu; cần refine cùng stakeholders trước và trong các increment. |\n| Quy mô nhóm | 4 developers + 2 testers = 6 người, nhóm nhỏ-vừa. | Có thể phối hợp và kiểm soát từng phần; cần bổ sung hỗ trợ/đào tạo vì nhóm thiếu UX, performance testing, mobile và một số engineering practices. |\n| Mức tham gia người dùng | Business stakeholders sẽ giúp định nghĩa/refine requirements nhưng ở tòa nhà khác. | **Trung bình đến cao**: cần lịch review/demo đều đặn và kênh hỏi đáp rõ ràng để khoảng cách không làm chậm phản hồi. |\n\n**Kết luận:** Incremental phù hợp vì trường chỉ triển khai một trong bốn mảng ở phase đầu, yêu cầu chi tiết đang hoàn thiện, và chất lượng cần được kiểm chứng trước mỗi lần bàn giao. Cần ưu tiên kiểm thử chức năng, hiệu năng và usability ngay ở increment Academic, thay vì để đến cuối dự án.",
+      "answerSource": "ai_suggested",
+      "explanation": "Mô hình tăng trưởng cho phép triển khai riêng mảng Academic trước, kiểm chứng chất lượng theo từng phần, đồng thời thích ứng với yêu cầu chi tiết đang được hoàn thiện.",
+      "images": [
+        "Các dạng đề PE/Final Fall 2021/1.jpg",
+        "Các dạng đề PE/Final Fall 2021/2.jpg",
+        "Các dạng đề PE/Final Fall 2021/3.jpg"
+      ],
+      "diagram": "",
+      "notes": "Requirements chi tiết dự kiến được stakeholders bàn giao sau 2 tuần."
+    },
+    {
+      "id": "q2",
+      "number": 2,
+      "points": 2,
+      "content": "Despite the software development methodology you have chosen, your manager requires you to choose Agile Software Development to apply this project. (a) Identify the reason for choosing Agile and explain why appropriate. (b) Are there project constraints in the case study that need to be changed/managed since using Agile regarding planning, estimation, and tracking?",
+      "type": "essay",
+      "answer": "**Đáp án do AI đề xuất**\n\n### a) Lý do áp dụng Agile\n- Stakeholders mới đang viết yêu cầu chi tiết và dự kiến bàn giao sau 2 tuần; Agile cho phép refine backlog và nhận phản hồi thường xuyên thay vì giả định yêu cầu đã hoàn chỉnh.\n- Chỉ Academic activities được triển khai ở phase đầu trong khi hệ thống tổng thể có bốn mảng; Agile giúp ưu tiên một lát cắt có giá trị và demo được, rồi điều chỉnh theo kết quả.\n- Ưu tiên chất lượng và tránh vấn đề sau triển khai phù hợp với việc tích hợp kiểm thử, review và nghiệm thu liên tục trong mỗi sprint.\n- Nhóm nhỏ (4 developers, 2 testers) có thể phối hợp theo sprint, miễn là xử lý các khoảng trống kỹ năng và tăng cường giao tiếp với stakeholders.\n\n### b) Ràng buộc và cách quản lý với Agile\n- **Phạm vi phase 1:** giữ ranh giới “Academic activities” đã nêu; sắp xếp backlog theo giá trị/rủi ro, không ngầm mở rộng sang ba mảng còn lại.\n- **Thời gian và ngân sách:** nếu đây là giới hạn cố định, giữ sprint/release cadence và ưu tiên scope trong backlog; không hứa toàn bộ yêu cầu chưa rõ sẽ hoàn tất trong một mốc cố định. Theo dõi trade-off phạm vi minh bạch.\n- **Ước lượng:** stakeholders chưa bàn giao chi tiết trong 2 tuần, nên chỉ ước lượng sơ bộ ở mức lớn; sau refinement, chia user stories nhỏ, ước lượng tương đối và dùng velocity thực tế để dự báo. Tránh coi estimate là cam kết cứng.\n- **Theo dõi tiến độ:** dùng sprint backlog/board, daily sync, burn-down hoặc burn-up và demo increment; theo dõi cả acceptance criteria và chất lượng, không chỉ phần trăm hoàn thành.\n- **Giao tiếp và năng lực:** developers/testers làm ở các tầng khác nhau, stakeholders ở tòa nhà khác; cần lịch trao đổi, review và kênh phản hồi thường xuyên. Bổ sung hỗ trợ/đào tạo cho automated testing, CI, UX và performance testing; definition of done phải bao gồm kiểm thử phù hợp vì chất lượng là ưu tiên.\n\nAgile không xóa các giới hạn time/budget/team; nó thay cách lập kế hoạch, ước lượng và theo dõi để thích ứng với phản hồi và yêu cầu chưa hoàn chỉnh.",
+      "answerSource": "ai_suggested",
+      "explanation": "Agile fits evolving requirements and incremental value delivery, but fixed scope, timeline, budget, team capabilities, and quality expectations still need explicit management.",
+      "images": [
+        "Các dạng đề PE/Final Fall 2021/1.jpg",
+        "Các dạng đề PE/Final Fall 2021/2.jpg",
+        "Các dạng đề PE/Final Fall 2021/3.jpg"
+      ],
+      "diagram": "",
+      "notes": "Agile được manager yêu cầu áp dụng dù câu 1 chọn mô hình tăng trưởng."
+    },
+    {
+      "id": "q3",
+      "number": 3,
+      "points": 1,
+      "content": "List out 2 non-functional requirements.",
+      "type": "short_answer",
+      "answer": "**Đáp án do AI đề xuất**\n\n1. **Performance / Capacity:** Trong đợt course registration, hệ thống phải hỗ trợ 10.000 sinh viên đăng ký trong khoảng thời gian 2 ngày. Case không nêu thời gian phản hồi hay số người đồng thời, nên không tự đặt thêm ngưỡng đó.\n2. **Reliability:** Hệ thống phải cung cấp dịch vụ chất lượng cao và hạn chế lỗi kỹ thuật làm gián đoạn/ảnh hưởng đến nghiệp vụ sau khi triển khai. Đây là yêu cầu định tính rút ra từ mục tiêu chất lượng của case; cần được làm rõ thành tiêu chí kiểm thử/đo lường với stakeholders.",
+      "answerSource": "ai_suggested",
+      "explanation": "Performance có mục tiêu tải cụ thể trong case; reliability được suy ra từ yêu cầu high-quality service và tránh technical problems.",
+      "images": [
+        "Các dạng đề PE/Final Fall 2021/1.jpg",
+        "Các dạng đề PE/Final Fall 2021/2.jpg",
+        "Các dạng đề PE/Final Fall 2021/3.jpg"
+      ],
+      "diagram": "",
+      "notes": "Case không đưa SLA response-time hoặc availability cụ thể."
+    },
+    {
+      "id": "q4",
+      "number": 4,
+      "points": 1,
+      "content": "Write 2 user stories for student actor.",
+      "type": "short_answer",
+      "answer": "**Đáp án do AI đề xuất**\n\n1. *As a prospective student, I want to submit an online application, so that I can apply to Ronald University even if I do not yet have an account.*\n2. *As a registered student, I want to log in, select courses for one semester, and pay the course fees through a banking account, so that I can complete my course registration.*",
+      "answerSource": "ai_suggested",
+      "explanation": "Hai user stories bám vào hai chức năng Academic Program dành cho sinh viên: nộp application và đăng ký khóa học.",
+      "images": [
+        "Các dạng đề PE/Final Fall 2021/1.jpg",
+        "Các dạng đề PE/Final Fall 2021/2.jpg",
+        "Các dạng đề PE/Final Fall 2021/3.jpg"
+      ],
+      "diagram": "",
+      "notes": "Dùng cấu trúc role, goal và benefit."
+    },
+    {
+      "id": "q5",
+      "number": 5,
+      "points": 2,
+      "content": "Draw a story map (at least 3 levels) for the Academic program feature.",
+      "type": "design",
+      "answer": "**Đáp án do AI đề xuất** — Mức 1 = Activity, mức 2 = Task, mức 3 = User story.\n\n| Mức 1 — Activity | Mức 2 — Task | Mức 3 — User story |\n|---|---|---|\n| **1. Apply to university** | Ứng viên bên ngoài điền form trực tuyến | *As a prospective student, I want to submit an online application without an existing account, so that I can apply to the university.* |\n| **2. Register for courses** | Sinh viên đăng nhập tài khoản đã đăng ký | *As a student, I want to log in to my account, so that I can access course registration.* |\n| | Chọn các môn học cho một học kỳ | *As a student, I want to select courses for one semester, so that I can create my study schedule.* |\n| | Thanh toán học phí qua tài khoản ngân hàng | *As a student, I want to pay course fees through a banking account, so that my registration can be completed.* |\n| **3. Evaluate and grade** | Giảng viên import progress marks từ CSV/Excel | *As a lecturer, I want to import progress marks from a CSV or Excel file, so that I can enter assessment results efficiently.* |\n| | Giảng viên nhập điểm trực tiếp trên web form | *As a lecturer, I want to enter marks through a web form, so that I can record student results online.* |\n| **4. View and print grade reports** | Sinh viên đăng nhập và xem báo cáo điểm | *As a student, I want to view my grade report after logging in, so that I can review my academic results.* |\n| | Academic department xem và in báo cáo | *As an academic department member, I want to view and print grade reports after logging in, so that I can review student outcomes.* |\n\nCase nêu tải đăng ký 10.000 sinh viên trong 2 ngày; đây là ràng buộc năng lực áp dụng cho hoạt động đăng ký, không phải một bước UI riêng trong story map.",
+      "answerSource": "ai_suggested",
+      "explanation": "Story map có ba mức rõ ràng: các hoạt động chính, tác vụ trong từng hoạt động và user stories mô tả nhu cầu cụ thể.",
+      "images": [
+        "Các dạng đề PE/Final Fall 2021/1.jpg",
+        "Các dạng đề PE/Final Fall 2021/2.jpg",
+        "Các dạng đề PE/Final Fall 2021/3.jpg"
+      ],
+      "diagram": "flowchart TD\n  A[Academic program] --> B[Apply to university]\n  A --> C[Register for courses]\n  A --> D[Evaluate and grade]\n  A --> E[View and print grade reports]\n  B --> B1[Fill online application]\n  B1 --> B2[Submit application without existing account]\n  C --> C1[Log in]\n  C --> C2[Select courses for one semester]\n  C --> C3[Pay fees through banking account]\n  D --> D1[Import CSV or Excel progress marks]\n  D --> D2[Enter marks on web form]\n  E --> E1[Student views report after login]\n  E --> E2[Academic department views and prints report]",
+      "notes": "Story map giới hạn trong feature Academic program."
+    },
+    {
+      "id": "q6",
+      "number": 6,
+      "points": 2,
+      "content": "Select two quality attributes that are likely to be important when deciding a website architecture for https://fap.fpt.edu.vn. Explain their importance as they relate to the selected software/service, then write a scenario for each.",
+      "type": "design",
+      "answer": "**Đáp án do AI đề xuất: Performance và Security.**\n\n**Giới hạn nguồn:** URL được nêu trong đề nhưng không được truy cập. Phân tích chỉ dựa trên nội dung đề về website học thuật/đăng ký; không khẳng định chi tiết triển khai thực tế của website.\n\n### 1. Performance\n**Tầm quan trọng:** Hệ thống học thuật có thao tác đăng ký theo mùa cao điểm. Case nêu mục tiêu hỗ trợ 10.000 sinh viên đăng ký trong 2 ngày; độ trễ cao hoặc lỗi xử lý có thể cản trở việc đăng ký. Tải đồng thời và SLA phản hồi cụ thể chưa được nêu, cần xác nhận.\n\n**Scenario:**\n- **Source:** Nhiều sinh viên đã đăng nhập.\n- **Stimulus:** Sinh viên gửi yêu cầu tra cứu/chọn môn trong đợt đăng ký cao điểm.\n- **Environment:** Tải cao trong khung thời gian đăng ký.\n- **Response:** Website xử lý và xác nhận yêu cầu, không làm mất hoặc ghi nhận trùng đăng ký; nếu quá tải thì báo trạng thái rõ ràng để người dùng thử lại.\n- **Response measure:** Đạt thông lượng phù hợp với mục tiêu đăng ký 10.000 sinh viên/2 ngày; ngưỡng response-time và mức tải đồng thời phải được stakeholders xác định rồi kiểm thử.\n\n### 2. Security\n**Tầm quan trọng:** Cổng học thuật có thể xử lý thông tin sinh viên và kết quả học tập; quyền truy cập cần được giới hạn theo người dùng/role.\n\n**Scenario:**\n- **Source:** Người chưa đăng nhập hoặc người dùng không có quyền.\n- **Stimulus:** Yêu cầu mở bảng điểm/hồ sơ học thuật của sinh viên khác.\n- **Environment:** Website đang hoạt động bình thường.\n- **Response:** Hệ thống từ chối yêu cầu, không tiết lộ dữ liệu; ghi nhận sự kiện theo chính sách bảo mật.\n- **Response measure:** Không có dữ liệu nhạy cảm bị trả về trong các kiểm thử truy cập trái phép; yêu cầu được xác thực và phân quyền trước khi truy xuất.",
+      "answerSource": "ai_suggested",
+      "explanation": "Performance bám vào yêu cầu tải đăng ký nêu trong case; security phù hợp với dữ liệu học thuật. Scenario nêu source, stimulus, environment, response và response measure.",
+      "images": [
+        "Các dạng đề PE/Final Fall 2021/1.jpg",
+        "Các dạng đề PE/Final Fall 2021/2.jpg",
+        "Các dạng đề PE/Final Fall 2021/3.jpg"
+      ],
+      "diagram": "",
+      "notes": "Không truy cập URL ngoài theo giới hạn chỉ dùng tài liệu local."
+    }
+  ],
+  "sourceDirectory": "Các dạng đề PE/Final Fall 2021"
+}

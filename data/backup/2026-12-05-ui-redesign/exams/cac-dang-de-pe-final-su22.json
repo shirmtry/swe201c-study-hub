@@ -1,0 +1,88 @@
+{
+  "subject": "SWE201C",
+  "examId": "cac-dang-de-pe-final-su22",
+  "examTitle": "Các dạng đề PE\\Final SU22",
+  "sourceType": "image",
+  "sourceFiles": [
+    "298786849_367813335513196_8802106996666063183_n (1).jpg",
+    "298786849_367813335513196_8802106996666063183_n.jpg",
+    "298914501_367834928844370_1860140859493268734_n.jpg",
+    "299204149_367813355513194_6725281476531288478_n.jpg",
+    "Solution.docx"
+  ],
+  "scrapedAt": "2026-12-05T10:22:56.968+07:00",
+  "aiGenerated": true,
+  "questions": [
+    {
+      "id": "q1",
+      "number": 1,
+      "points": 3,
+      "content": "What software development methodology would you suggest for this situation and why? Identify the characteristics of this situation and specify the logic behind the choice. (3 points)",
+      "type": "essay",
+      "answer": "**??p ?n do AI ?? xu?t:** Incremental model with short feedback loops. The system is described by four clear feature groups (account/profile, search, job posting, booking), so it can be built and delivered in parts. Requirements are fairly clear but the startup market is uncertain, so each increment must be reviewed with parents and babysitters. The team is small and user involvement should be average-to-large, which makes incremental delivery safer than a single big-bang release.\n\n**Bước 1 - Đọc bối cảnh**\n\nStartup xây app babysitter, requirements được mô tả thành 4 key features, khá rõ nhưng thị trường còn bất định.\n\n**Bước 2 - Phân tích requirements**\n\nRequirements rõ và có thể chia phần (account/profile, search, job posting, booking); độ tin cậy trung bình-cao; có thể thay đổi khi học từ người dùng.\n\n**Bước 3 - Phân tích team và user**\n\nTeam nhỏ, cần feedback nhanh từ phụ huynh và babysitter; user involvement nên ở mức average-large.\n\n**Bước 4 - Kết luận**\n\nIncremental (có thể kết hợp Agile): giao từng phần nhỏ, học từ feedback, giảm rủi ro cho startup.",
+      "answerSource": "ai_suggested",
+      "explanation": "**Bước 1 - Đọc bối cảnh**\n\nStartup xây app babysitter, requirements được mô tả thành 4 key features, khá rõ nhưng thị trường còn bất định.\n\n**Bước 2 - Phân tích requirements**\n\nRequirements rõ và có thể chia phần (account/profile, search, job posting, booking); độ tin cậy trung bình-cao; có thể thay đổi khi học từ người dùng.\n\n**Bước 3 - Phân tích team và user**\n\nTeam nhỏ, cần feedback nhanh từ phụ huynh và babysitter; user involvement nên ở mức average-large.\n\n**Bước 4 - Kết luận**\n\nIncremental (có thể kết hợp Agile): giao từng phần nhỏ, học từ feedback, giảm rủi ro cho startup.",
+      "images": [],
+      "diagram": "flowchart LR\n  A[Account and family profile] --> B[Search babysitters]\n  B --> C[Job posting]\n  C --> D[Booking and payment]\n  D --> E[Feedback and next increment]",
+      "notes": "Ngu?n/ghi ch? ??p ?n: Tự giải theo case study + đối chiếu bài làm tham khảo (nếu có) | ?? tin c?y: medium"
+    },
+    {
+      "id": "q2",
+      "number": 2,
+      "points": 1.5,
+      "content": "Suggest 4 functional requirements which you suppose are necessary for babysitters. (1.5 points)",
+      "type": "essay",
+      "answer": "**??p ?n do AI ?? xu?t:** 1) The system shall allow a babysitter to create and update a profile with experience, skills, availability, area, pay rate and background check. 2) The system shall allow a babysitter to search and view job postings published by parents. 3) The system shall allow a babysitter to apply for a job posting and communicate with the parent. 4) The system shall allow a babysitter to set an availability schedule and receive booking/payment notifications.\n\n**Bước 1 - Xác định actor babysitter**\n\nBabysitter cần tạo hồ sơ, tìm việc, đặt lịch rảnh, ứng tuyển và nhận thanh toán.\n\n**Bước 2 - Viết FR theo hành động**\n\nMỗi FR bắt đầu bằng 'The system shall allow the babysitter to...'.\n\n**Bước 3 - Kiểm tra 4 FR**\n\nĐảm bảo không trùng lặp và bao phủ vòng đời tìm việc.",
+      "answerSource": "ai_suggested",
+      "explanation": "**Bước 1 - Xác định actor babysitter**\n\nBabysitter cần tạo hồ sơ, tìm việc, đặt lịch rảnh, ứng tuyển và nhận thanh toán.\n\n**Bước 2 - Viết FR theo hành động**\n\nMỗi FR bắt đầu bằng 'The system shall allow the babysitter to...'.\n\n**Bước 3 - Kiểm tra 4 FR**\n\nĐảm bảo không trùng lặp và bao phủ vòng đời tìm việc.",
+      "images": [],
+      "diagram": "flowchart LR\n  B[Babysitter] --> P[Create/update profile]\n  B --> S[Search job postings]\n  B --> A[Apply for a job]\n  B --> C[Set availability and receive booking]",
+      "notes": "Ngu?n/ghi ch? ??p ?n: Tự giải theo case study + đối chiếu bài làm tham khảo (nếu có) | ?? tin c?y: medium"
+    },
+    {
+      "id": "q3",
+      "number": 3,
+      "points": 1,
+      "content": "Write 2 user stories based on your suggestions in question 2. (1 point)",
+      "type": "essay",
+      "answer": "**??p ?n do AI ?? xu?t:** 1) As a babysitter, I want to apply for a job posting so that I can get a part-time babysitting job that fits my schedule. 2) As a babysitter, I want to set my availability so that parents can book me only at times when I am free.\n\n**Bước 1 - Chọn 2 FR**\n\nỨng tuyển việc và đặt lịch rảnh là hai nhu cầu rõ nhất.\n\n**Bước 2 - Viết template**\n\nAs a babysitter, I want ... so that ...\n\n**Bước 3 - Nêu benefit**\n\nCó việc làm và được đặt lịch phù hợp.",
+      "answerSource": "ai_suggested",
+      "explanation": "**Bước 1 - Chọn 2 FR**\n\nỨng tuyển việc và đặt lịch rảnh là hai nhu cầu rõ nhất.\n\n**Bước 2 - Viết template**\n\nAs a babysitter, I want ... so that ...\n\n**Bước 3 - Nêu benefit**\n\nCó việc làm và được đặt lịch phù hợp.",
+      "images": [],
+      "diagram": "flowchart LR\n  B[Babysitter] --> A[Apply for job]\n  A --> J[Get part-time job]\n  B --> S[Set availability]\n  S --> P[Parents book suitable times]",
+      "notes": "Ngu?n/ghi ch? ??p ?n: Tự giải theo case study + đối chiếu bài làm tham khảo (nếu có) | ?? tin c?y: medium"
+    },
+    {
+      "id": "q4",
+      "number": 4,
+      "points": 2,
+      "content": "For the dashboard of parents in the Web app, create a story map to show the user experience and what you need to build. You may add fictitious functionality and features as appropriate. (2 points)",
+      "type": "design",
+      "answer": "**??p ?n do AI ?? xu?t:** Level 1: Parent dashboard. Level 2: Create family profile, Search, Post a job, Book and pay, Review. Level 3: add children and ages; set schedule/dietary needs; filter by area, rate, rating; publish job with responsibilities; confirm booking and payment; rate the babysitter.\n\n**Bước 1 - Backbone cho parent**\n\nĐăng ký/tạo hồ sơ gia đình → tìm babysitter → đăng bài → đặt lịch/thanh toán → đánh giá.\n\n**Bước 2 - Chia task**\n\nMỗi bước có task chi tiết: thêm số con, độ tuổi, lịch, dị ứng, nhiệm vụ, bộ lọc tìm kiếm, xác nhận đặt lịch.\n\n**Bước 3 - Sắp theo hành trình**\n\nTừ lần đầu đăng ký đến sau khi hoàn thành dịch vụ.",
+      "answerSource": "ai_suggested",
+      "explanation": "**Bước 1 - Backbone cho parent**\n\nĐăng ký/tạo hồ sơ gia đình → tìm babysitter → đăng bài → đặt lịch/thanh toán → đánh giá.\n\n**Bước 2 - Chia task**\n\nMỗi bước có task chi tiết: thêm số con, độ tuổi, lịch, dị ứng, nhiệm vụ, bộ lọc tìm kiếm, xác nhận đặt lịch.\n\n**Bước 3 - Sắp theo hành trình**\n\nTừ lần đầu đăng ký đến sau khi hoàn thành dịch vụ.",
+      "images": [],
+      "diagram": "flowchart TD\n  D[Parent dashboard] --> A[Create family profile]\n  D --> S[Search babysitter]\n  D --> J[Post a job]\n  D --> B[Book and pay]\n  D --> R[Review babysitter]\n  A --> A1[Add children and ages]\n  A --> A2[Set schedule and dietary needs]\n  S --> S1[Filter by area, rate, rating]\n  J --> J1[Describe responsibilities and rate]\n  B --> B1[Confirm booking]\n  B --> B2[Pay by card]\n  R --> R1[Rate and feedback]",
+      "notes": "Ngu?n/ghi ch? ??p ?n: Tự giải theo case study + đối chiếu bài làm tham khảo (nếu có) | ?? tin c?y: medium"
+    },
+    {
+      "id": "q5",
+      "number": 5,
+      "points": null,
+      "content": "Despite the methodology you chose, your manager requires LEAN. (a) Should you agree? If NO, explain why; if YES, propose ideas to involve end users and another team that could assist in choosing Lean. (b) What kind of testing would you suggest? (1.5 + 1 points)",
+      "type": "essay",
+      "answer": "**??p ?n do AI ?? xu?t:** (a) Yes. Lean fits a startup because it focuses on delivering value, eliminating waste and learning quickly. To apply it, map the value stream for parents and babysitters, limit work in progress, measure lead time, and run short build-measure-learn loops. Involve real parents and babysitters in usability sessions, and work with the marketing/operations team to validate demand and booking policies. (b) Use usability testing with parents and babysitters, acceptance testing against the booking/payment scenarios, exploratory testing for edge cases, and automated regression tests for the critical booking flow.\n\n**Bước 1 - Đánh giá Lean**\n\nLean phù hợp với startup: loại bỏ waste, tối ưu toàn bộ luồng giá trị, giao nhanh, học nhanh, trì hoãn cam kết.\n\n**Bước 2 - Trả lời đồng ý**\n\nĐồng ý, nhưng cần điều chỉnh: xác định value stream cho parent/babysitter, đo lead time, giới hạn WIP, có vòng反馈 với người dùng.\n\n**Bước 3 - Cách lôi kéo user/team**\n\nMời phụ huynh và babysitter tham gia thử nghiệm; phối hợp team marketing/operations để hiểu nhu cầu; dùng A/B test và feedback loop.\n\n**Bước 4 - Testing**\n\nUsability testing với phụ huynh/babysitter, acceptance testing, exploratory testing, automated regression cho luồng đặt lịch/thanh toán.",
+      "answerSource": "ai_suggested",
+      "explanation": "**Bước 1 - Đánh giá Lean**\n\nLean phù hợp với startup: loại bỏ waste, tối ưu toàn bộ luồng giá trị, giao nhanh, học nhanh, trì hoãn cam kết.\n\n**Bước 2 - Trả lời đồng ý**\n\nĐồng ý, nhưng cần điều chỉnh: xác định value stream cho parent/babysitter, đo lead time, giới hạn WIP, có vòng反馈 với người dùng.\n\n**Bước 3 - Cách lôi kéo user/team**\n\nMời phụ huynh và babysitter tham gia thử nghiệm; phối hợp team marketing/operations để hiểu nhu cầu; dùng A/B test và feedback loop.\n\n**Bước 4 - Testing**\n\nUsability testing với phụ huynh/babysitter, acceptance testing, exploratory testing, automated regression cho luồng đặt lịch/thanh toán.",
+      "images": [],
+      "diagram": "flowchart LR\n  V[Value stream] --> W[Limit WIP]\n  W --> M[Measure lead time]\n  M --> L[Build-measure-learn]\n  L --> U[Parents and babysitters feedback]\n  U --> V",
+      "notes": "Ngu?n/ghi ch? ??p ?n: Tự giải + đối chiếu Solution.docx của đề Final SU22 (bài làm tham khảo) | ?? tin c?y: medium"
+    }
+  ],
+  "notes": "Dữ liệu câu hỏi/đáp án được chuyển từ bộ lời giải local đã có (PE Final SU22 - BabySitter Application). Không truy cập nguồn online. Ghi chú nguồn: Final SU22 có 4 ảnh OCR và một Solution.docx (bài làm tham khảo, không phải answer key chính thức). PE SU22 HL trùng nội dung với Final SU22; PE_SWE201C_ NGUYENDINHMINH_HE151002 là bài làm của sinh viên cho cùng đề BabySitter, không tạo file trùng. Bài giải tự luận có tham khảo Solution.docx nhưng được viết lại theo lý thuyết chuẩn; các chỗ Solution.docx không trả lời hết (Q4 story map, Q5b testing) được bổ sung và ghi rõ.",
+  "relatedFolders": [
+    "PE SU22 HL (trùng BabySitter exam)",
+    "HE151002_SWE201c (bài làm cho cùng BabySitter exam)"
+  ],
+  "sourceDirectory": "Các dạng đề PE/Final SU22"
+}

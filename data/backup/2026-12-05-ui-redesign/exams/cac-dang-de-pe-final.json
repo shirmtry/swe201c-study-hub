@@ -1,0 +1,79 @@
+{
+  "subject": "SWE201C",
+  "examId": "cac-dang-de-pe-final",
+  "examTitle": "Các dạng đề PE\\Final",
+  "sourceType": "image",
+  "sourceFiles": [
+    "220596951_1621308948074176_4434283511054206711_n.jpg",
+    "227188472_1621308911407513_4493698617234122680_n.jpg"
+  ],
+  "scrapedAt": "2026-12-05T10:22:56.968+07:00",
+  "aiGenerated": true,
+  "questions": [
+    {
+      "id": "q1",
+      "number": 1,
+      "points": 2,
+      "content": "List out 7 functional requirements and 3 non-functional requirements in the new system.",
+      "type": "essay",
+      "answer": "**Đáp án do AI đề xuất**\n\n### Yêu cầu chức năng (FR)\n1. Hệ thống cho phép sinh viên xem danh mục các lớp học phần được mở trong học kỳ, gồm thông tin môn học, giảng viên, khoa và môn tiên quyết.\n2. Sinh viên có thể chọn 4 lớp học phần chính và chỉ định 2 lựa chọn thay thế.\n3. Hệ thống kiểm tra sức chứa lớp: tối đa 10 sinh viên; lớp có dưới 3 sinh viên sẽ bị hủy.\n4. Trong thời gian điều chỉnh lịch, sinh viên có thể thêm hoặc bỏ lớp; nếu lớp đã đầy trong lúc đăng ký, hệ thống thông báo trước khi sinh viên gửi lịch để xử lý.\n5. Khi hoàn tất đăng ký của sinh viên, hệ thống gửi thông tin đăng ký sang hệ thống billing để tính phí học kỳ.\n6. Giảng viên có thể khai báo lớp mình sẽ dạy và xem danh sách sinh viên đã đăng ký các lớp đó.\n7. Giảng viên có thể ghi nhận điểm; sinh viên có thể xem bảng điểm điện tử vào cuối học kỳ.\n\n### Yêu cầu phi chức năng (NFR)\n1. **Hiệu năng:** truy xuất thông tin khóa học từ hệ thống dữ liệu cũ phải diễn ra kịp thời; đề nêu hệ thống cũ có hiệu năng kém.\n2. **Bảo mật:** bảo vệ điểm và bảng điểm, ngăn truy cập trái phép.\n3. **Tương thích/tích hợp:** hệ thống mới phải truy cập cơ sở dữ liệu Ingres hiện hữu trên Unix thông qua giao diện SQL mở, đồng thời không cập nhật cơ sở dữ liệu đó.\n\nNFR 3 được phân loại là tương thích/tích hợp dựa trên ràng buộc kỹ thuật trong đề.",
+      "answerSource": "ai_suggested",
+      "explanation": "Đề yêu cầu đúng 7 FR và 3 NFR. Hai NFR được nêu trực tiếp là hiệu năng truy cập dữ liệu legacy và bảo mật điểm; yêu cầu đọc dữ liệu Ingres qua giao diện SQL mà không cập nhật là ràng buộc tích hợp.",
+      "images": [
+        "Các dạng đề PE/Final/220596951_1621308948074176_4434283511054206711_n.jpg",
+        "Các dạng đề PE/Final/227188472_1621308911407513_4493698617234122680_n.jpg"
+      ],
+      "diagram": "",
+      "notes": "Nội dung đọc rõ từ ảnh. Không có đáp án mẫu trong ảnh."
+    },
+    {
+      "id": "q2",
+      "number": 2,
+      "points": 2,
+      "content": "Write 2 user stories for student's role and professor's role.",
+      "type": "short_answer",
+      "answer": "**Đáp án do AI đề xuất**\n\n1. **Student — đăng ký môn học**  \n   *As a student, I want to review the course offerings and register for my preferred courses with alternative choices, so that I can build a feasible schedule for the coming semester.*\n   - **Acceptance criteria:** Sinh viên xem được thông tin lớp học phần và môn tiên quyết; chọn 4 lựa chọn chính cùng 2 lựa chọn thay thế; có thể thêm/bỏ lớp trong thời gian điều chỉnh; được thông báo nếu lớp đã đủ chỗ trước khi gửi lịch.\n\n2. **Professor — quản lý lớp và điểm**  \n   *As a professor, I want to identify the courses I will teach, view the students enrolled in each course, and record their grades, so that course enrollment and student results are maintained accurately.*\n   - **Acceptance criteria:** Giảng viên có thể khai báo lớp sẽ dạy; xem danh sách sinh viên đã đăng ký các lớp đó; ghi nhận điểm để hệ thống có thể cung cấp bảng điểm điện tử cho sinh viên vào cuối học kỳ.",
+      "answerSource": "ai_suggested",
+      "explanation": "Mỗi user story theo cấu trúc role, goal và benefit; hai vai trò được yêu cầu là Student và Professor.",
+      "images": [
+        "Các dạng đề PE/Final/220596951_1621308948074176_4434283511054206711_n.jpg",
+        "Các dạng đề PE/Final/227188472_1621308911407513_4493698617234122680_n.jpg"
+      ],
+      "diagram": "",
+      "notes": "Không có đáp án mẫu trong ảnh."
+    },
+    {
+      "id": "q3",
+      "number": 3,
+      "points": 3,
+      "content": "Suggest the most suitable software development model to build this system and clarify why you choose this model by the following criteria: (a) requirements characteristics (reliability, types and number of requirements, how often requirements can change, whether they can be defined at an early stage); (b) development team (team size, level of understanding of user requirements); (c) user involvement (Small/Average/Large).",
+      "type": "essay",
+      "answer": "**Đáp án do AI đề xuất: mô hình Iterative/Incremental (phát triển lặp và tăng trưởng), áp dụng cách làm Agile/Scrum cho các vòng lặp.**\n\n| Tiêu chí | Đánh giá theo đề | Tác động đến lựa chọn |\n|---|---|---|\n| Độ tin cậy | Cao: đăng ký ảnh hưởng đến lịch học, billing; điểm số cần bảo mật và chính xác. | Mỗi increment cần kiểm thử/kiểm tra nghiệp vụ, tích hợp và bảo mật trước khi phát hành. |\n| Loại và số lượng yêu cầu | Quy mô vừa, gồm danh mục, chọn lớp, giới hạn chỗ, điều chỉnh lịch, billing, roster, điểm; có tích hợp Ingres legacy. | Có thể chia chức năng thành các increment thay vì triển khai toàn bộ cùng lúc. |\n| Tần suất thay đổi yêu cầu | Đề không cho tần suất cụ thể. Một số quy tắc cốt lõi đã nêu, nhưng chi tiết quy trình và nhu cầu người dùng có thể cần làm rõ. | Lặp ngắn giúp tiếp nhận thay đổi mà không phải thiết kế lại toàn hệ thống. |\n| Khả năng xác định sớm | Có thể xác định sớm các quy tắc chính (4 lựa chọn, 2 thay thế, sức chứa 3–10, billing, bảng điểm); một số chi tiết vẫn cần xác nhận với người dùng. | Chốt baseline cho yêu cầu cốt lõi, rồi tinh chỉnh phần chưa rõ qua các vòng lặp. |\n| Quy mô nhóm | 4 developers + 2 QA + 1 Team Lead = 7 người, tương đối nhỏ. | Nhóm nhỏ dễ phối hợp và làm việc theo increment. |\n| Mức hiểu nghiệp vụ của developers | Đề nói nhóm có thể được IT của trường hỗ trợ để hiểu nghiệp vụ; điều đó cho thấy cần trao đổi để xác nhận, không nên giả định đã biết hết. | Làm việc thường xuyên với IT/Registrar, giảng viên và đại diện sinh viên để rà soát quy trình. |\n| Mức tham gia của người dùng | **Trung bình đến cao** là phù hợp, nhất là khi xác nhận quy tắc đăng ký, xử lý lớp đầy và xem bảng điểm. | Phản hồi từ stakeholders sau từng increment giúp giảm sai lệch nghiệp vụ. |\n\n**Cách chia increment gợi ý:** (1) đọc danh mục từ cơ sở dữ liệu cũ; (2) chọn lớp và kiểm tra sức chứa; (3) thêm/bỏ lớp và hoàn tất đăng ký; (4) tích hợp billing; (5) chức năng giảng viên, ghi điểm và bảng điểm.\n\n**Vì sao không chọn Waterfall thuần túy:** yêu cầu cốt lõi khá rõ nhưng các chi tiết nghiệp vụ và cách dùng vẫn cần xác nhận; phản hồi sớm giúp giảm rủi ro tích hợp. Spiral có thể quá nặng cho nhóm 7 người và phạm vi vừa phải, trừ khi trường đánh giá rủi ro dự án cao hơn những gì đề mô tả.",
+      "answerSource": "ai_suggested",
+      "explanation": "Mô hình tăng trưởng phù hợp với phạm vi vừa, nhóm nhỏ, ràng buộc ngân sách và nhu cầu kiểm chứng tích hợp với cơ sở dữ liệu cũ theo từng phần. Đề không nêu tần suất thay đổi yêu cầu; phần đó được ghi nhận rõ thay vì giả định chắc chắn.",
+      "images": [
+        "Các dạng đề PE/Final/220596951_1621308948074176_4434283511054206711_n.jpg",
+        "Các dạng đề PE/Final/227188472_1621308911407513_4493698617234122680_n.jpg"
+      ],
+      "diagram": "",
+      "notes": "Đề không cung cấp tần suất thay đổi yêu cầu cụ thể."
+    },
+    {
+      "id": "q4",
+      "number": 4,
+      "points": null,
+      "content": "Draw a story map (at least 3 levels) for the course registration of this system.",
+      "type": "design",
+      "answer": "**Đáp án do AI đề xuất** — Story map theo góc nhìn sinh viên; các mức là Activity → Task → User story.\n\n| Mức 1 — Activity | Mức 2 — Task | Mức 3 — User story |\n|---|---|---|\n| **1. Lập kế hoạch học kỳ** | Yêu cầu danh mục lớp mở trong học kỳ | *As a student, I want to request the current semester’s course catalog, so that I can plan my registration.* |\n| | Xem thông tin lớp, giảng viên, khoa, môn tiên quyết | *As a student, I want to review course and prerequisite information, so that I can choose suitable offerings.* |\n| **2. Chọn lớp học phần** | Chọn 4 lựa chọn chính | *As a student, I want to select four course offerings, so that I can create my intended schedule.* |\n| | Chọn 2 lựa chọn thay thế | *As a student, I want to specify two alternatives, so that I have substitutes if a preferred offering is unavailable.* |\n| | Kiểm tra sức chứa và số lượng tối thiểu | *As a student, I want the system to validate seat availability and course cancellation rules, so that I know whether my choices can be registered.* |\n| **3. Gửi đăng ký** | Rà soát và gửi lịch đăng ký | *As a student, I want to submit my selected schedule, so that my registration can be processed.* |\n| | Nhận thông báo khi lớp đầy trước khi gửi | *As a student, I want to be notified if an offering fills during registration, so that I can revise my schedule before submission.* |\n| **4. Điều chỉnh lịch** | Thêm hoặc bỏ lớp trong thời gian cho phép | *As a student, I want to add or drop courses during the adjustment period, so that I can update my schedule.* |\n| | Xác nhận lịch sau điều chỉnh | *As a student, I want to review the updated schedule, so that I can ensure it is correct before completion.* |\n| **5. Hoàn tất đăng ký** | Gửi thông tin đăng ký sang billing | *As a student, I want my completed registration sent to billing, so that I can be charged for the semester.*",
+      "answerSource": "ai_suggested",
+      "explanation": "Story map có ba mức rõ ràng: các hoạt động chính, tác vụ trong từng hoạt động và user stories mô tả nhu cầu cụ thể.",
+      "images": [
+        "Các dạng đề PE/Final/220596951_1621308948074176_4434283511054206711_n.jpg",
+        "Các dạng đề PE/Final/227188472_1621308911407513_4493698617234122680_n.jpg"
+      ],
+      "diagram": "flowchart TD\n  A[Student] --> B[Plan semester]\n  A --> C[Select offerings]\n  A --> D[Submit registration]\n  A --> E[Adjust schedule]\n  A --> F[Complete registration]\n  B --> B1[Request course catalog]\n  B --> B2[Review course details and prerequisites]\n  C --> C1[Choose four primary offerings]\n  C --> C2[Choose two alternatives]\n  C --> C3[Validate capacity and minimum enrollment]\n  D --> D1[Review and submit schedule]\n  D --> D2[Notify if an offering fills]\n  E --> E1[Add or drop courses]\n  E --> E2[Review updated schedule]\n  F --> F1[Send registration to billing]",
+      "notes": "Đề không ghi số điểm cho câu 4. Story map được thể hiện bằng bảng ba mức và Mermaid."
+    }
+  ],
+  "sourceDirectory": "Các dạng đề PE/Final"
+}

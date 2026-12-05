@@ -1,0 +1,71 @@
+{
+  "subject": "SWE201C",
+  "examId": "final-retake-summer-2021",
+  "examTitle": "Final Retake Summer 2021",
+  "sourceType": "image",
+  "sourceFiles": [
+    "(9.5d).docx",
+    "1.jpg",
+    "2.jpg",
+    "3.jpg",
+    "4.jpg"
+  ],
+  "scrapedAt": "2026-12-05T10:22:56.968+07:00",
+  "aiGenerated": true,
+  "questions": [
+    {
+      "id": "q1",
+      "number": 1,
+      "points": 2,
+      "content": "List out 6 functional requirements (Administrative department: 2; Managers: 4) and 2 non-functional requirements of the system. (2 points)",
+      "type": "essay",
+      "answer": "**??p ?n do AI ?? xu?t:** Administrative department (2 FR): (1) The system shall allow the administrative department to book a trip according to the plan, including flights, hotel, meeting room and related services. (2) The system shall allow the administrative department to cancel bookings in urgent situations (weather, partner decline) and handle the payment process. Managers (4 FR): (3) The system shall allow managers to organize plans and modify trip information. (4) The system shall allow managers to assign employees to a trip and record duration, route, departure and destination. (5) The system shall allow managers to view the cost calculation, number of employees and number of locations. (6) The system shall provide comprehensive reports so managers can analyze and optimize the business travel process. 2 NFR: (1) Data transfer during the trip shall remove duplicate entries. (2) Search results shall reflect personal preferences and specific company policies.\n\n**Bước 1 - Tách đúng actor**\n\nĐề yêu cầu 2 FR cho Administrative department và 4 FR cho Managers.\n\n**Bước 2 - Viết FR**\n\nAdministrative department đặt/hủy chuyến và thanh toán; Managers lập kế hoạch, phân công, xem chi phí, báo cáo.\n\n**Bước 3 - Chọn NFR**\n\nData transfer/duplicate removal và search theo preference/policy là hai ràng buộc chất lượng rõ trong case.",
+      "answerSource": "ai_suggested",
+      "explanation": "**Bước 1 - Tách đúng actor**\n\nĐề yêu cầu 2 FR cho Administrative department và 4 FR cho Managers.\n\n**Bước 2 - Viết FR**\n\nAdministrative department đặt/hủy chuyến và thanh toán; Managers lập kế hoạch, phân công, xem chi phí, báo cáo.\n\n**Bước 3 - Chọn NFR**\n\nData transfer/duplicate removal và search theo preference/policy là hai ràng buộc chất lượng rõ trong case.",
+      "images": [],
+      "diagram": "flowchart TD\n  A[Administrative department] --> A1[Book trip]\n  A --> A2[Cancel and handle payment]\n  M[Managers] --> M1[Organize and modify trip]\n  M --> M2[Assign employees and route]\n  M --> M3[View cost and locations]\n  M --> M4[Analyze reports]\n  N[NFR] --> N1[Remove duplicate entries]\n  N --> N2[Preferences and company policies]",
+      "notes": "Ngu?n/ghi ch? ??p ?n: Tự giải + đối chiếu bài làm (9.5d).docx (bài làm tham khảo) | ?? tin c?y: medium"
+    },
+    {
+      "id": "q2",
+      "number": 2,
+      "points": 1,
+      "content": "Write 2 user stories for the Employees. (1 point)",
+      "type": "short_answer",
+      "answer": "**??p ?n do AI ?? xu?t:** 1) As an employee, I want to request absence from a trip I am assigned to so that the company can adjust the plan in time. 2) As an employee, I want to view the cost calculation and daily details of my trip so that I can prepare and check what I need to pay.\n\n**Bước 1 - Xác định nhu cầu employee**\n\nXin vắng mặt trong chuyến được phân công và xem chi tiết/chi phí chuyến đi.\n\n**Bước 2 - Viết template**\n\nAs an employee, I want ... so that ...\n\n**Bước 3 - Nêu benefit**\n\nChủ động xử lý việc cá nhân và chuẩn bị cho chuyến đi.",
+      "answerSource": "ai_suggested",
+      "explanation": "**Bước 1 - Xác định nhu cầu employee**\n\nXin vắng mặt trong chuyến được phân công và xem chi tiết/chi phí chuyến đi.\n\n**Bước 2 - Viết template**\n\nAs an employee, I want ... so that ...\n\n**Bước 3 - Nêu benefit**\n\nChủ động xử lý việc cá nhân và chuẩn bị cho chuyến đi.",
+      "images": [],
+      "diagram": "flowchart LR\n  E[Employee] --> A[Request absence]\n  A --> P[Company adjusts plan]\n  E --> V[View cost and daily details]\n  V --> R[Prepare for trip]",
+      "notes": "Ngu?n/ghi ch? ??p ?n: Tự giải theo case study + đối chiếu bài làm tham khảo (nếu có) | ?? tin c?y: medium"
+    },
+    {
+      "id": "q3",
+      "number": 3,
+      "points": 3,
+      "content": "Suggest the most suitable software development model and clarify why by: (a) requirements characteristics, (b) development team, (c) user involvement. (3 points)",
+      "type": "essay",
+      "answer": "**??p ?n do AI ?? xu?t:** Incremental model. The system is defined by five clear key features, so it can be built in parts. Requirements are detailed and fairly stable, and reliability is high because the tool handles travel costs and company policies. The team is small (4 developers, 2 QAs, 1 team leader) with limited ongoing business support, and user involvement is small. Delivering incrementally lets the team validate each feature with the company while keeping the overall plan predictable.\n\n**Bước 1 - Phân tích requirements**\n\n5 key features rõ ràng, requirements chi tiết, độ tin cậy cao vì liên quan chi phí và chính sách công ty.\n\n**Bước 2 - Phân tích team**\n\n4 developers, 2 QAs, 1 Team Leader; team nhỏ, được công ty hỗ trợ hiểu nghiệp vụ nhưng 'rarely'.\n\n**Bước 3 - Phân tích user**\n\nUser involvement small: requirements đã rõ, ít cần người dùng tham gia liên tục.\n\n**Bước 4 - Kết luận**\n\nIncremental: chia 5 key features, giao từng phần; requirements đủ rõ để lập kế hoạch nhưng vẫn cần feedback nhẹ.",
+      "answerSource": "ai_suggested",
+      "explanation": "**Bước 1 - Phân tích requirements**\n\n5 key features rõ ràng, requirements chi tiết, độ tin cậy cao vì liên quan chi phí và chính sách công ty.\n\n**Bước 2 - Phân tích team**\n\n4 developers, 2 QAs, 1 Team Leader; team nhỏ, được công ty hỗ trợ hiểu nghiệp vụ nhưng 'rarely'.\n\n**Bước 3 - Phân tích user**\n\nUser involvement small: requirements đã rõ, ít cần người dùng tham gia liên tục.\n\n**Bước 4 - Kết luận**\n\nIncremental: chia 5 key features, giao từng phần; requirements đủ rõ để lập kế hoạch nhưng vẫn cần feedback nhẹ.",
+      "images": [],
+      "diagram": "flowchart LR\n  R[Requirements] --> D[Design]\n  D --> I[Implement]\n  I --> T[Test]\n  T --> D1[Deliver travel planning]\n  D1 --> D2[Deliver booking and expenses]\n  D2 --> D3[Deliver reporting]",
+      "notes": "Ngu?n/ghi ch? ??p ?n: Tự giải + đối chiếu bài làm (9.5d).docx (bài làm tham khảo, kết luận Incremental) | ?? tin c?y: medium"
+    },
+    {
+      "id": "q4",
+      "number": 4,
+      "points": 3,
+      "content": "Draw a story map (at least 3 levels) for the 'Travel planning' feature. (3 points)",
+      "type": "design",
+      "answer": "**??p ?n do AI ?? xu?t:** Level 1: Travel planning. Level 2: Set preferences/policy, Search connections, Compare options, Request approval, Confirm plan. Level 3: enter origin/destination/dates; apply company rules and personal preferences; view flight/hotel options; select the best individual connection; submit to approver; receive confirmation and calendar entry.\n\n**Bước 1 - Backbone**\n\nTravel planning: Set policy/preferences → Search options → Compare → Approval → Confirm plan.\n\n**Bước 2 - Task chi tiết**\n\nNhập điểm đi/đến, ngày, ngân sách; lọc theo company policy; xem kết quả; gửi duyệt; nhận xác nhận.\n\n**Bước 3 - Sắp theo hành trình**\n\nTừ nhu cầu đến xác nhận chuyến.",
+      "answerSource": "ai_suggested",
+      "explanation": "**Bước 1 - Backbone**\n\nTravel planning: Set policy/preferences → Search options → Compare → Approval → Confirm plan.\n\n**Bước 2 - Task chi tiết**\n\nNhập điểm đi/đến, ngày, ngân sách; lọc theo company policy; xem kết quả; gửi duyệt; nhận xác nhận.\n\n**Bước 3 - Sắp theo hành trình**\n\nTừ nhu cầu đến xác nhận chuyến.",
+      "images": [],
+      "diagram": "flowchart TD\n  A[Travel planning] --> B[Set preferences and policy]\n  A --> C[Search connections]\n  A --> D[Compare options]\n  A --> E[Request approval]\n  A --> F[Confirm plan]\n  B --> B1[Origin, destination, dates]\n  B --> B2[Company rules and preferences]\n  C --> C1[Flights, hotels, services]\n  D --> D1[Best individual connection]\n  E --> E1[Approver confirmation]\n  F --> F1[Booking confirmation and calendar]",
+      "notes": "Ngu?n/ghi ch? ??p ?n: Tự giải theo case study + đối chiếu bài làm tham khảo (nếu có) | ?? tin c?y: medium"
+    }
+  ],
+  "notes": "Dữ liệu câu hỏi/đáp án được chuyển từ bộ lời giải local đã có (PE Final Retake Summer 2021 - Online Booking Tool). Không truy cập nguồn online. Ghi chú nguồn: Đề gốc có 4 ảnh OCR và file bài làm (9.5d).docx; không có answer key chính thức. introduction-to-software-engineering-practice-fe-exam.pdf và 9-pe-swe201c.pdf dùng cùng case Online Booking Tool; được xem là tài liệu trùng/bổ sung, không tạo file trùng. Đáp án là bài tự giải, đối chiếu với bài làm tham khảo (9.5d).docx.",
+  "sourceDirectory": "Final Retake Summer 2021"
+}

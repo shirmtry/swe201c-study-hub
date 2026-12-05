@@ -1,0 +1,814 @@
+{
+  "subject": "SWE201C",
+  "examId": "fe-sp22-hoalac",
+  "examTitle": "FE SP22 HoaLac",
+  "sourceType": "image",
+  "sourceFiles": [
+    "1.jpg",
+    "2.jpg",
+    "3.jpg",
+    "4.jpg",
+    "5.jpg",
+    "6.jpg",
+    "7.jpg",
+    "8.jpg",
+    "9.jpg",
+    "10A.jpg",
+    "11B.jpg",
+    "12C.jpg",
+    "13A.jpg",
+    "14C.jpg",
+    "15.jpg",
+    "16C.jpg",
+    "17A.jpg",
+    "18.jpg",
+    "19C.jpg",
+    "20C.jpg",
+    "21C.jpg",
+    "22B.jpg",
+    "23C.jpg",
+    "24C.jpg",
+    "25C.jpg",
+    "26E.jpg",
+    "27A.jpg",
+    "28B.jpg",
+    "29.jpg",
+    "30B.jpg",
+    "31.jpg",
+    "32A.jpg",
+    "33C.jpg",
+    "34.jpg",
+    "35C.jpg",
+    "36.jpg",
+    "37E.jpg",
+    "38A.jpg",
+    "39.jpg",
+    "40B.jpg",
+    "41A.jpg",
+    "42A.jpg",
+    "43C.jpg",
+    "44B.jpg",
+    "45B.jpg",
+    "46C.jpg",
+    "47C.jpg",
+    "48D.jpg",
+    "49.jpg",
+    "50B.jpg"
+  ],
+  "scrapedAt": "2026-12-05T10:22:56.968+07:00",
+  "aiGenerated": true,
+  "questions": [
+    {
+      "id": "q1",
+      "number": 1,
+      "points": null,
+      "content": "A UNIX program where the output of one program is the input of another is an example of which of the software architecture models below?\n\nA. Blackboard Model.\nB. Layered Model\nC. Pipe-and-Filter Model.\nD. Event-based Model\nE. Client-Server Model.",
+      "type": "multiple_choice",
+      "answer": "**??p ?n:** C\n\nVì sao đúng: Pipe-and-Filter nối các chương trình: output của chương trình này là input của chương trình kia, tạo thành chuỗi filter.\n\nVì sao các lựa chọn khác sai: {\"A\":\"Blackboard dùng kho dữ liệu chung cho nhiều thành phần cùng đọc/ghi.\",\"B\":\"Layered tổ chức theo tầng phụ thuộc, không phải chuỗi output-input.\",\"D\":\"Event-based phản ứng theo sự kiện, không phải pipeline.\",\"E\":\"Client-Server có client gọi dịch vụ trên server.\"}\n\nKhái niệm chính: Pipe-and-filter = output của filter này là input của filter kế tiếp.\n\nMẹo nhớ: Thấy dấu pipe `|` của UNIX → Pipe-and-Filter.",
+      "answerSource": "from_exam",
+      "explanation": "Vì sao đúng: Pipe-and-Filter nối các chương trình: output của chương trình này là input của chương trình kia, tạo thành chuỗi filter.\n\nVì sao các lựa chọn khác sai: {\"A\":\"Blackboard dùng kho dữ liệu chung cho nhiều thành phần cùng đọc/ghi.\",\"B\":\"Layered tổ chức theo tầng phụ thuộc, không phải chuỗi output-input.\",\"D\":\"Event-based phản ứng theo sự kiện, không phải pipeline.\",\"E\":\"Client-Server có client gọi dịch vụ trên server.\"}\n\nKhái niệm chính: Pipe-and-filter = output của filter này là input của filter kế tiếp.\n\nMẹo nhớ: Thấy dấu pipe `|` của UNIX → Pipe-and-Filter.",
+      "images": [
+        "FE SP22 HoaLac/1.jpg"
+      ],
+      "diagram": "",
+      "notes": "Ngu?n/ghi ch? ??p ?n: filename key (1C) + independent solve | ?? tin c?y: high"
+    },
+    {
+      "id": "q2",
+      "number": 2,
+      "points": null,
+      "content": "Which technique or model is declared in the statement \"system is thrown away when the system specification has been agreed\"?\n\nA. Prototyping\nB. Throw-away prototype model\nC. Incremental development\nD. All of the others",
+      "type": "multiple_choice",
+      "answer": "**??p ?n:** B\n\nVì sao đúng: Throw-away prototype được dùng để làm rõ yêu cầu rồi bị bỏ đi sau khi specification đã được chốt.\n\nVì sao các lựa chọn khác sai: {\"A\":\"Prototyping nói chung chưa nói rõ prototype bị bỏ hay được giữ.\",\"C\":\"Incremental development giữ lại và phát triển tiếp từng phần.\",\"D\":\"Không phải mọi mô hình đều vứt bỏ prototype.\"}\n\nKhái niệm chính: Throw-away prototype: làm nhanh để hiểu yêu cầu, sau đó vứt.\n\nMẹo nhớ: Chốt xong specification → vứt prototype.",
+      "answerSource": "from_exam",
+      "explanation": "Vì sao đúng: Throw-away prototype được dùng để làm rõ yêu cầu rồi bị bỏ đi sau khi specification đã được chốt.\n\nVì sao các lựa chọn khác sai: {\"A\":\"Prototyping nói chung chưa nói rõ prototype bị bỏ hay được giữ.\",\"C\":\"Incremental development giữ lại và phát triển tiếp từng phần.\",\"D\":\"Không phải mọi mô hình đều vứt bỏ prototype.\"}\n\nKhái niệm chính: Throw-away prototype: làm nhanh để hiểu yêu cầu, sau đó vứt.\n\nMẹo nhớ: Chốt xong specification → vứt prototype.",
+      "images": [
+        "FE SP22 HoaLac/2.jpg"
+      ],
+      "diagram": "",
+      "notes": "Ngu?n/ghi ch? ??p ?n: filename key (2B) + independent solve | ?? tin c?y: high"
+    },
+    {
+      "id": "q3",
+      "number": 3,
+      "points": null,
+      "content": "In which artifact is the customer requirements stored?\n\nA. In the Product Backlog\nB. In a database\nC. In a Scrum Product Requirement Specification\nD. Nowhere. The Scrum Product Owner knows them",
+      "type": "multiple_choice",
+      "answer": "**??p ?n:** A\n\nVì sao đúng: Product Backlog là artifact Scrum lưu danh sách yêu cầu/tính năng theo mức ưu tiên.\n\nVì sao các lựa chọn khác sai: {\"B\":\"Database là nơi lưu trữ kỹ thuật, không phải artifact Scrum.\",\"C\":\"Scrum không định nghĩa artifact tên 'Scrum Product Requirement Specification'.\",\"D\":\"Yêu cầu vẫn phải được ghi trong Product Backlog, không chỉ nằm trong đầu Product Owner.\"}\n\nKhái niệm chính: Product Backlog chứa yêu cầu khách hàng.\n\nMẹo nhớ: Yêu cầu khách → Product Backlog.",
+      "answerSource": "from_exam",
+      "explanation": "Vì sao đúng: Product Backlog là artifact Scrum lưu danh sách yêu cầu/tính năng theo mức ưu tiên.\n\nVì sao các lựa chọn khác sai: {\"B\":\"Database là nơi lưu trữ kỹ thuật, không phải artifact Scrum.\",\"C\":\"Scrum không định nghĩa artifact tên 'Scrum Product Requirement Specification'.\",\"D\":\"Yêu cầu vẫn phải được ghi trong Product Backlog, không chỉ nằm trong đầu Product Owner.\"}\n\nKhái niệm chính: Product Backlog chứa yêu cầu khách hàng.\n\nMẹo nhớ: Yêu cầu khách → Product Backlog.",
+      "images": [
+        "FE SP22 HoaLac/3.jpg"
+      ],
+      "diagram": "",
+      "notes": "Ngu?n/ghi ch? ??p ?n: filename key (3A) + independent solve | ?? tin c?y: high"
+    },
+    {
+      "id": "q4",
+      "number": 4,
+      "points": null,
+      "content": "All of the followings are main benefits of software reuse EXCEPT\n\nA. Increased dependability\nB. Reduced process risk\nC. Effective use of specialists\nD. Reduce maintenance costs\nE. Accelerated development",
+      "type": "multiple_choice",
+      "answer": "**??p ?n:** D\n\nVì sao đúng: Bốn lợi ích chính thường được nêu của reuse là tăng độ tin cậy, giảm rủi ro quy trình, dùng hiệu quả chuyên gia và tăng tốc phát triển. 'Reduce maintenance costs' không nằm trong danh sách chính này.\n\nVì sao các lựa chọn khác sai: {\"A\":\"Đây là lợi ích chính: component đã kiểm chứng giúp tăng độ tin cậy.\",\"B\":\"Đây là lợi ích chính: giảm rủi ro vì không phải viết mới hoàn toàn.\",\"C\":\"Đây là lợi ích chính: chuyên gia tập trung vào component tái sử dụng.\",\"E\":\"Đây là lợi ích chính: phát triển nhanh hơn nhờ tái sử dụng.\"}\n\nKhái niệm chính: Reuse benefits: dependability, process risk, specialists, accelerated development.\n\nMẹo nhớ: Loại 'maintenance costs' khỏi bốn lợi ích chuẩn.",
+      "answerSource": "from_exam",
+      "explanation": "Vì sao đúng: Bốn lợi ích chính thường được nêu của reuse là tăng độ tin cậy, giảm rủi ro quy trình, dùng hiệu quả chuyên gia và tăng tốc phát triển. 'Reduce maintenance costs' không nằm trong danh sách chính này.\n\nVì sao các lựa chọn khác sai: {\"A\":\"Đây là lợi ích chính: component đã kiểm chứng giúp tăng độ tin cậy.\",\"B\":\"Đây là lợi ích chính: giảm rủi ro vì không phải viết mới hoàn toàn.\",\"C\":\"Đây là lợi ích chính: chuyên gia tập trung vào component tái sử dụng.\",\"E\":\"Đây là lợi ích chính: phát triển nhanh hơn nhờ tái sử dụng.\"}\n\nKhái niệm chính: Reuse benefits: dependability, process risk, specialists, accelerated development.\n\nMẹo nhớ: Loại 'maintenance costs' khỏi bốn lợi ích chuẩn.",
+      "images": [
+        "FE SP22 HoaLac/4.jpg"
+      ],
+      "diagram": "",
+      "notes": "Ngu?n/ghi ch? ??p ?n: independent solve/cross-check (no filename key) | ?? tin c?y: medium | Không có answer key trong tên file; đáp án suy luận theo danh sách lợi ích reuse chuẩn. 'Reduce maintenance costs' cũng có thể được xem là lợi ích trong một số giáo trình."
+    },
+    {
+      "id": "q5",
+      "number": 5,
+      "points": null,
+      "content": "\"The Last Responsible Moment\" is a tool for which Lean Software Principle?\n\nA. Defer Commitment\nB. Empower People\nC. See the Whole\nD. Deliver Fast",
+      "type": "multiple_choice",
+      "answer": "**??p ?n:** A\n\nVì sao đúng: Last Responsible Moment là trì hoãn quyết định đến thời điểm muộn nhất mà vẫn còn trách nhiệm, tức Defer Commitment.\n\nVì sao các lựa chọn khác sai: {\"B\":\"Empower People là trao quyền cho đội, không phải trì hoãn quyết định.\",\"C\":\"See the Whole là nhìn toàn cục.\",\"D\":\"Deliver Fast là giao hàng nhanh.\"}\n\nKhái niệm chính: Last Responsible Moment → Defer Commitment.\n\nMẹo nhớ: Quyết định muộn nhất có trách nhiệm = Defer Commitment.",
+      "answerSource": "from_exam",
+      "explanation": "Vì sao đúng: Last Responsible Moment là trì hoãn quyết định đến thời điểm muộn nhất mà vẫn còn trách nhiệm, tức Defer Commitment.\n\nVì sao các lựa chọn khác sai: {\"B\":\"Empower People là trao quyền cho đội, không phải trì hoãn quyết định.\",\"C\":\"See the Whole là nhìn toàn cục.\",\"D\":\"Deliver Fast là giao hàng nhanh.\"}\n\nKhái niệm chính: Last Responsible Moment → Defer Commitment.\n\nMẹo nhớ: Quyết định muộn nhất có trách nhiệm = Defer Commitment.",
+      "images": [
+        "FE SP22 HoaLac/5.jpg"
+      ],
+      "diagram": "",
+      "notes": "Ngu?n/ghi ch? ??p ?n: filename key (5A) + independent solve | ?? tin c?y: high"
+    },
+    {
+      "id": "q6",
+      "number": 6,
+      "points": null,
+      "content": "Which of following is NOT true about incremental and iterative models?\n\nA. Iterative approaches release every feature with low fidelity and then improve fidelity over time. By fidelity we mean the completeness of the feature.\nB. Incremental approaches release features as they are finished with high fidelity.\nC. An incremental model is one where you can build each part of the system individually but you release all at once.\nD. In a model which is both iterative and incremental, we release features when they are usable. Over time the development team improves existing features and adds new ones.",
+      "type": "multiple_choice",
+      "answer": "**??p ?n:** C\n\nVì sao đúng: Incremental nghĩa là phát hành từng phần ngay khi hoàn thành. Câu nói 'build từng phần nhưng release tất cả cùng lúc' mâu thuẫn với bản chất incremental.\n\nVì sao các lựa chọn khác sai: {\"A\":\"Đúng: iterative lặp lại và tăng dần độ hoàn thiện (fidelity) của tính năng.\",\"B\":\"Đúng: incremental phát hành từng tính năng đã hoàn thiện với độ hoàn thiện cao.\",\"D\":\"Đúng: mô hình vừa iterative vừa incremental phát hành khi tính năng dùng được rồi cải tiến/thêm mới.\"}\n\nKhái niệm chính: Incremental = release từng increment; không phải gom tất cả rồi release một lần.\n\nMẹo nhớ: Release tất cả cùng lúc ≠ incremental.",
+      "answerSource": "from_exam",
+      "explanation": "Vì sao đúng: Incremental nghĩa là phát hành từng phần ngay khi hoàn thành. Câu nói 'build từng phần nhưng release tất cả cùng lúc' mâu thuẫn với bản chất incremental.\n\nVì sao các lựa chọn khác sai: {\"A\":\"Đúng: iterative lặp lại và tăng dần độ hoàn thiện (fidelity) của tính năng.\",\"B\":\"Đúng: incremental phát hành từng tính năng đã hoàn thiện với độ hoàn thiện cao.\",\"D\":\"Đúng: mô hình vừa iterative vừa incremental phát hành khi tính năng dùng được rồi cải tiến/thêm mới.\"}\n\nKhái niệm chính: Incremental = release từng increment; không phải gom tất cả rồi release một lần.\n\nMẹo nhớ: Release tất cả cùng lúc ≠ incremental.",
+      "images": [
+        "FE SP22 HoaLac/6.jpg"
+      ],
+      "diagram": "",
+      "notes": "Ngu?n/ghi ch? ??p ?n: filename key (6C) + independent solve | ?? tin c?y: high"
+    },
+    {
+      "id": "q7",
+      "number": 7,
+      "points": null,
+      "content": "Modules A and B both rely on global data or a global variable. This is an example of what type of coupling?\n\nA. Tight common coupling\nB. Tight external coupling\nC. Tight content coupling",
+      "type": "multiple_choice",
+      "answer": "**??p ?n:** A\n\nVì sao đúng: Hai module cùng phụ thuộc global data/variable là tight common coupling.\n\nVì sao các lựa chọn khác sai: {\"B\":\"External coupling là phụ thuộc format/protocol/interface bên ngoài.\",\"C\":\"Content coupling là module này truy cập/sửa trực tiếp bên trong module kia.\"}\n\nKhái niệm chính: Global data dùng chung → common coupling.\n\nMẹo nhớ: Biến global dùng chung = common coupling.",
+      "answerSource": "from_exam",
+      "explanation": "Vì sao đúng: Hai module cùng phụ thuộc global data/variable là tight common coupling.\n\nVì sao các lựa chọn khác sai: {\"B\":\"External coupling là phụ thuộc format/protocol/interface bên ngoài.\",\"C\":\"Content coupling là module này truy cập/sửa trực tiếp bên trong module kia.\"}\n\nKhái niệm chính: Global data dùng chung → common coupling.\n\nMẹo nhớ: Biến global dùng chung = common coupling.",
+      "images": [
+        "FE SP22 HoaLac/7.jpg"
+      ],
+      "diagram": "",
+      "notes": "Ngu?n/ghi ch? ??p ?n: filename key (7A) + independent solve | ?? tin c?y: high"
+    },
+    {
+      "id": "q8",
+      "number": 8,
+      "points": null,
+      "content": "A subsystem in an architecture must:\n\nA. be created separately and can operate individually.\nB. have business value.\nC. be integrated with one another or with existing subsystems.\nD. All of the answers",
+      "type": "multiple_choice",
+      "answer": "**??p ?n:** D\n\nVì sao đúng: Subsystem phải tạo riêng và vận hành độc lập được, có business value, đồng thời tích hợp được với các subsystem khác. Vì vậy cả A, B, C đều đúng.\n\nVì sao các lựa chọn khác sai: {\"A\":\"Đây là một yêu cầu đúng nhưng chỉ là một phần.\",\"B\":\"Đây là một yêu cầu đúng nhưng chỉ là một phần.\",\"C\":\"Đây là một yêu cầu đúng nhưng chỉ là một phần.\"}\n\nKhái niệm chính: Subsystem: độc lập + business value + tích hợp được.\n\nMẹo nhớ: Ba tiêu chí subsystem → All of the above.",
+      "answerSource": "from_exam",
+      "explanation": "Vì sao đúng: Subsystem phải tạo riêng và vận hành độc lập được, có business value, đồng thời tích hợp được với các subsystem khác. Vì vậy cả A, B, C đều đúng.\n\nVì sao các lựa chọn khác sai: {\"A\":\"Đây là một yêu cầu đúng nhưng chỉ là một phần.\",\"B\":\"Đây là một yêu cầu đúng nhưng chỉ là một phần.\",\"C\":\"Đây là một yêu cầu đúng nhưng chỉ là một phần.\"}\n\nKhái niệm chính: Subsystem: độc lập + business value + tích hợp được.\n\nMẹo nhớ: Ba tiêu chí subsystem → All of the above.",
+      "images": [
+        "FE SP22 HoaLac/8.jpg"
+      ],
+      "diagram": "",
+      "notes": "Ngu?n/ghi ch? ??p ?n: filename key (8D) + independent solve | ?? tin c?y: high"
+    },
+    {
+      "id": "q9",
+      "number": 9,
+      "points": null,
+      "content": "Which effective elements of the waterfall model than other ones?\n\nA. Documentation is produced in each phase.\nB. The product meets the immediate needs of customers.\nC. The waterfall model can deliver the software product with fast speed.\nD. All of the others",
+      "type": "multiple_choice",
+      "answer": "**??p ?n:** D\n\nVì sao đúng: Câu này trùng với HCM Q38, nơi answer key chính thức ghi D. Tuy nhiên tự lập luận chỉ thấy A chắc chắn đúng; B và C thường không phải ưu điểm của Waterfall, nên đáp án D cần đối chiếu lại đề gốc.\n\nVì sao các lựa chọn khác sai: {\"A\":\"A là ưu điểm thật (tài liệu được tạo ở mỗi phase), nhưng answer key của đề trùng chọn D.\",\"B\":\"Waterfall không nổi bật ở việc đáp ứng nhu cầu tức thời của khách hàng.\",\"C\":\"Waterfall thường chậm và tuần tự, không phải mô hình giao nhanh.\"}\n\nKhái niệm chính: Waterfall mạnh ở tài liệu và milestone từng phase.\n\nMẹo nhớ: Key D nhưng độ tin cậy thấp — cần xem đề gốc.",
+      "answerSource": "from_exam",
+      "explanation": "Vì sao đúng: Câu này trùng với HCM Q38, nơi answer key chính thức ghi D. Tuy nhiên tự lập luận chỉ thấy A chắc chắn đúng; B và C thường không phải ưu điểm của Waterfall, nên đáp án D cần đối chiếu lại đề gốc.\n\nVì sao các lựa chọn khác sai: {\"A\":\"A là ưu điểm thật (tài liệu được tạo ở mỗi phase), nhưng answer key của đề trùng chọn D.\",\"B\":\"Waterfall không nổi bật ở việc đáp ứng nhu cầu tức thời của khách hàng.\",\"C\":\"Waterfall thường chậm và tuần tự, không phải mô hình giao nhanh.\"}\n\nKhái niệm chính: Waterfall mạnh ở tài liệu và milestone từng phase.\n\nMẹo nhớ: Key D nhưng độ tin cậy thấp — cần xem đề gốc.",
+      "images": [
+        "FE SP22 HoaLac/9.jpg"
+      ],
+      "diagram": "",
+      "notes": "Ngu?n/ghi ch? ??p ?n: independent solve/cross-check (no filename key) | ?? tin c?y: low | Không có answer key trong tên file HoaLac. Câu trùng HCM Q38 có key D; tự giải nghiêng A. Giữ key D của đề trùng và đánh dấu low confidence."
+    },
+    {
+      "id": "q10",
+      "number": 10,
+      "points": null,
+      "content": "The difference between subsystems and modules are:\n\nA. Subsystems can independently comprise the business logic by itself while modules can't.\nB. Subsystems can communicate with other subsystems while modules cannot communicate with other modules.\nC. All of the answers.",
+      "type": "multiple_choice",
+      "answer": "**??p ?n:** A\n\nVì sao đúng: Subsystem có thể tự chứa business logic và vận hành độc lập; module là đơn vị code nhỏ hơn, không tự đảm nhận toàn bộ business logic.\n\nVì sao các lựa chọn khác sai: {\"B\":\"Module vẫn giao tiếp với module khác qua interface/parameter, nên câu này sai.\",\"C\":\"Không phải mọi ý đều đúng vì B sai.\"}\n\nKhái niệm chính: Subsystem tự chứa business logic; module thì không.\n\nMẹo nhớ: Business logic độc lập → subsystem.",
+      "answerSource": "from_exam",
+      "explanation": "Vì sao đúng: Subsystem có thể tự chứa business logic và vận hành độc lập; module là đơn vị code nhỏ hơn, không tự đảm nhận toàn bộ business logic.\n\nVì sao các lựa chọn khác sai: {\"B\":\"Module vẫn giao tiếp với module khác qua interface/parameter, nên câu này sai.\",\"C\":\"Không phải mọi ý đều đúng vì B sai.\"}\n\nKhái niệm chính: Subsystem tự chứa business logic; module thì không.\n\nMẹo nhớ: Business logic độc lập → subsystem.",
+      "images": [
+        "FE SP22 HoaLac/10A.jpg"
+      ],
+      "diagram": "",
+      "notes": "Ngu?n/ghi ch? ??p ?n: filename key (10A) + independent solve | ?? tin c?y: high"
+    },
+    {
+      "id": "q11",
+      "number": 11,
+      "points": null,
+      "content": "One of the practices of XP is \"Whole Team\". Which of the following statements align with its meaning?\n\nA. The whole team should be working together to meet the team's commitment\nB. All the skills necessary to deliver the software product should be present on the team.\nC. The whole team should be energized and passionate about the product they are building.\nD. The whole team should always sit together in a room",
+      "type": "multiple_choice",
+      "answer": "**??p ?n:** B\n\nVì sao đúng: Whole Team trong XP nhấn mạnh đội phải có đủ các kỹ năng cần thiết để giao sản phẩm, thay vì chia nhóm chức năng tách biệt.\n\nVì sao các lựa chọn khác sai: {\"A\":\"Làm việc cùng nhau là tinh thần chung, chưa phải định nghĩa cốt lõi của Whole Team.\",\"C\":\"Nhiệt huyết là yếu tố tinh thần, không phải định nghĩa Whole Team.\",\"D\":\"Ngồi cùng phòng là cách làm phổ biến nhưng không bắt buộc.\"}\n\nKhái niệm chính: Whole Team = đủ kỹ năng cần thiết trong cùng đội.\n\nMẹo nhớ: Đủ skill để giao sản phẩm = Whole Team.",
+      "answerSource": "from_exam",
+      "explanation": "Vì sao đúng: Whole Team trong XP nhấn mạnh đội phải có đủ các kỹ năng cần thiết để giao sản phẩm, thay vì chia nhóm chức năng tách biệt.\n\nVì sao các lựa chọn khác sai: {\"A\":\"Làm việc cùng nhau là tinh thần chung, chưa phải định nghĩa cốt lõi của Whole Team.\",\"C\":\"Nhiệt huyết là yếu tố tinh thần, không phải định nghĩa Whole Team.\",\"D\":\"Ngồi cùng phòng là cách làm phổ biến nhưng không bắt buộc.\"}\n\nKhái niệm chính: Whole Team = đủ kỹ năng cần thiết trong cùng đội.\n\nMẹo nhớ: Đủ skill để giao sản phẩm = Whole Team.",
+      "images": [
+        "FE SP22 HoaLac/11B.jpg"
+      ],
+      "diagram": "",
+      "notes": "Ngu?n/ghi ch? ??p ?n: filename key (11B) + independent solve | ?? tin c?y: high"
+    },
+    {
+      "id": "q12",
+      "number": 12,
+      "points": null,
+      "content": "The three types of loose coupling are:\n\nA. Data; Message; Data Structure\nB. Content; Common; External\nC. Data; Message; None\nD. Control; Data Structure; Loose",
+      "type": "multiple_choice",
+      "answer": "**??p ?n:** C\n\nVì sao đúng: Ba loại loose coupling là Data, Message và No/None coupling.\n\nVì sao các lựa chọn khác sai: {\"A\":\"Data Structure là medium coupling, không phải loose.\",\"B\":\"Content/Common/External là các loại tight coupling.\",\"D\":\"Control và Data Structure là medium coupling.\"}\n\nKhái niệm chính: Loose coupling = Data, Message, None.\n\nMẹo nhớ: Loose: Data – Message – None.",
+      "answerSource": "from_exam",
+      "explanation": "Vì sao đúng: Ba loại loose coupling là Data, Message và No/None coupling.\n\nVì sao các lựa chọn khác sai: {\"A\":\"Data Structure là medium coupling, không phải loose.\",\"B\":\"Content/Common/External là các loại tight coupling.\",\"D\":\"Control và Data Structure là medium coupling.\"}\n\nKhái niệm chính: Loose coupling = Data, Message, None.\n\nMẹo nhớ: Loose: Data – Message – None.",
+      "images": [
+        "FE SP22 HoaLac/12C.jpg"
+      ],
+      "diagram": "",
+      "notes": "Ngu?n/ghi ch? ??p ?n: filename key (12C) + independent solve | ?? tin c?y: high"
+    },
+    {
+      "id": "q13",
+      "number": 13,
+      "points": null,
+      "content": "Modules only share parameters. This is an example of what type of coupling?\n\nA. Loose data coupling\nB. Loose no coupling\nC. Loose message coupling",
+      "type": "multiple_choice",
+      "answer": "**??p ?n:** A\n\nVì sao đúng: Chỉ chia sẻ parameter (dữ liệu) giữa các module là loose data coupling.\n\nVì sao các lựa chọn khác sai: {\"B\":\"No coupling nghĩa là các module hoàn toàn không liên hệ.\",\"C\":\"Message coupling là truyền thông điệp, không chỉ parameter.\"}\n\nKhái niệm chính: Chia sẻ parameter → data coupling.\n\nMẹo nhớ: Chỉ parameter = data coupling.",
+      "answerSource": "from_exam",
+      "explanation": "Vì sao đúng: Chỉ chia sẻ parameter (dữ liệu) giữa các module là loose data coupling.\n\nVì sao các lựa chọn khác sai: {\"B\":\"No coupling nghĩa là các module hoàn toàn không liên hệ.\",\"C\":\"Message coupling là truyền thông điệp, không chỉ parameter.\"}\n\nKhái niệm chính: Chia sẻ parameter → data coupling.\n\nMẹo nhớ: Chỉ parameter = data coupling.",
+      "images": [
+        "FE SP22 HoaLac/13A.jpg"
+      ],
+      "diagram": "",
+      "notes": "Ngu?n/ghi ch? ??p ?n: filename key (13A) + independent solve | ?? tin c?y: high"
+    },
+    {
+      "id": "q14",
+      "number": 14,
+      "points": null,
+      "content": "A UNIX program where the output of one program is the input of another is an example of which of the software architecture models below?\n\nA. Blackboard Model.\nB. Layered Model\nC. Pipe-and-Filter Model.\nD. Event-based Model\nE. Client-Server Model.",
+      "type": "multiple_choice",
+      "answer": "**??p ?n:** C\n\nVì sao đúng: Chuỗi chương trình nối output→input chính là pipe-and-filter.\n\nVì sao các lựa chọn khác sai: {\"A\":\"Blackboard dùng kho dữ liệu chung.\",\"B\":\"Layered phân tầng.\",\"D\":\"Event-based phản ứng sự kiện.\",\"E\":\"Client-Server có server trung tâm.\"}\n\nKhái niệm chính: Pipe-and-filter = chuỗi xử lý output→input.\n\nMẹo nhớ: UNIX pipeline = Pipe-and-Filter.",
+      "answerSource": "from_exam",
+      "explanation": "Vì sao đúng: Chuỗi chương trình nối output→input chính là pipe-and-filter.\n\nVì sao các lựa chọn khác sai: {\"A\":\"Blackboard dùng kho dữ liệu chung.\",\"B\":\"Layered phân tầng.\",\"D\":\"Event-based phản ứng sự kiện.\",\"E\":\"Client-Server có server trung tâm.\"}\n\nKhái niệm chính: Pipe-and-filter = chuỗi xử lý output→input.\n\nMẹo nhớ: UNIX pipeline = Pipe-and-Filter.",
+      "images": [
+        "FE SP22 HoaLac/14C.jpg"
+      ],
+      "diagram": "",
+      "notes": "Ngu?n/ghi ch? ??p ?n: filename key (14C) + independent solve | ?? tin c?y: high"
+    },
+    {
+      "id": "q15",
+      "number": 15,
+      "points": null,
+      "content": "Which of the following models is best suited for a system that includes much functionality which would not necessarily need to have much interaction from a centralized service?\n\nA. blackboard\nB. client-server\nC. pipe-and-filter\nD. layered\nE. event-based",
+      "type": "multiple_choice",
+      "answer": "**??p ?n:** C\n\nVì sao đúng: Pipe-and-filter phù hợp khi nhiều chức năng xử lý độc lập, ghép nối qua luồng dữ liệu và không cần dịch vụ trung tâm điều phối.\n\nVì sao các lựa chọn khác sai: {\"A\":\"Blackboard cần một kho dữ liệu chung làm trung tâm.\",\"B\":\"Client-server cần server trung tâm xử lý yêu cầu.\",\"D\":\"Layered là phân tầng bên trong một ứng dụng.\",\"E\":\"Event-based thiên về phản ứng sự kiện hơn là các bước xử lý nối tiếp.\"}\n\nKhái niệm chính: Nhiều chức năng độc lập, không cần trung tâm → pipe-and-filter.\n\nMẹo nhớ: Không cần server trung tâm + xử lý nối tiếp → pipe-and-filter.",
+      "answerSource": "from_exam",
+      "explanation": "Vì sao đúng: Pipe-and-filter phù hợp khi nhiều chức năng xử lý độc lập, ghép nối qua luồng dữ liệu và không cần dịch vụ trung tâm điều phối.\n\nVì sao các lựa chọn khác sai: {\"A\":\"Blackboard cần một kho dữ liệu chung làm trung tâm.\",\"B\":\"Client-server cần server trung tâm xử lý yêu cầu.\",\"D\":\"Layered là phân tầng bên trong một ứng dụng.\",\"E\":\"Event-based thiên về phản ứng sự kiện hơn là các bước xử lý nối tiếp.\"}\n\nKhái niệm chính: Nhiều chức năng độc lập, không cần trung tâm → pipe-and-filter.\n\nMẹo nhớ: Không cần server trung tâm + xử lý nối tiếp → pipe-and-filter.",
+      "images": [
+        "FE SP22 HoaLac/15.jpg"
+      ],
+      "diagram": "",
+      "notes": "Ngu?n/ghi ch? ??p ?n: independent solve/cross-check (no filename key) | ?? tin c?y: medium | Không có answer key trong tên file; đáp án suy luận từ đặc điểm kiến trúc."
+    },
+    {
+      "id": "q16",
+      "number": 16,
+      "points": null,
+      "content": "What is a Requirements Specification?\n\nA. A process, how the requirements are written (specified)\nB. A product, a written specification of the requirements\nC. Both\nD. Neither",
+      "type": "multiple_choice",
+      "answer": "**??p ?n:** C\n\nVì sao đúng: Requirements specification vừa là quá trình viết/đặc tả yêu cầu, vừa là sản phẩm tài liệu đặc tả.\n\nVì sao các lựa chọn khác sai: {\"A\":\"Chỉ nêu quá trình, thiếu sản phẩm tài liệu.\",\"B\":\"Chỉ nêu sản phẩm, thiếu quá trình.\",\"D\":\"Sai vì cả hai khía cạnh đều đúng.\"}\n\nKhái niệm chính: Requirements specification = process + product.\n\nMẹo nhớ: Vừa quy trình vừa tài liệu → Both.",
+      "answerSource": "from_exam",
+      "explanation": "Vì sao đúng: Requirements specification vừa là quá trình viết/đặc tả yêu cầu, vừa là sản phẩm tài liệu đặc tả.\n\nVì sao các lựa chọn khác sai: {\"A\":\"Chỉ nêu quá trình, thiếu sản phẩm tài liệu.\",\"B\":\"Chỉ nêu sản phẩm, thiếu quá trình.\",\"D\":\"Sai vì cả hai khía cạnh đều đúng.\"}\n\nKhái niệm chính: Requirements specification = process + product.\n\nMẹo nhớ: Vừa quy trình vừa tài liệu → Both.",
+      "images": [
+        "FE SP22 HoaLac/16C.jpg"
+      ],
+      "diagram": "",
+      "notes": "Ngu?n/ghi ch? ??p ?n: filename key (16C) + independent solve | ?? tin c?y: high"
+    },
+    {
+      "id": "q17",
+      "number": 17,
+      "points": null,
+      "content": "Choose the most accurate answer: Cohesion describes\n\nA. how well everything within a module fits together.\nB. decomposability\nC. how changes do not cross boundaries of modules.\nD. loose coupling",
+      "type": "multiple_choice",
+      "answer": "**??p ?n:** A\n\nVì sao đúng: Cohesion đo mức độ mọi thành phần bên trong module ăn khớp/phù hợp với nhau.\n\nVì sao các lựa chọn khác sai: {\"B\":\"Decomposability là khả năng tách hệ thống thành module.\",\"C\":\"Thay đổi không vượt biên module là mục tiêu của low coupling.\",\"D\":\"Loose coupling là khái niệm giữa các module.\"}\n\nKhái niệm chính: Cohesion = bên trong module gắn kết.\n\nMẹo nhớ: Cohesion: trong module; coupling: giữa module.",
+      "answerSource": "from_exam",
+      "explanation": "Vì sao đúng: Cohesion đo mức độ mọi thành phần bên trong module ăn khớp/phù hợp với nhau.\n\nVì sao các lựa chọn khác sai: {\"B\":\"Decomposability là khả năng tách hệ thống thành module.\",\"C\":\"Thay đổi không vượt biên module là mục tiêu của low coupling.\",\"D\":\"Loose coupling là khái niệm giữa các module.\"}\n\nKhái niệm chính: Cohesion = bên trong module gắn kết.\n\nMẹo nhớ: Cohesion: trong module; coupling: giữa module.",
+      "images": [
+        "FE SP22 HoaLac/17A.jpg"
+      ],
+      "diagram": "",
+      "notes": "Ngu?n/ghi ch? ??p ?n: filename key (17A) + independent solve | ?? tin c?y: high"
+    },
+    {
+      "id": "q18",
+      "number": 18,
+      "points": null,
+      "content": "Which is statement true?\n\nA. Commits should happen only at the end of a daily coding session.\nB. Only one line of code should change per commit\nC. Commit messages are only helpful to you at the time you make them.\nD. Branching aids developers seeking to work on the same code simultaneously.",
+      "type": "multiple_choice",
+      "answer": "**??p ?n:** D\n\nVì sao đúng: Branching cho phép nhiều developer làm việc song song trên cùng codebase mà không giẫm chân nhau.\n\nVì sao các lựa chọn khác sai: {\"A\":\"Commit nên thực hiện thường xuyên theo từng thay đổi logic, không chỉ cuối ngày.\",\"B\":\"Không có quy tắc mỗi commit chỉ một dòng code.\",\"C\":\"Commit message còn hữu ích lâu dài cho lịch sử và người khác.\"}\n\nKhái niệm chính: Branch để làm song song trên cùng codebase.\n\nMẹo nhớ: Nhiều người cùng code → branching.",
+      "answerSource": "from_exam",
+      "explanation": "Vì sao đúng: Branching cho phép nhiều developer làm việc song song trên cùng codebase mà không giẫm chân nhau.\n\nVì sao các lựa chọn khác sai: {\"A\":\"Commit nên thực hiện thường xuyên theo từng thay đổi logic, không chỉ cuối ngày.\",\"B\":\"Không có quy tắc mỗi commit chỉ một dòng code.\",\"C\":\"Commit message còn hữu ích lâu dài cho lịch sử và người khác.\"}\n\nKhái niệm chính: Branch để làm song song trên cùng codebase.\n\nMẹo nhớ: Nhiều người cùng code → branching.",
+      "images": [
+        "FE SP22 HoaLac/18.jpg"
+      ],
+      "diagram": "",
+      "notes": "Ngu?n/ghi ch? ??p ?n: filename key (18D) + independent solve | ?? tin c?y: high"
+    },
+    {
+      "id": "q19",
+      "number": 19,
+      "points": null,
+      "content": "Which of the four aspects of modularity can be described as: Containment of constructs and concepts within a module.\n\nA. Information Hiding\nB. Cohesion\nC. Data Encapsulation\nD. Coupling",
+      "type": "multiple_choice",
+      "answer": "**??p ?n:** C\n\nVì sao đúng: Data encapsulation là việc gói/che giấu dữ liệu và cấu trúc bên trong module, chỉ lộ interface cần thiết.\n\nVì sao các lựa chọn khác sai: {\"A\":\"Information hiding là ẩn chi tiết implementation nói chung, không chỉ dữ liệu.\",\"B\":\"Cohesion là mức gắn kết bên trong module.\",\"D\":\"Coupling là mức phụ thuộc giữa các module.\"}\n\nKhái niệm chính: Containment of constructs/concepts → Data Encapsulation.\n\nMẹo nhớ: Gói dữ liệu trong module = encapsulation.",
+      "answerSource": "from_exam",
+      "explanation": "Vì sao đúng: Data encapsulation là việc gói/che giấu dữ liệu và cấu trúc bên trong module, chỉ lộ interface cần thiết.\n\nVì sao các lựa chọn khác sai: {\"A\":\"Information hiding là ẩn chi tiết implementation nói chung, không chỉ dữ liệu.\",\"B\":\"Cohesion là mức gắn kết bên trong module.\",\"D\":\"Coupling là mức phụ thuộc giữa các module.\"}\n\nKhái niệm chính: Containment of constructs/concepts → Data Encapsulation.\n\nMẹo nhớ: Gói dữ liệu trong module = encapsulation.",
+      "images": [
+        "FE SP22 HoaLac/19C.jpg"
+      ],
+      "diagram": "",
+      "notes": "Ngu?n/ghi ch? ??p ?n: filename key (19C) + independent solve | ?? tin c?y: high"
+    },
+    {
+      "id": "q20",
+      "number": 20,
+      "points": null,
+      "content": "If you need to have a cutover strategy where the replacement machine is ready for a full setup and install, then you would choose which of the following cutover strategies?\n\nA. Hot failover\nB. Warm standby\nC. Cold backup\nD. Warm failover",
+      "type": "multiple_choice",
+      "answer": "**??p ?n:** C\n\nVì sao đúng: Cold backup: máy thay thế chưa chạy, cần cài đặt và setup đầy đủ trước khi dùng.\n\nVì sao các lựa chọn khác sai: {\"A\":\"Hot failover: hệ thống thay thế đã chạy và sẵn sàng tiếp quản ngay.\",\"B\":\"Warm standby: hệ thống dự phòng đã chạy một phần, không cần setup đầy đủ.\",\"D\":\"Warm failover không phải một trong ba chiến lược cutover chuẩn.\"}\n\nKhái niệm chính: Cold backup = cần setup/install đầy đủ.\n\nMẹo nhớ: Cần full setup → cold backup.",
+      "answerSource": "from_exam",
+      "explanation": "Vì sao đúng: Cold backup: máy thay thế chưa chạy, cần cài đặt và setup đầy đủ trước khi dùng.\n\nVì sao các lựa chọn khác sai: {\"A\":\"Hot failover: hệ thống thay thế đã chạy và sẵn sàng tiếp quản ngay.\",\"B\":\"Warm standby: hệ thống dự phòng đã chạy một phần, không cần setup đầy đủ.\",\"D\":\"Warm failover không phải một trong ba chiến lược cutover chuẩn.\"}\n\nKhái niệm chính: Cold backup = cần setup/install đầy đủ.\n\nMẹo nhớ: Cần full setup → cold backup.",
+      "images": [
+        "FE SP22 HoaLac/20C.jpg"
+      ],
+      "diagram": "",
+      "notes": "Ngu?n/ghi ch? ??p ?n: filename key (20C) + independent solve | ?? tin c?y: high"
+    },
+    {
+      "id": "q21",
+      "number": 21,
+      "points": null,
+      "content": "Choose the most accurate answer. Low coupling aids in.\n\nA. Decomposability\nB. Abstracting away complex information\nC. Ensuring that changes don't cross boundaries of modules\nD. Lower corruption rate of data",
+      "type": "multiple_choice",
+      "answer": "**??p ?n:** C\n\nVì sao đúng: Low coupling giúp thay đổi trong một module ít lan sang module khác, tức thay đổi không vượt biên module.\n\nVì sao các lựa chọn khác sai: {\"A\":\"Decomposability là khả năng tách module.\",\"B\":\"Abstracting away complex information là information hiding.\",\"D\":\"Giảm corruption dữ liệu là lợi ích của encapsulation, không phải coupling.\"}\n\nKhái niệm chính: Low coupling → thay đổi không lan qua biên module.\n\nMẹo nhớ: Coupling thấp = thay đổi cục bộ.",
+      "answerSource": "from_exam",
+      "explanation": "Vì sao đúng: Low coupling giúp thay đổi trong một module ít lan sang module khác, tức thay đổi không vượt biên module.\n\nVì sao các lựa chọn khác sai: {\"A\":\"Decomposability là khả năng tách module.\",\"B\":\"Abstracting away complex information là information hiding.\",\"D\":\"Giảm corruption dữ liệu là lợi ích của encapsulation, không phải coupling.\"}\n\nKhái niệm chính: Low coupling → thay đổi không lan qua biên module.\n\nMẹo nhớ: Coupling thấp = thay đổi cục bộ.",
+      "images": [
+        "FE SP22 HoaLac/21C.jpg"
+      ],
+      "diagram": "",
+      "notes": "Ngu?n/ghi ch? ??p ?n: filename key (21C) + independent solve | ?? tin c?y: high"
+    },
+    {
+      "id": "q22",
+      "number": 22,
+      "points": null,
+      "content": "Which of the following statements align with the value \"Working software over comprehensive documentation\" of Agile manifesto?\n\nA. Don't do documentation on agile project\nB. Create documentation when it provides value\nC. Must write documentation to fulfill company policy",
+      "type": "multiple_choice",
+      "answer": "**??p ?n:** B\n\nVì sao đúng: Giá trị này không phủ nhận tài liệu; nó ưu tiên phần mềm chạy được và khuyến khích tạo tài liệu khi thực sự mang lại giá trị.\n\nVì sao các lựa chọn khác sai: {\"A\":\"Agile không cấm tài liệu; bỏ hẳn tài liệu là hiểu sai.\",\"C\":\"Viết tài liệu chỉ để đối phó policy không phải tinh thần Agile.\"}\n\nKhái niệm chính: Working software > documentation, nhưng vẫn tạo tài liệu có giá trị.\n\nMẹo nhớ: Tài liệu khi có giá trị, không phải bỏ hẳn.",
+      "answerSource": "from_exam",
+      "explanation": "Vì sao đúng: Giá trị này không phủ nhận tài liệu; nó ưu tiên phần mềm chạy được và khuyến khích tạo tài liệu khi thực sự mang lại giá trị.\n\nVì sao các lựa chọn khác sai: {\"A\":\"Agile không cấm tài liệu; bỏ hẳn tài liệu là hiểu sai.\",\"C\":\"Viết tài liệu chỉ để đối phó policy không phải tinh thần Agile.\"}\n\nKhái niệm chính: Working software > documentation, nhưng vẫn tạo tài liệu có giá trị.\n\nMẹo nhớ: Tài liệu khi có giá trị, không phải bỏ hẳn.",
+      "images": [
+        "FE SP22 HoaLac/22B.jpg"
+      ],
+      "diagram": "",
+      "notes": "Ngu?n/ghi ch? ??p ?n: filename key (22B) + independent solve | ?? tin c?y: high"
+    },
+    {
+      "id": "q23",
+      "number": 23,
+      "points": null,
+      "content": "The loosest type of coupling; components only communicate through parameters or message passing. This is an example of what type of coupling?\n\nA. Loose no coupling\nB. Loose data coupling\nC. Loose message coupling",
+      "type": "multiple_choice",
+      "answer": "**??p ?n:** C\n\nVì sao đúng: Message coupling là loại lỏng nhất: các thành phần chỉ trao đổi thông điệp/parameter, không chia sẻ dữ liệu hay điều khiển.\n\nVì sao các lựa chọn khác sai: {\"A\":\"No coupling là không có liên hệ nào, còn ở đây vẫn truyền thông điệp.\",\"B\":\"Data coupling chia sẻ dữ liệu/parameter cụ thể.\"}\n\nKhái niệm chính: Loosest coupling = message coupling.\n\nMẹo nhớ: Chỉ message/parameter → message coupling.",
+      "answerSource": "from_exam",
+      "explanation": "Vì sao đúng: Message coupling là loại lỏng nhất: các thành phần chỉ trao đổi thông điệp/parameter, không chia sẻ dữ liệu hay điều khiển.\n\nVì sao các lựa chọn khác sai: {\"A\":\"No coupling là không có liên hệ nào, còn ở đây vẫn truyền thông điệp.\",\"B\":\"Data coupling chia sẻ dữ liệu/parameter cụ thể.\"}\n\nKhái niệm chính: Loosest coupling = message coupling.\n\nMẹo nhớ: Chỉ message/parameter → message coupling.",
+      "images": [
+        "FE SP22 HoaLac/23C.jpg"
+      ],
+      "diagram": "",
+      "notes": "Ngu?n/ghi ch? ??p ?n: filename key (23C) + independent solve | ?? tin c?y: high"
+    },
+    {
+      "id": "q24",
+      "number": 24,
+      "points": null,
+      "content": "Modules rely on externally imposed format (or protocol or interface). This is an example of what type of coupling?\n\nA. Tight common coupling\nB. Tight content coupling\nC. Tight external coupling",
+      "type": "multiple_choice",
+      "answer": "**??p ?n:** C\n\nVì sao đúng: Phụ thuộc format/protocol/interface do bên ngoài áp đặt là tight external coupling.\n\nVì sao các lựa chọn khác sai: {\"A\":\"Common coupling là dùng chung global data.\",\"B\":\"Content coupling là truy cập trực tiếp bên trong module khác.\"}\n\nKhái niệm chính: External format/protocol → external coupling.\n\nMẹo nhớ: Phụ thuộc chuẩn bên ngoài = external coupling.",
+      "answerSource": "from_exam",
+      "explanation": "Vì sao đúng: Phụ thuộc format/protocol/interface do bên ngoài áp đặt là tight external coupling.\n\nVì sao các lựa chọn khác sai: {\"A\":\"Common coupling là dùng chung global data.\",\"B\":\"Content coupling là truy cập trực tiếp bên trong module khác.\"}\n\nKhái niệm chính: External format/protocol → external coupling.\n\nMẹo nhớ: Phụ thuộc chuẩn bên ngoài = external coupling.",
+      "images": [
+        "FE SP22 HoaLac/24C.jpg"
+      ],
+      "diagram": "",
+      "notes": "Ngu?n/ghi ch? ??p ?n: filename key (24C) + independent solve | ?? tin c?y: high"
+    },
+    {
+      "id": "q25",
+      "number": 25,
+      "points": null,
+      "content": "The two types of strong cohesion are:\n\nA. Coincidental, temporal\nB. Object, strong\nC. Object, functional\nD. Communicational, sequential",
+      "type": "multiple_choice",
+      "answer": "**??p ?n:** C\n\nVì sao đúng: Hai loại strong cohesion là Object và Functional.\n\nVì sao các lựa chọn khác sai: {\"A\":\"Coincidental và temporal là weak cohesion.\",\"B\":\"'Strong' không phải tên một loại cohesion.\",\"D\":\"Communicational và sequential là medium cohesion.\"}\n\nKhái niệm chính: Strong cohesion = Object + Functional.\n\nMẹo nhớ: Mạnh: Object – Functional.",
+      "answerSource": "from_exam",
+      "explanation": "Vì sao đúng: Hai loại strong cohesion là Object và Functional.\n\nVì sao các lựa chọn khác sai: {\"A\":\"Coincidental và temporal là weak cohesion.\",\"B\":\"'Strong' không phải tên một loại cohesion.\",\"D\":\"Communicational và sequential là medium cohesion.\"}\n\nKhái niệm chính: Strong cohesion = Object + Functional.\n\nMẹo nhớ: Mạnh: Object – Functional.",
+      "images": [
+        "FE SP22 HoaLac/25C.jpg"
+      ],
+      "diagram": "",
+      "notes": "Ngu?n/ghi ch? ??p ?n: filename key (25C) + independent solve | ?? tin c?y: high"
+    },
+    {
+      "id": "q26",
+      "number": 26,
+      "points": null,
+      "content": "Which of the following statements about cohesion is true?\n\nA. Cohesion measures how well everything within a module fits together.\nB. Describes the implementation of a single logical entity or function.\nC. Represents a desirable design attitude.\nD. High cohesion is the aim in software development.\nE. All of the answers",
+      "type": "multiple_choice",
+      "answer": "**??p ?n:** E\n\nVì sao đúng: Cả bốn phát biểu A-D đều đúng về cohesion, nên đáp án bao quát là E.\n\nVì sao các lựa chọn khác sai: {\"A\":\"Đúng nhưng chỉ là một phát biểu.\",\"B\":\"Đúng nhưng chỉ là một phát biểu.\",\"C\":\"Đúng nhưng chỉ là một phát biểu.\",\"D\":\"Đúng nhưng chỉ là một phát biểu.\"}\n\nKhái niệm chính: Cohesion: đo gắn kết, hướng tới high cohesion.\n\nMẹo nhớ: Tất cả phát biểu đúng → All of the answers.",
+      "answerSource": "from_exam",
+      "explanation": "Vì sao đúng: Cả bốn phát biểu A-D đều đúng về cohesion, nên đáp án bao quát là E.\n\nVì sao các lựa chọn khác sai: {\"A\":\"Đúng nhưng chỉ là một phát biểu.\",\"B\":\"Đúng nhưng chỉ là một phát biểu.\",\"C\":\"Đúng nhưng chỉ là một phát biểu.\",\"D\":\"Đúng nhưng chỉ là một phát biểu.\"}\n\nKhái niệm chính: Cohesion: đo gắn kết, hướng tới high cohesion.\n\nMẹo nhớ: Tất cả phát biểu đúng → All of the answers.",
+      "images": [
+        "FE SP22 HoaLac/26E.jpg"
+      ],
+      "diagram": "",
+      "notes": "Ngu?n/ghi ch? ??p ?n: filename key (26E) + independent solve | ?? tin c?y: high"
+    },
+    {
+      "id": "q27",
+      "number": 27,
+      "points": null,
+      "content": "A team is working on a problem where the requirements are well known but they are short on time. They prefer to start the design phase when some of the requirements have been defined. Similarly, they want to start coding when the design for part of the system is ready. What model will best fit their needs?\n\nA. Sashimi\nB. V-model\nC. Waterfall\nD. Spiral",
+      "type": "multiple_choice",
+      "answer": "**??p ?n:** A\n\nVì sao đúng: Sashimi là waterfall nhưng các phase chồng lấn, cho phép bắt đầu design/coding sớm khi một phần tài liệu đã sẵn sàng.\n\nVì sao các lựa chọn khác sai: {\"B\":\"V-model nhấn mạnh kiểm thử tương ứng từng phase, không phải chồng lấn.\",\"C\":\"Waterfall thuần tuần tự, phải xong phase trước mới sang phase sau.\",\"D\":\"Spiral tập trung quản lý rủi ro qua các vòng lặp.\"}\n\nKhái niệm chính: Sashimi = waterfall chồng lấn phase.\n\nMẹo nhớ: Bắt đầu phase sau sớm = Sashimi.",
+      "answerSource": "from_exam",
+      "explanation": "Vì sao đúng: Sashimi là waterfall nhưng các phase chồng lấn, cho phép bắt đầu design/coding sớm khi một phần tài liệu đã sẵn sàng.\n\nVì sao các lựa chọn khác sai: {\"B\":\"V-model nhấn mạnh kiểm thử tương ứng từng phase, không phải chồng lấn.\",\"C\":\"Waterfall thuần tuần tự, phải xong phase trước mới sang phase sau.\",\"D\":\"Spiral tập trung quản lý rủi ro qua các vòng lặp.\"}\n\nKhái niệm chính: Sashimi = waterfall chồng lấn phase.\n\nMẹo nhớ: Bắt đầu phase sau sớm = Sashimi.",
+      "images": [
+        "FE SP22 HoaLac/27A.jpg"
+      ],
+      "diagram": "",
+      "notes": "Ngu?n/ghi ch? ??p ?n: filename key (27A) + independent solve | ?? tin c?y: high"
+    },
+    {
+      "id": "q28",
+      "number": 28,
+      "points": null,
+      "content": "The three types of tight coupling are:\n\nA. Control; Data Structure; Message\nB. Content; Common; External\nC. There is no such thing as tight coupling\nD. Data; Message; None",
+      "type": "multiple_choice",
+      "answer": "**??p ?n:** B\n\nVì sao đúng: Ba loại tight coupling là Content, Common và External.\n\nVì sao các lựa chọn khác sai: {\"A\":\"Control/Data Structure là medium coupling, Message là loose.\",\"C\":\"Tight coupling có tồn tại.\",\"D\":\"Data/Message/None là loose coupling.\"}\n\nKhái niệm chính: Tight coupling = Content, Common, External.\n\nMẹo nhớ: Chặt: Content – Common – External.",
+      "answerSource": "from_exam",
+      "explanation": "Vì sao đúng: Ba loại tight coupling là Content, Common và External.\n\nVì sao các lựa chọn khác sai: {\"A\":\"Control/Data Structure là medium coupling, Message là loose.\",\"C\":\"Tight coupling có tồn tại.\",\"D\":\"Data/Message/None là loose coupling.\"}\n\nKhái niệm chính: Tight coupling = Content, Common, External.\n\nMẹo nhớ: Chặt: Content – Common – External.",
+      "images": [
+        "FE SP22 HoaLac/28B.jpg"
+      ],
+      "diagram": "",
+      "notes": "Ngu?n/ghi ch? ??p ?n: filename key (28B) + independent solve | ?? tin c?y: high"
+    },
+    {
+      "id": "q29",
+      "number": 29,
+      "points": null,
+      "content": "What is difference between design pattern and application framework?\n\nA. Application framework can be run immediately without implementing while the design pattern must be implemented or extended depending the abstraction to run\nB. Application framework must be implemented or extending depending the abstraction to run while the design pattern can be run without implementing\nC. All of the others",
+      "type": "multiple_choice",
+      "answer": "**??p ?n:** A\n\nVì sao đúng: Application framework cung cấp khung chạy được ngay; design pattern là giải pháp thiết kế phải được implement/extension trong bối cảnh cụ thể.\n\nVì sao các lựa chọn khác sai: {\"B\":\"Đảo ngược: framework chạy được ngay, pattern cần implement.\",\"C\":\"Không phải mọi ý đều đúng vì B sai.\"}\n\nKhái niệm chính: Framework chạy ngay; pattern phải implement.\n\nMẹo nhớ: Pattern = phải code; framework = khung chạy được.",
+      "answerSource": "from_exam",
+      "explanation": "Vì sao đúng: Application framework cung cấp khung chạy được ngay; design pattern là giải pháp thiết kế phải được implement/extension trong bối cảnh cụ thể.\n\nVì sao các lựa chọn khác sai: {\"B\":\"Đảo ngược: framework chạy được ngay, pattern cần implement.\",\"C\":\"Không phải mọi ý đều đúng vì B sai.\"}\n\nKhái niệm chính: Framework chạy ngay; pattern phải implement.\n\nMẹo nhớ: Pattern = phải code; framework = khung chạy được.",
+      "images": [
+        "FE SP22 HoaLac/29.jpg"
+      ],
+      "diagram": "",
+      "notes": "Ngu?n/ghi ch? ??p ?n: filename key (29A) + independent solve | ?? tin c?y: high"
+    },
+    {
+      "id": "q30",
+      "number": 30,
+      "points": null,
+      "content": "In your current project, you have access to some intern development resources, which are not currently operating at full capacity. You also know that the testing timeline will be truncated, due to delays in critical-path module development. Which strategy should you employ?\n\nA. Allow the testing team to work without (or with quick-to-develop) drivers and stubs, and utilize the intern resources to aid testing once all critical-path development is complete\nB. Utilize the intern resources to design and develop drivers and stubs, while work continues on critical-path module development\nC. Allow the testing team to work without (or with quick-to-develop) drivers and stubs, while using intern resources to aid critical-path development\nD. Make no changes to the current project testing or development allocations, utilizing intern resources to create documentation",
+      "type": "multiple_choice",
+      "answer": "**??p ?n:** B\n\nVì sao đúng: Tận dụng intern đang rảnh để viết driver/stub giúp test chạy song song với phát triển critical path, tránh lãng phí thời gian chờ.\n\nVì sao các lựa chọn khác sai: {\"A\":\"Chờ phát triển xong mới test sẽ làm testing timeline càng bị nén.\",\"C\":\"Không dùng intern để hỗ trợ test, trong khi test đang thiếu driver/stub.\",\"D\":\"Dùng intern viết tài liệu không giải quyết nút thắt testing.\"}\n\nKhái niệm chính: Driver/stub sớm → test song song với development.\n\nMẹo nhớ: Intern rảnh → viết driver/stub.",
+      "answerSource": "from_exam",
+      "explanation": "Vì sao đúng: Tận dụng intern đang rảnh để viết driver/stub giúp test chạy song song với phát triển critical path, tránh lãng phí thời gian chờ.\n\nVì sao các lựa chọn khác sai: {\"A\":\"Chờ phát triển xong mới test sẽ làm testing timeline càng bị nén.\",\"C\":\"Không dùng intern để hỗ trợ test, trong khi test đang thiếu driver/stub.\",\"D\":\"Dùng intern viết tài liệu không giải quyết nút thắt testing.\"}\n\nKhái niệm chính: Driver/stub sớm → test song song với development.\n\nMẹo nhớ: Intern rảnh → viết driver/stub.",
+      "images": [
+        "FE SP22 HoaLac/30B.jpg"
+      ],
+      "diagram": "",
+      "notes": "Ngu?n/ghi ch? ??p ?n: filename key (30B) + independent solve | ?? tin c?y: high"
+    },
+    {
+      "id": "q31",
+      "number": 31,
+      "points": null,
+      "content": "What is difference between design pattern and application framework?\n\nA. Application framework can be run immediately without implementing while the design pattern must be implemented or extended depending the abstraction to run\nB. Application framework must be implemented or extending depending the abstraction to run while the design pattern can be run without implementing\nC. All of the others",
+      "type": "multiple_choice",
+      "answer": "**??p ?n:** A\n\nVì sao đúng: Application framework cung cấp khung chạy được ngay; design pattern phải được implement/extension.\n\nVì sao các lựa chọn khác sai: {\"B\":\"Đảo ngược vai trò của framework và pattern.\",\"C\":\"Không phải mọi ý đều đúng vì B sai.\"}\n\nKhái niệm chính: Framework chạy ngay; pattern phải implement.\n\nMẹo nhớ: Pattern = phải code; framework = khung chạy được.",
+      "answerSource": "from_exam",
+      "explanation": "Vì sao đúng: Application framework cung cấp khung chạy được ngay; design pattern phải được implement/extension.\n\nVì sao các lựa chọn khác sai: {\"B\":\"Đảo ngược vai trò của framework và pattern.\",\"C\":\"Không phải mọi ý đều đúng vì B sai.\"}\n\nKhái niệm chính: Framework chạy ngay; pattern phải implement.\n\nMẹo nhớ: Pattern = phải code; framework = khung chạy được.",
+      "images": [
+        "FE SP22 HoaLac/31.jpg"
+      ],
+      "diagram": "",
+      "notes": "Ngu?n/ghi ch? ??p ?n: filename key (31A) + independent solve | ?? tin c?y: high"
+    },
+    {
+      "id": "q32",
+      "number": 32,
+      "points": null,
+      "content": "\"The Last Responsible Moment\" is a tool for which Lean Software Principle?\n\nA. Defer Commitment\nB. Empower People\nC. See the Whole\nD. Deliver Fast",
+      "type": "multiple_choice",
+      "answer": "**??p ?n:** A\n\nVì sao đúng: Last Responsible Moment là trì hoãn quyết định đến thời điểm muộn nhất còn trách nhiệm → Defer Commitment.\n\nVì sao các lựa chọn khác sai: {\"B\":\"Empower People là trao quyền.\",\"C\":\"See the Whole là nhìn toàn cục.\",\"D\":\"Deliver Fast là giao nhanh.\"}\n\nKhái niệm chính: Last Responsible Moment → Defer Commitment.\n\nMẹo nhớ: Quyết định muộn nhất = Defer Commitment.",
+      "answerSource": "from_exam",
+      "explanation": "Vì sao đúng: Last Responsible Moment là trì hoãn quyết định đến thời điểm muộn nhất còn trách nhiệm → Defer Commitment.\n\nVì sao các lựa chọn khác sai: {\"B\":\"Empower People là trao quyền.\",\"C\":\"See the Whole là nhìn toàn cục.\",\"D\":\"Deliver Fast là giao nhanh.\"}\n\nKhái niệm chính: Last Responsible Moment → Defer Commitment.\n\nMẹo nhớ: Quyết định muộn nhất = Defer Commitment.",
+      "images": [
+        "FE SP22 HoaLac/32A.jpg"
+      ],
+      "diagram": "",
+      "notes": "Ngu?n/ghi ch? ??p ?n: filename key (32A) + independent solve | ?? tin c?y: high"
+    },
+    {
+      "id": "q33",
+      "number": 33,
+      "points": null,
+      "content": "Which of the following is most preferred?\n\nA. Allowing one module to affect the program flow of another via the use of a flag (control coupling)\nB. Having more than one module rely on the same version of the RSS standard (external coupling)\nC. Allowing one module to affect the program flow of another via the use of a state message (message coupling)\nD. Having two modules rely on the same global information structure (common coupling)",
+      "type": "multiple_choice",
+      "answer": "**??p ?n:** C\n\nVì sao đúng: Message coupling lỏng hơn control/common/external, nên được ưu tiên nhất trong các lựa chọn.\n\nVì sao các lựa chọn khác sai: {\"A\":\"Control coupling là tight coupling vì module này điều khiển luồng module kia.\",\"B\":\"External coupling là tight coupling do phụ thuộc chuẩn bên ngoài.\",\"D\":\"Common coupling là tight coupling do dùng chung global data.\"}\n\nKhái niệm chính: Ưu tiên coupling lỏng nhất: message coupling.\n\nMẹo nhớ: Message > external > common > control về độ lỏng.",
+      "answerSource": "from_exam",
+      "explanation": "Vì sao đúng: Message coupling lỏng hơn control/common/external, nên được ưu tiên nhất trong các lựa chọn.\n\nVì sao các lựa chọn khác sai: {\"A\":\"Control coupling là tight coupling vì module này điều khiển luồng module kia.\",\"B\":\"External coupling là tight coupling do phụ thuộc chuẩn bên ngoài.\",\"D\":\"Common coupling là tight coupling do dùng chung global data.\"}\n\nKhái niệm chính: Ưu tiên coupling lỏng nhất: message coupling.\n\nMẹo nhớ: Message > external > common > control về độ lỏng.",
+      "images": [
+        "FE SP22 HoaLac/33C.jpg"
+      ],
+      "diagram": "",
+      "notes": "Ngu?n/ghi ch? ??p ?n: filename key (33C) + independent solve | ?? tin c?y: high"
+    },
+    {
+      "id": "q34",
+      "number": 34,
+      "points": null,
+      "content": "What is difference between throw-away prototyping and exploratory development?\n\nA. The throw-away prototyping starts with poor understand requirement while the other start with well understood ones\nB. The throw-away prototyping starts with well understood requirement while the other start with poor understand ones\nC. The throw-away prototyping get the ideas from the customer's proposal while the other get the ideas from the developer's prototype\nD. None of the others",
+      "type": "multiple_choice",
+      "answer": "**??p ?n:** A\n\nVì sao đúng: Throw-away prototyping dùng khi yêu cầu chưa được hiểu rõ, để làm rõ; exploratory development bắt đầu với yêu cầu đã hiểu tương đối và phát triển dần.\n\nVì sao các lựa chọn khác sai: {\"B\":\"Đảo ngược: throw-away bắt đầu với yêu cầu chưa rõ, không phải đã rõ.\",\"C\":\"Đây không phải khác biệt cốt lõi giữa hai cách.\",\"D\":\"Có khác biệt rõ về mức độ hiểu yêu cầu ban đầu.\"}\n\nKhái niệm chính: Throw-away: yêu cầu chưa rõ; exploratory: yêu cầu đã hiểu.\n\nMẹo nhớ: Chưa rõ yêu cầu → throw-away prototype.",
+      "answerSource": "from_exam",
+      "explanation": "Vì sao đúng: Throw-away prototyping dùng khi yêu cầu chưa được hiểu rõ, để làm rõ; exploratory development bắt đầu với yêu cầu đã hiểu tương đối và phát triển dần.\n\nVì sao các lựa chọn khác sai: {\"B\":\"Đảo ngược: throw-away bắt đầu với yêu cầu chưa rõ, không phải đã rõ.\",\"C\":\"Đây không phải khác biệt cốt lõi giữa hai cách.\",\"D\":\"Có khác biệt rõ về mức độ hiểu yêu cầu ban đầu.\"}\n\nKhái niệm chính: Throw-away: yêu cầu chưa rõ; exploratory: yêu cầu đã hiểu.\n\nMẹo nhớ: Chưa rõ yêu cầu → throw-away prototype.",
+      "images": [
+        "FE SP22 HoaLac/34.jpg"
+      ],
+      "diagram": "",
+      "notes": "Ngu?n/ghi ch? ??p ?n: filename key (34A) + independent solve | ?? tin c?y: high"
+    },
+    {
+      "id": "q35",
+      "number": 35,
+      "points": null,
+      "content": "In Scrum, how is Product Backlog Arranged?\n\nA. Into categories, P1, P2, P3 etc\nB. Large items at the top, small items at the bottom\nC. Most important items at the top, least important items at the bottom\nD. Items are randomly arranged",
+      "type": "multiple_choice",
+      "answer": "**??p ?n:** C\n\nVì sao đúng: Product Backlog được sắp theo mức ưu tiên: item quan trọng nhất ở trên, ít quan trọng ở dưới.\n\nVì sao các lựa chọn khác sai: {\"A\":\"Scrum không yêu cầu chia P1/P2/P3.\",\"B\":\"Kích thước không phải tiêu chí sắp xếp chính.\",\"D\":\"Backlog không được sắp ngẫu nhiên.\"}\n\nKhái niệm chính: Product Backlog: quan trọng nhất trên cùng.\n\nMẹo nhớ: Ưu tiên giảm dần từ trên xuống.",
+      "answerSource": "from_exam",
+      "explanation": "Vì sao đúng: Product Backlog được sắp theo mức ưu tiên: item quan trọng nhất ở trên, ít quan trọng ở dưới.\n\nVì sao các lựa chọn khác sai: {\"A\":\"Scrum không yêu cầu chia P1/P2/P3.\",\"B\":\"Kích thước không phải tiêu chí sắp xếp chính.\",\"D\":\"Backlog không được sắp ngẫu nhiên.\"}\n\nKhái niệm chính: Product Backlog: quan trọng nhất trên cùng.\n\nMẹo nhớ: Ưu tiên giảm dần từ trên xuống.",
+      "images": [
+        "FE SP22 HoaLac/35C.jpg"
+      ],
+      "diagram": "",
+      "notes": "Ngu?n/ghi ch? ??p ?n: filename key (35C) + independent solve | ?? tin c?y: high"
+    },
+    {
+      "id": "q36",
+      "number": 36,
+      "points": null,
+      "content": "Which the software process model is appropriate easy to define of progress milestones?\n\nA. The waterfall model\nB. The incremental model\nC. The spiral model\nD. None of the other choices",
+      "type": "multiple_choice",
+      "answer": "**??p ?n:** A\n\nVì sao đúng: Waterfall có các phase tuần tự rõ ràng nên dễ định nghĩa milestone/tiến độ.\n\nVì sao các lựa chọn khác sai: {\"B\":\"Incremental lặp lại từng phần nên milestone phức tạp hơn.\",\"C\":\"Spiral lặp theo vòng rủi ro nên khó định nghĩa milestone tuyến tính.\",\"D\":\"Waterfall phù hợp nên không chọn 'None'.\"}\n\nKhái niệm chính: Waterfall → phase rõ, milestone rõ.\n\nMẹo nhớ: Milestone dễ = Waterfall.",
+      "answerSource": "from_exam",
+      "explanation": "Vì sao đúng: Waterfall có các phase tuần tự rõ ràng nên dễ định nghĩa milestone/tiến độ.\n\nVì sao các lựa chọn khác sai: {\"B\":\"Incremental lặp lại từng phần nên milestone phức tạp hơn.\",\"C\":\"Spiral lặp theo vòng rủi ro nên khó định nghĩa milestone tuyến tính.\",\"D\":\"Waterfall phù hợp nên không chọn 'None'.\"}\n\nKhái niệm chính: Waterfall → phase rõ, milestone rõ.\n\nMẹo nhớ: Milestone dễ = Waterfall.",
+      "images": [
+        "FE SP22 HoaLac/36.jpg"
+      ],
+      "diagram": "",
+      "notes": "Ngu?n/ghi ch? ??p ?n: filename key (36A) + independent solve | ?? tin c?y: high"
+    },
+    {
+      "id": "q37",
+      "number": 37,
+      "points": null,
+      "content": "Which of the following statements about coupling are true?\n\nA. Coupling measures the strength of connections between components.\nB. Loose coupling makes it unlikely that changes will be propagated across components.\nC. Shared variables and control information leads to tight coupling\nD. Loose coupling is partly achieved through message passing.\nE. All of the answers",
+      "type": "multiple_choice",
+      "answer": "**??p ?n:** E\n\nVì sao đúng: Cả bốn phát biểu A-D đều đúng về coupling, nên đáp án là E.\n\nVì sao các lựa chọn khác sai: {\"A\":\"Đúng nhưng chỉ là một phát biểu.\",\"B\":\"Đúng nhưng chỉ là một phát biểu.\",\"C\":\"Đúng nhưng chỉ là một phát biểu.\",\"D\":\"Đúng nhưng chỉ là một phát biểu.\"}\n\nKhái niệm chính: Coupling: đo kết nối; loose tốt; message passing giúp loose.\n\nMẹo nhớ: Tất cả đúng → All of the answers.",
+      "answerSource": "from_exam",
+      "explanation": "Vì sao đúng: Cả bốn phát biểu A-D đều đúng về coupling, nên đáp án là E.\n\nVì sao các lựa chọn khác sai: {\"A\":\"Đúng nhưng chỉ là một phát biểu.\",\"B\":\"Đúng nhưng chỉ là một phát biểu.\",\"C\":\"Đúng nhưng chỉ là một phát biểu.\",\"D\":\"Đúng nhưng chỉ là một phát biểu.\"}\n\nKhái niệm chính: Coupling: đo kết nối; loose tốt; message passing giúp loose.\n\nMẹo nhớ: Tất cả đúng → All of the answers.",
+      "images": [
+        "FE SP22 HoaLac/37E.jpg"
+      ],
+      "diagram": "",
+      "notes": "Ngu?n/ghi ch? ??p ?n: filename key (37E) + independent solve | ?? tin c?y: high"
+    },
+    {
+      "id": "q38",
+      "number": 38,
+      "points": null,
+      "content": "What is usually plotted on the x-axis of the Sprint Burndown Chart?\n\nA. Days of the sprint\nB. Tasks\nC. Hours\nD. Team member names",
+      "type": "multiple_choice",
+      "answer": "**??p ?n:** A\n\nVì sao đúng: Trục x của Sprint Burndown Chart là số ngày trong sprint; trục y là công việc còn lại.\n\nVì sao các lựa chọn khác sai: {\"B\":\"Tasks là công việc, không phải trục thời gian.\",\"C\":\"Hours thường là trục y (work remaining).\",\"D\":\"Tên thành viên không nằm trên biểu đồ burndown.\"}\n\nKhái niệm chính: Burndown: x = ngày, y = work remaining.\n\nMẹo nhớ: Trục x = days of sprint.",
+      "answerSource": "from_exam",
+      "explanation": "Vì sao đúng: Trục x của Sprint Burndown Chart là số ngày trong sprint; trục y là công việc còn lại.\n\nVì sao các lựa chọn khác sai: {\"B\":\"Tasks là công việc, không phải trục thời gian.\",\"C\":\"Hours thường là trục y (work remaining).\",\"D\":\"Tên thành viên không nằm trên biểu đồ burndown.\"}\n\nKhái niệm chính: Burndown: x = ngày, y = work remaining.\n\nMẹo nhớ: Trục x = days of sprint.",
+      "images": [
+        "FE SP22 HoaLac/38A.jpg"
+      ],
+      "diagram": "",
+      "notes": "Ngu?n/ghi ch? ??p ?n: filename key (38A) + independent solve | ?? tin c?y: high"
+    },
+    {
+      "id": "q39",
+      "number": 39,
+      "points": null,
+      "content": "Which is statement false?\n\nA. Manually created tests can use randomly selected inputs to maximize defect finding.\nB. Code coverage includes statement coverage, ensuring all code statements are executed at least once by at least one test case and all tests pass.\nC. Program testing helps find defects, but testing can not prove there are no bugs\nD. The developer of the code is the best person to test that code.",
+      "type": "multiple_choice",
+      "answer": "**??p ?n:** D\n\nVì sao đúng: Phát biểu sai là 'developer là người tốt nhất để test code của chính mình'; kiểm thử độc lập khách quan hơn.\n\nVì sao các lựa chọn khác sai: {\"A\":\"Theo bank, manually created tests có thể dùng input ngẫu nhiên để tăng khả năng tìm defect — đúng.\",\"B\":\"Theo bank, statement coverage yêu cầu mọi câu lệnh được thực thi ít nhất một lần — đúng.\",\"C\":\"Testing chỉ chứng minh có lỗi, không chứng minh không còn lỗi — đúng.\"}\n\nKhái niệm chính: Developer không phải tester tốt nhất cho code của mình.\n\nMẹo nhớ: Tự test code mình viết = thiếu khách quan → sai.",
+      "answerSource": "from_exam",
+      "explanation": "Vì sao đúng: Phát biểu sai là 'developer là người tốt nhất để test code của chính mình'; kiểm thử độc lập khách quan hơn.\n\nVì sao các lựa chọn khác sai: {\"A\":\"Theo bank, manually created tests có thể dùng input ngẫu nhiên để tăng khả năng tìm defect — đúng.\",\"B\":\"Theo bank, statement coverage yêu cầu mọi câu lệnh được thực thi ít nhất một lần — đúng.\",\"C\":\"Testing chỉ chứng minh có lỗi, không chứng minh không còn lỗi — đúng.\"}\n\nKhái niệm chính: Developer không phải tester tốt nhất cho code của mình.\n\nMẹo nhớ: Tự test code mình viết = thiếu khách quan → sai.",
+      "images": [
+        "FE SP22 HoaLac/39.jpg"
+      ],
+      "diagram": "",
+      "notes": "Ngu?n/ghi ch? ??p ?n: filename key (39D) + independent solve | ?? tin c?y: high"
+    },
+    {
+      "id": "q40",
+      "number": 40,
+      "points": null,
+      "content": "Which of the following is NOT an aspect of software design?\n\nA. Modularity\nB. Polymorphism\nC. Coupling\nD. Cohesion",
+      "type": "multiple_choice",
+      "answer": "**??p ?n:** B\n\nVì sao đúng: Polymorphism là cơ chế OOP, không phải aspect của software design; modularity, coupling, cohesion là các aspect thiết kế.\n\nVì sao các lựa chọn khác sai: {\"A\":\"Modularity là một aspect của thiết kế.\",\"C\":\"Coupling là một aspect của thiết kế.\",\"D\":\"Cohesion là một aspect của thiết kế.\"}\n\nKhái niệm chính: Aspect thiết kế: modularity, coupling, cohesion — không có polymorphism.\n\nMẹo nhớ: Polymorphism là OOP, không phải design aspect.",
+      "answerSource": "from_exam",
+      "explanation": "Vì sao đúng: Polymorphism là cơ chế OOP, không phải aspect của software design; modularity, coupling, cohesion là các aspect thiết kế.\n\nVì sao các lựa chọn khác sai: {\"A\":\"Modularity là một aspect của thiết kế.\",\"C\":\"Coupling là một aspect của thiết kế.\",\"D\":\"Cohesion là một aspect của thiết kế.\"}\n\nKhái niệm chính: Aspect thiết kế: modularity, coupling, cohesion — không có polymorphism.\n\nMẹo nhớ: Polymorphism là OOP, không phải design aspect.",
+      "images": [
+        "FE SP22 HoaLac/40B.jpg"
+      ],
+      "diagram": "",
+      "notes": "Ngu?n/ghi ch? ??p ?n: filename key (40B) + independent solve | ?? tin c?y: high"
+    },
+    {
+      "id": "q41",
+      "number": 41,
+      "points": null,
+      "content": "Which XP practice prescribes that \"the code [always be] written by two programmers at one machine\"?\n\nA. Pair Programming\nB. Twin Programming\nC. Peer Programming\nD. Buddy Programming",
+      "type": "multiple_choice",
+      "answer": "**??p ?n:** A\n\nVì sao đúng: Pair Programming là practice XP: hai lập trình viên cùng làm việc trên một máy.\n\nVì sao các lựa chọn khác sai: {\"B\":\"Twin Programming không phải tên practice XP.\",\"C\":\"Peer Programming không phải tên practice XP.\",\"D\":\"Buddy Programming không phải tên practice XP.\"}\n\nKhái niệm chính: Hai người một máy = Pair Programming.\n\nMẹo nhớ: Cặp đôi lập trình = Pair Programming.",
+      "answerSource": "from_exam",
+      "explanation": "Vì sao đúng: Pair Programming là practice XP: hai lập trình viên cùng làm việc trên một máy.\n\nVì sao các lựa chọn khác sai: {\"B\":\"Twin Programming không phải tên practice XP.\",\"C\":\"Peer Programming không phải tên practice XP.\",\"D\":\"Buddy Programming không phải tên practice XP.\"}\n\nKhái niệm chính: Hai người một máy = Pair Programming.\n\nMẹo nhớ: Cặp đôi lập trình = Pair Programming.",
+      "images": [
+        "FE SP22 HoaLac/41A.jpg"
+      ],
+      "diagram": "",
+      "notes": "Ngu?n/ghi ch? ??p ?n: filename key (41A) + independent solve | ?? tin c?y: high"
+    },
+    {
+      "id": "q42",
+      "number": 42,
+      "points": null,
+      "content": "Modules A and B both rely on global data or a global variable. This is an example of what type of coupling?\n\nA. Tight common coupling\nB. Tight external coupling\nC. Tight content coupling",
+      "type": "multiple_choice",
+      "answer": "**??p ?n:** A\n\nVì sao đúng: Cùng dùng global data/variable là tight common coupling.\n\nVì sao các lựa chọn khác sai: {\"B\":\"External coupling là phụ thuộc format/protocol bên ngoài.\",\"C\":\"Content coupling là truy cập trực tiếp phần bên trong module khác.\"}\n\nKhái niệm chính: Global data dùng chung → common coupling.\n\nMẹo nhớ: Biến global = common coupling.",
+      "answerSource": "from_exam",
+      "explanation": "Vì sao đúng: Cùng dùng global data/variable là tight common coupling.\n\nVì sao các lựa chọn khác sai: {\"B\":\"External coupling là phụ thuộc format/protocol bên ngoài.\",\"C\":\"Content coupling là truy cập trực tiếp phần bên trong module khác.\"}\n\nKhái niệm chính: Global data dùng chung → common coupling.\n\nMẹo nhớ: Biến global = common coupling.",
+      "images": [
+        "FE SP22 HoaLac/42A.jpg"
+      ],
+      "diagram": "",
+      "notes": "Ngu?n/ghi ch? ??p ?n: filename key (42A) + independent solve | ?? tin c?y: high"
+    },
+    {
+      "id": "q43",
+      "number": 43,
+      "points": null,
+      "content": "The loosest type of coupling; components only communicate through parameters or message passing. This is an example of what type of coupling?\n\nA. Loose no coupling\nB. Loose data coupling\nC. Loose message coupling",
+      "type": "multiple_choice",
+      "answer": "**??p ?n:** C\n\nVì sao đúng: Message coupling là loại lỏng nhất khi chỉ trao đổi thông điệp/parameter.\n\nVì sao các lựa chọn khác sai: {\"A\":\"No coupling là không có liên hệ.\",\"B\":\"Data coupling chia sẻ dữ liệu/parameter cụ thể.\"}\n\nKhái niệm chính: Loosest coupling = message coupling.\n\nMẹo nhớ: Chỉ message/parameter → message coupling.",
+      "answerSource": "from_exam",
+      "explanation": "Vì sao đúng: Message coupling là loại lỏng nhất khi chỉ trao đổi thông điệp/parameter.\n\nVì sao các lựa chọn khác sai: {\"A\":\"No coupling là không có liên hệ.\",\"B\":\"Data coupling chia sẻ dữ liệu/parameter cụ thể.\"}\n\nKhái niệm chính: Loosest coupling = message coupling.\n\nMẹo nhớ: Chỉ message/parameter → message coupling.",
+      "images": [
+        "FE SP22 HoaLac/43C.jpg"
+      ],
+      "diagram": "",
+      "notes": "Ngu?n/ghi ch? ??p ?n: filename key (43C) + independent solve | ?? tin c?y: high"
+    },
+    {
+      "id": "q44",
+      "number": 44,
+      "points": null,
+      "content": "Components do similar but separate things. This is an example of what type of cohesion?\n\nA. Procedural cohesion\nB. Logical association cohesion\nC. Temporal cohesion\nD. Coincidental cohesion",
+      "type": "multiple_choice",
+      "answer": "**??p ?n:** B\n\nVì sao đúng: Các thành phần làm việc tương tự nhưng riêng biệt là logical association cohesion.\n\nVì sao các lựa chọn khác sai: {\"A\":\"Procedural cohesion là các bước phải thực hiện theo thứ tự.\",\"C\":\"Temporal cohesion là các việc xảy ra cùng thời điểm.\",\"D\":\"Coincidental cohesion là các phần không liên quan gì nhau.\"}\n\nKhái niệm chính: Tương tự nhưng riêng biệt → logical association.\n\nMẹo nhớ: Similar but separate = logical cohesion.",
+      "answerSource": "from_exam",
+      "explanation": "Vì sao đúng: Các thành phần làm việc tương tự nhưng riêng biệt là logical association cohesion.\n\nVì sao các lựa chọn khác sai: {\"A\":\"Procedural cohesion là các bước phải thực hiện theo thứ tự.\",\"C\":\"Temporal cohesion là các việc xảy ra cùng thời điểm.\",\"D\":\"Coincidental cohesion là các phần không liên quan gì nhau.\"}\n\nKhái niệm chính: Tương tự nhưng riêng biệt → logical association.\n\nMẹo nhớ: Similar but separate = logical cohesion.",
+      "images": [
+        "FE SP22 HoaLac/44B.jpg"
+      ],
+      "diagram": "",
+      "notes": "Ngu?n/ghi ch? ??p ?n: filename key (44B) + independent solve | ?? tin c?y: high"
+    },
+    {
+      "id": "q45",
+      "number": 45,
+      "points": null,
+      "content": "In Scrum, when is the sprint backlog created?\n\nA. At the beginning of the project\nB. During the sprint planning meeting\nC. During the backlog refinement meeting\nD. Whenever needed",
+      "type": "multiple_choice",
+      "answer": "**??p ?n:** B\n\nVì sao đúng: Sprint Backlog được tạo trong Sprint Planning, khi đội chọn các item từ Product Backlog cho sprint.\n\nVì sao các lựa chọn khác sai: {\"A\":\"Đầu dự án tạo Product Backlog, không phải Sprint Backlog.\",\"C\":\"Backlog refinement làm rõ/ước lượng, không tạo Sprint Backlog chính thức.\",\"D\":\"Sprint Backlog được tạo ở thời điểm xác định: Sprint Planning.\"}\n\nKhái niệm chính: Sprint Backlog sinh ra ở Sprint Planning.\n\nMẹo nhớ: Planning meeting → Sprint Backlog.",
+      "answerSource": "from_exam",
+      "explanation": "Vì sao đúng: Sprint Backlog được tạo trong Sprint Planning, khi đội chọn các item từ Product Backlog cho sprint.\n\nVì sao các lựa chọn khác sai: {\"A\":\"Đầu dự án tạo Product Backlog, không phải Sprint Backlog.\",\"C\":\"Backlog refinement làm rõ/ước lượng, không tạo Sprint Backlog chính thức.\",\"D\":\"Sprint Backlog được tạo ở thời điểm xác định: Sprint Planning.\"}\n\nKhái niệm chính: Sprint Backlog sinh ra ở Sprint Planning.\n\nMẹo nhớ: Planning meeting → Sprint Backlog.",
+      "images": [
+        "FE SP22 HoaLac/45B.jpg"
+      ],
+      "diagram": "",
+      "notes": "Ngu?n/ghi ch? ??p ?n: filename key (45B) + independent solve | ?? tin c?y: high"
+    },
+    {
+      "id": "q46",
+      "number": 46,
+      "points": null,
+      "content": "Analyzing the extent to which other modules must change when a module is modified is an example of which of the following?\n\nA. Cohesion\nB. Information hiding\nC. Coupling\nD. Modularity",
+      "type": "multiple_choice",
+      "answer": "**??p ?n:** C\n\nVì sao đúng: Mức độ module khác phải thay đổi khi một module thay đổi chính là coupling.\n\nVì sao các lựa chọn khác sai: {\"A\":\"Cohesion là mức gắn kết bên trong module.\",\"B\":\"Information hiding là che giấu chi tiết implementation.\",\"D\":\"Modularity là khái niệm tổng quát.\"}\n\nKhái niệm chính: Thay đổi lan sang module khác → coupling.\n\nMẹo nhớ: Đo tác động lan truyền = coupling.",
+      "answerSource": "from_exam",
+      "explanation": "Vì sao đúng: Mức độ module khác phải thay đổi khi một module thay đổi chính là coupling.\n\nVì sao các lựa chọn khác sai: {\"A\":\"Cohesion là mức gắn kết bên trong module.\",\"B\":\"Information hiding là che giấu chi tiết implementation.\",\"D\":\"Modularity là khái niệm tổng quát.\"}\n\nKhái niệm chính: Thay đổi lan sang module khác → coupling.\n\nMẹo nhớ: Đo tác động lan truyền = coupling.",
+      "images": [
+        "FE SP22 HoaLac/46C.jpg"
+      ],
+      "diagram": "",
+      "notes": "Ngu?n/ghi ch? ??p ?n: filename key (46C) + independent solve | ?? tin c?y: high"
+    },
+    {
+      "id": "q47",
+      "number": 47,
+      "points": null,
+      "content": "An online banking system is best modeled by:\n\nA. Pipe-and-Filter Model.\nB. Blackboard Model\nC. Client-Server Model\nD. Event-based Model.",
+      "type": "multiple_choice",
+      "answer": "**??p ?n:** C\n\nVì sao đúng: Online banking cần client (web/app) giao tiếp với server trung tâm xử lý giao dịch → client-server.\n\nVì sao các lựa chọn khác sai: {\"A\":\"Pipe-and-filter phù hợp chuỗi xử lý dữ liệu, không phải giao dịch client-server.\",\"B\":\"Blackboard phù hợp chia sẻ dữ liệu chung, không phải banking.\",\"D\":\"Event-based không phải mô hình điển hình cho banking.\"}\n\nKhái niệm chính: Banking → client-server.\n\nMẹo nhớ: Client gọi server ngân hàng = Client-Server.",
+      "answerSource": "from_exam",
+      "explanation": "Vì sao đúng: Online banking cần client (web/app) giao tiếp với server trung tâm xử lý giao dịch → client-server.\n\nVì sao các lựa chọn khác sai: {\"A\":\"Pipe-and-filter phù hợp chuỗi xử lý dữ liệu, không phải giao dịch client-server.\",\"B\":\"Blackboard phù hợp chia sẻ dữ liệu chung, không phải banking.\",\"D\":\"Event-based không phải mô hình điển hình cho banking.\"}\n\nKhái niệm chính: Banking → client-server.\n\nMẹo nhớ: Client gọi server ngân hàng = Client-Server.",
+      "images": [
+        "FE SP22 HoaLac/47C.jpg"
+      ],
+      "diagram": "",
+      "notes": "Ngu?n/ghi ch? ??p ?n: filename key (47C) + independent solve | ?? tin c?y: high"
+    },
+    {
+      "id": "q48",
+      "number": 48,
+      "points": null,
+      "content": "How do you deliver fast (i.e reduce cycle time) without compromising the quality?\n\nA. Finish the work and leave quality for later\nB. Have people work on multiple things at the same time.\nC. Ask people to work overtime.\nD. Minimize the number of items in-process.",
+      "type": "multiple_choice",
+      "answer": "**??p ?n:** D\n\nVì sao đúng: Giảm số item in-process (WIP) giúp giảm thời gian chờ, rút cycle time mà không hy sinh chất lượng.\n\nVì sao các lựa chọn khác sai: {\"A\":\"Bỏ quality lại sau là vi phạm yêu cầu 'without compromising quality'.\",\"B\":\"Đa nhiệm làm tăng context switching, chậm hơn.\",\"C\":\"Overtime dễ gây mệt mỏi và giảm chất lượng.\"}\n\nKhái niệm chính: Giảm WIP → giảm cycle time.\n\nMẹo nhớ: Ít việc dở dang = giao nhanh hơn.",
+      "answerSource": "from_exam",
+      "explanation": "Vì sao đúng: Giảm số item in-process (WIP) giúp giảm thời gian chờ, rút cycle time mà không hy sinh chất lượng.\n\nVì sao các lựa chọn khác sai: {\"A\":\"Bỏ quality lại sau là vi phạm yêu cầu 'without compromising quality'.\",\"B\":\"Đa nhiệm làm tăng context switching, chậm hơn.\",\"C\":\"Overtime dễ gây mệt mỏi và giảm chất lượng.\"}\n\nKhái niệm chính: Giảm WIP → giảm cycle time.\n\nMẹo nhớ: Ít việc dở dang = giao nhanh hơn.",
+      "images": [
+        "FE SP22 HoaLac/48D.jpg"
+      ],
+      "diagram": "",
+      "notes": "Ngu?n/ghi ch? ??p ?n: filename key (48D) + independent solve | ?? tin c?y: high"
+    },
+    {
+      "id": "q49",
+      "number": 49,
+      "points": null,
+      "content": "What is difference between throw-away prototyping and exploratory development?\n\nA. The throw-away prototyping starts with poor understand requirement while the other start with well understood ones\nB. The throw-away prototyping starts with well understood requirement while the other start with poor understand ones\nC. The throw-away prototyping get the ideas from the customer's proposal while the other get the ideas from the developer's prototype\nD. None of the others",
+      "type": "multiple_choice",
+      "answer": "**??p ?n:** A\n\nVì sao đúng: Throw-away prototyping dùng khi yêu cầu chưa rõ để làm rõ; exploratory development bắt đầu với yêu cầu đã hiểu tương đối.\n\nVì sao các lựa chọn khác sai: {\"B\":\"Đảo ngược mức độ hiểu yêu cầu ban đầu.\",\"C\":\"Không phải khác biệt cốt lõi.\",\"D\":\"Có khác biệt rõ.\"}\n\nKhái niệm chính: Throw-away: yêu cầu chưa rõ; exploratory: yêu cầu đã hiểu.\n\nMẹo nhớ: Chưa rõ yêu cầu → throw-away.",
+      "answerSource": "from_exam",
+      "explanation": "Vì sao đúng: Throw-away prototyping dùng khi yêu cầu chưa rõ để làm rõ; exploratory development bắt đầu với yêu cầu đã hiểu tương đối.\n\nVì sao các lựa chọn khác sai: {\"B\":\"Đảo ngược mức độ hiểu yêu cầu ban đầu.\",\"C\":\"Không phải khác biệt cốt lõi.\",\"D\":\"Có khác biệt rõ.\"}\n\nKhái niệm chính: Throw-away: yêu cầu chưa rõ; exploratory: yêu cầu đã hiểu.\n\nMẹo nhớ: Chưa rõ yêu cầu → throw-away.",
+      "images": [
+        "FE SP22 HoaLac/49.jpg"
+      ],
+      "diagram": "",
+      "notes": "Ngu?n/ghi ch? ??p ?n: filename key (49A) + independent solve | ?? tin c?y: high"
+    },
+    {
+      "id": "q50",
+      "number": 50,
+      "points": null,
+      "content": "The four types of weak cohesion are:\n\nA. Coincidental, temporal, sequential, logical association\nB. Coincidental, temporal, procedural, logical association\nC. Communicational, sequential, object, functional\nD. There is no such thing as loose cohesion",
+      "type": "multiple_choice",
+      "answer": "**??p ?n:** B\n\nVì sao đúng: Bốn loại weak cohesion là coincidental, temporal, procedural và logical association.\n\nVì sao các lựa chọn khác sai: {\"A\":\"Sequential là medium cohesion, không phải weak.\",\"C\":\"Communicational/sequential là medium; object/functional là strong.\",\"D\":\"Weak cohesion có tồn tại.\"}\n\nKhái niệm chính: Weak cohesion = coincidental, temporal, procedural, logical.\n\nMẹo nhớ: Yếu: coincidental – temporal – procedural – logical.",
+      "answerSource": "from_exam",
+      "explanation": "Vì sao đúng: Bốn loại weak cohesion là coincidental, temporal, procedural và logical association.\n\nVì sao các lựa chọn khác sai: {\"A\":\"Sequential là medium cohesion, không phải weak.\",\"C\":\"Communicational/sequential là medium; object/functional là strong.\",\"D\":\"Weak cohesion có tồn tại.\"}\n\nKhái niệm chính: Weak cohesion = coincidental, temporal, procedural, logical.\n\nMẹo nhớ: Yếu: coincidental – temporal – procedural – logical.",
+      "images": [
+        "FE SP22 HoaLac/50B.jpg"
+      ],
+      "diagram": "",
+      "notes": "Ngu?n/ghi ch? ??p ?n: filename key (50B) + independent solve | ?? tin c?y: high"
+    }
+  ],
+  "notes": "Dữ liệu câu hỏi/đáp án được chuyển từ bộ lời giải local đã có (FE SP22 HoaLac). Không truy cập nguồn online. Ghi chú nguồn: Questions 1-9, 15, 18, 29, 31, 34, 36, 39, 49 have no answer letter in the filename; answers come from independent solving and bank cross-checks. Q4 has no filename key; 'Reduce maintenance costs' was treated as the exception to the standard reuse-benefit list. Marked confidence=medium. Q9 is the same statement as HCM Q38 (official key D) but has no HoaLac key; independent reasoning favors A. Marked confidence=low. Q15 has no filename key; the architecture reasoning favors pipe-and-filter. Marked confidence=medium. Several OCR option letters were noisy, but option text was readable and was retyped from the OCR body.",
+  "sourceDirectory": "FE SP22 HoaLac"
+}

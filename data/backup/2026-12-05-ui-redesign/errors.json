@@ -1,0 +1,18 @@
+[
+  {
+    "examId": "final-spring-2022-theory-12h50",
+    "folder": "Final Spring 2022 Theory 12h50",
+    "status": "incomplete",
+    "sourceFiles": [
+      "Question.docx"
+    ],
+    "reason": "DOCX chứa bài làm/đáp án, không có nguyên văn đề bài đầy đủ để xác minh. Câu 4 cũng không xuất hiện trong nội dung trích xuất. Bỏ qua thay vì tự dựng câu hỏi."
+  },
+  {
+    "examId": "final-multiple-choice-summer-2021",
+    "folder": "Final Multiple Choice Summer 2021",
+    "status": "partial",
+    "sourceFileCount": 44,
+    "reason": "Bộ lời giải local hiện có 28 câu đọc được; các câu còn lại trong bộ 50 câu bị thiếu/trống/không đọc được. Chỉ giữ câu có nội dung xác minh được."
+  }
+]
