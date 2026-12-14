@@ -53,3 +53,25 @@ test("progress backup validation rejects corrupted data", () => {
   assert.equal(validateProgressBackup({progress:{answered:{},bookmarks:[],incorrect:[],examResults:[]}}), true);
   assert.equal(validateProgressBackup({progress:{answered:{},bookmarks:"bad",incorrect:[],examResults:[]}}), false);
 });
+
+test("fragmentary source extractions are kept out of scoring", () => {
+  const fragmentIds = [
+    "src-0003", "src-0019", "src-0024", "src-0040", "src-0094", "src-0099",
+    "src-0120", "src-0127", "src-0130", "src-0186", "src-0189", "src-0207"
+  ];
+  for (const id of fragmentIds) {
+    const question = questions.find(item => item.id === id);
+    assert.ok(question, id);
+    assert.equal(question.verificationStatus, "uncertain", id);
+    assert.equal(question.verified, false, id);
+    assert.ok(question.reviewReason?.length, id);
+  }
+  const merged = questions.find(item => item.id === "src-0021");
+  assert.ok(merged && !/^32\./.test(merged.question));
+});
+
+test("verified questions have at least two options", () => {
+  for (const question of questions.filter(item => item.verificationStatus === "verified")) {
+    assert.ok(question.options.length >= 2, question.id);
+  }
+});

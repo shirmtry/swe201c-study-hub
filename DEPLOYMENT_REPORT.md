@@ -1,6 +1,6 @@
 # Deployment Report
 
-Updated: 2026-12-04
+Updated: 2026-12-04 22:05 (Asia/Bangkok)
 
 ## Existing production site
 
@@ -36,3 +36,14 @@ Updated: 2026-12-04
    rendered 5 questions with collapsed sections and no timer.
 5. `/api/images` returns the static HTML shell, confirming there is no
    serverless API function in production.
+## Audit follow-up (2026-12-04 22:05)
+
+- The current working tree contains the audit/P0 fixes and is **not** deployed.
+  Production still points to commit `8c150ca`.
+- `npm run build:web` now copies `dist/vendor/` (Mermaid, ViewerJS); deployment
+  verification must additionally check `/vendor/mermaid.min.js` returns 200 and
+  that the page makes no CDN request.
+- Do not stage `.env`, `SWE201c-source`, `data.backup.*`, `dist/`, `release/`, or
+  `test-results/`.
+- Before deploying, rerun `npm test`, `npm run validate`, `npm run test:e2e`,
+  `npm run build:web`, and the packaged offline smoke test.

@@ -49,10 +49,37 @@ const normalizedSourceQuestions = sourceQuestions.map(question => ({
   contentType: question.contentType || "source-derived"
 }));
 
+// Questions whose source extraction is fragmentary are kept for reference but
+// are excluded from scoring until the original DOCX can be checked.
+const reviewFlags = {
+  "src-0003": "Bản trích xuất chỉ còn một phần câu hỏi và một phương án; cần đối chiếu DOCX gốc.",
+  "src-0019": "Bản trích xuất chỉ còn một phần câu hỏi và một phương án; cần đối chiếu DOCX gốc.",
+  "src-0024": "Bản trích xuất mất phần đề gốc; câu hỏi chỉ còn mảnh văn bản.",
+  "src-0040": "Bản trích xuất mất phần đề gốc; câu hỏi chỉ còn mảnh văn bản.",
+  "src-0094": "Bản trích xuất mất phần đề gốc; câu hỏi chỉ còn mảnh văn bản.",
+  "src-0099": "Bản trích xuất mất phần đề gốc; câu hỏi chỉ còn mảnh văn bản.",
+  "src-0120": "Bản trích xuất mất phần đề gốc; câu hỏi chỉ còn mảnh văn bản.",
+  "src-0127": "Bản trích xuất mất phần đề gốc; câu hỏi chỉ còn mảnh văn bản.",
+  "src-0130": "Bản trích xuất mất phần đề gốc; câu hỏi chỉ còn mảnh văn bản.",
+  "src-0186": "Bản trích xuất mất phần đề gốc; câu hỏi chỉ còn mảnh văn bản.",
+  "src-0189": "Bản trích xuất chỉ còn một phần câu hỏi và một phương án; cần đối chiếu DOCX gốc.",
+  "src-0207": "Bản trích xuất chỉ còn một phương án; cần đối chiếu DOCX gốc."
+};
+
+const curatedImportedQuestions = importedQuestions.map(question => {
+  if (question.id === "src-0021") {
+    return { ...question, question: question.question.replace(/^32\.\s*B\s+33\.\s*/, "") };
+  }
+  const reviewReason = reviewFlags[question.id];
+  return reviewReason
+    ? { ...question, verified: false, verificationStatus: "uncertain", reviewReason }
+    : question;
+});
+
 const byText = new Set(normalizedSourceQuestions.map(q =>
   q.question.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim()
 ));
-const newImportedQuestions = importedQuestions.filter(q => {
+const newImportedQuestions = curatedImportedQuestions.filter(q => {
   const key = q.question.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
   if (byText.has(key)) return false;
   byText.add(key);

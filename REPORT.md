@@ -1,6 +1,6 @@
 # Implementation and Data Report
 
-Updated: 2026-12-04
+Updated: 2026-12-04 22:05 (Asia/Bangkok)
 
 ## Current result
 
@@ -14,6 +14,7 @@ Updated: 2026-12-04
   complete; the production site was verified after deployment.
 - The `SWE201c-source` archive was read only; no source file was modified or
   deleted.
+- Audit 2026-12-04: 12 fragmentary verified items were moved to uncertain; the bank is now 243 verified / 41 uncertain. Search/filter state, offline vendor assets, and loopback CORS were fixed. This audit build is local only and has not been redeployed.
 - The web production build serves static JSON only. The AgentRouter image
   analyzer is hidden/disabled outside the local Electron app, and `api/` is no
   longer deployed to Vercel.
@@ -246,8 +247,8 @@ Step 5 viewer work:
 | Measure | Current value |
 |---|---:|
 | Unique questions in the application bank | 284 |
-| Verified answers in the bank | 255 |
-| Low-confidence / uncertain bank answers | 29 |
+| Verified answers in the bank | 243 |
+| Low-confidence / uncertain bank answers | 41 |
 | Separated FE exam sets | 5 |
 | Separated PE study sets | 7 |
 | Questions in separated exam sets | 255 (222 FE + 33 PE) |
@@ -292,10 +293,10 @@ pass; the Step 3 sample did not resolve them.
 | Check | Result |
 |---|---|
 | `npm run validate` | `284 questions: 0 errors`; `12 solved exams (255 questions): 0 errors` |
-| `npm test` | 24 passed, 0 failed |
+| `npm test` | 26 passed, 0 failed |
 | `npm run build:web` | Passed; static `dist/` created with all 12 solved-exam files |
 | `npm run build` | Passed (Electron NSIS + portable artifacts) |
-| `npm run test:e2e` | 6 passed, 0 failed |
+| `npm run test:e2e` | 8 passed, 0 failed |
 
 ## Tested user flows
 
@@ -330,6 +331,6 @@ pass; the Step 3 sample did not resolve them.
 
 ## Next step
 
-Keep the 29 low-confidence bank items and the flagged short sets under manual
+Keep the 41 low-confidence bank items and the flagged short sets under manual
 review. Any future re-extraction should update `REPORT.md` and rerun the full
 validation suite.

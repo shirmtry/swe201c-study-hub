@@ -15,16 +15,16 @@ https://swe201c.vercel.app
 ## 5. Windows Installer
 C:\Users\dinht\Desktop\my-vibe-project\SWE201c\release\SWE201c-Setup.exe
 
-Size: 102037280 bytes
+Size: 108800089 bytes
 
-SHA-256: 3C4D927E2A02E1357BC931C194F3C7753713CAE28330EF1CB05D27DC7C937F2A
+SHA-256: 26526C9C9D3985DD8B5D9094F3DCDFF57A1A2A22E3CE1A2567521689E4D95C40
 
 ## 6. Portable Application
 C:\Users\dinht\Desktop\my-vibe-project\SWE201c\release\SWE201c-Portable.exe
 
-Size: 93951255 bytes
+Size: 100455427 bytes
 
-SHA-256: 23F2AAC39184E9A69021702AFE523B4DC2434BA655F3A5B1B4893B14D0317D5B
+SHA-256: 851F91F3BD30789F6F981C97275D8E72137D0EFA51BB46BD0DF08C300CC92F56
 
 ## 7. GitHub Release
 https://github.com/shirmtry/swe201c-study-hub/releases/tag/v1.0.0
@@ -33,8 +33,8 @@ Attached assets: SWE201c-Setup.exe and SWE201c-Portable.exe.
 
 ## 8. Course Content
 - Total question-bank records: 284
-- Verified source-derived questions: 255
-- Uncertain source-derived questions: 29
+- Verified source-derived questions: 243
+- Uncertain source-derived questions: 41
 - Generated supplementary questions: 0
 - Primary DOCX and TXT content processed
 - Key supporting DOCX files processed
@@ -58,8 +58,8 @@ Attached assets: SWE201c-Setup.exe and SWE201c-Portable.exe.
 
 ## 10. Testing
 - Question validation: 284 questions, 0 errors
-- Unit tests: 9 passed
-- Playwright end-to-end tests: 3 passed
+- Unit/integration tests: 26 passed
+- Playwright end-to-end tests: 8 passed
 - Production build: Passed
 - Public website HTTP: 200
 - Electron development launch: Passed
@@ -104,11 +104,17 @@ npm run dist
 - Web application: COMPLETED
 - Question-bank audit: COMPLETED
 - Automated web tests: COMPLETED
-- Public deployment: COMPLETED
+- Public deployment: previous build verified; this audit build not yet redeployed
 - Electron desktop application: COMPLETED
 - Offline learning and persistence: COMPLETED
 - Windows installer: COMPLETED
 - Portable executable: COMPLETED
 - Packaged launch tests: COMPLETED
-- GitHub source synchronization: COMPLETED after final commit/push
-- GitHub Release: COMPLETED
+- GitHub source synchronization: local changes not pushed in this audit
+- GitHub Release: not re-verified in this audit
+
+## 17. Audit update (2026-12-04 22:05)
+- 12 fragmentary verified bank items were moved to uncertain; 243 verified / 41 uncertain.
+- Search/filter state, offline CDN dependency, wildcard CORS, and the legacy Electron entry point were fixed.
+- Installer and portable artifacts were rebuilt with local vendor assets.
+- See AUDIT.md for the full finding table and evidence.
